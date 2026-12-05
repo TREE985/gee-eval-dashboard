@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T06:00:02+08:00",
+    "updated": "2026-12-06T06:30:04+08:00",
     "data": {
       "models": {
         "glm": {
@@ -14,12 +14,12 @@
           }
         },
         "deepseek": {
-          "scored": 359,
+          "scored": 377,
           "passed": 121,
           "standalone": {
-            "questions": 114,
-            "passes": 120,
-            "any": 60,
+            "questions": 121,
+            "passes": 121,
+            "any": 61,
             "all": 22
           }
         },
@@ -51,33 +51,33 @@
         },
         "deepseek": {
           "baseline": {
-            "questions": 114,
+            "questions": 121,
             "passes": 108,
             "any": 54,
             "all": 17
           },
           "deepseek": {
-            "questions": 114,
-            "passes": 120,
-            "any": 60,
+            "questions": 121,
+            "passes": 121,
+            "any": 61,
             "all": 22
           }
         },
         "shared": {
           "glm": {
-            "questions": 114,
+            "questions": 121,
             "passes": 97,
             "any": 53,
             "all": 13
           },
           "deepseek": {
-            "questions": 114,
-            "passes": 120,
-            "any": 60,
+            "questions": 121,
+            "passes": 121,
+            "any": 61,
             "all": 22
           },
           "baseline": {
-            "questions": 114,
+            "questions": 121,
             "passes": 108,
             "any": 54,
             "all": 17
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T06:00:07+08:00",
+    "updated": "2026-12-06T06:30:08+08:00",
     "data": [
       {
         "round": 1,
@@ -97,24 +97,12 @@
         "init": 709,
         "error": 0,
         "killed": 0,
-        "archives": 11,
+        "archives": 12,
         "scored": 11,
         "passed": 11
       },
       {
         "round": 2,
-        "total": 920,
-        "done": 7,
-        "running": 200,
-        "init": 713,
-        "error": 0,
-        "killed": 0,
-        "archives": 9,
-        "scored": 8,
-        "passed": 8
-      },
-      {
-        "round": 3,
         "total": 920,
         "done": 8,
         "running": 200,
@@ -122,8 +110,20 @@
         "error": 0,
         "killed": 0,
         "archives": 9,
-        "scored": 8,
-        "passed": 8
+        "scored": 9,
+        "passed": 9
+      },
+      {
+        "round": 3,
+        "total": 920,
+        "done": 9,
+        "running": 199,
+        "init": 712,
+        "error": 0,
+        "killed": 0,
+        "archives": 10,
+        "scored": 9,
+        "passed": 9
       }
     ]
   }
