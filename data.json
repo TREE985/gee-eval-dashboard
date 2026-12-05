@@ -1,10 +1,10 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T02:02:22+08:00",
+    "updated": "2026-12-06T02:04:04+08:00",
     "data": {
       "models": {
         "glm": {
-          "scored": 472,
+          "scored": 473,
           "passed": 101,
           "standalone": {
             "questions": 157,
@@ -14,7 +14,7 @@
           }
         },
         "deepseek": {
-          "scored": 261,
+          "scored": 262,
           "passed": 95,
           "standalone": {
             "questions": 83,
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T02:02:29+08:00",
+    "updated": "2026-12-06T02:04:11+08:00",
     "data": [
       {
         "round": 1,
@@ -104,8 +104,8 @@
       {
         "round": 2,
         "total": 920,
-        "done": 0,
-        "running": 200,
+        "done": 1,
+        "running": 199,
         "init": 720,
         "error": 0,
         "killed": 0,
