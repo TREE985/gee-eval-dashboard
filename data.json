@@ -1,23 +1,23 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T02:30:03+08:00",
+    "updated": "2026-12-06T03:00:02+08:00",
     "data": {
       "models": {
         "glm": {
-          "scored": 495,
-          "passed": 105,
+          "scored": 510,
+          "passed": 106,
           "standalone": {
-            "questions": 165,
-            "passes": 105,
-            "any": 58,
+            "questions": 170,
+            "passes": 106,
+            "any": 59,
             "all": 13
           }
         },
         "deepseek": {
-          "scored": 278,
+          "scored": 290,
           "passed": 100,
           "standalone": {
-            "questions": 89,
+            "questions": 92,
             "passes": 99,
             "any": 49,
             "all": 17
@@ -37,27 +37,27 @@
       "cohorts": {
         "glm": {
           "baseline": {
-            "questions": 165,
+            "questions": 170,
             "passes": 117,
             "any": 59,
             "all": 18
           },
           "glm": {
-            "questions": 165,
-            "passes": 105,
-            "any": 58,
+            "questions": 170,
+            "passes": 106,
+            "any": 59,
             "all": 13
           }
         },
         "deepseek": {
           "baseline": {
-            "questions": 89,
+            "questions": 92,
             "passes": 92,
             "any": 45,
             "all": 16
           },
           "deepseek": {
-            "questions": 89,
+            "questions": 92,
             "passes": 99,
             "any": 49,
             "all": 17
@@ -65,19 +65,19 @@
         },
         "shared": {
           "glm": {
-            "questions": 89,
+            "questions": 92,
             "passes": 81,
             "any": 42,
             "all": 11
           },
           "deepseek": {
-            "questions": 89,
+            "questions": 92,
             "passes": 99,
             "any": 49,
             "all": 17
           },
           "baseline": {
-            "questions": 89,
+            "questions": 92,
             "passes": 92,
             "any": 45,
             "all": 16
@@ -87,31 +87,31 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T02:30:10+08:00",
+    "updated": "2026-12-06T03:00:10+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 1,
+        "done": 3,
         "running": 200,
-        "init": 719,
+        "init": 717,
         "error": 0,
         "killed": 0,
-        "archives": 3,
-        "scored": 2,
-        "passed": 2
+        "archives": 5,
+        "scored": 4,
+        "passed": 4
       },
       {
         "round": 2,
         "total": 920,
-        "done": 1,
+        "done": 3,
         "running": 200,
-        "init": 719,
+        "init": 717,
         "error": 0,
         "killed": 0,
-        "archives": 3,
-        "scored": 2,
-        "passed": 2
+        "archives": 4,
+        "scored": 3,
+        "passed": 3
       },
       {
         "round": 3,
@@ -121,9 +121,9 @@
         "init": 719,
         "error": 0,
         "killed": 0,
-        "archives": 2,
-        "scored": 1,
-        "passed": 1
+        "archives": 3,
+        "scored": 2,
+        "passed": 2
       }
     ]
   }
