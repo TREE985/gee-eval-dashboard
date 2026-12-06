@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T22:01:02+08:00",
+    "updated": "2026-12-06T22:30:31+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T22:01:04+08:00",
+    "updated": "2026-12-06T22:30:33+08:00",
     "data": [
       {
         "round": 1,
@@ -99,39 +99,39 @@
         "killed": 0,
         "state": "RUNNING",
         "archives": 46,
-        "scored": 45,
-        "passed": 39
+        "scored": 46,
+        "passed": 40
       },
       {
         "round": 2,
         "total": 920,
-        "done": 36,
+        "done": 38,
         "running": 200,
-        "init": 684,
+        "init": 682,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 37,
-        "scored": 36,
-        "passed": 32
+        "archives": 39,
+        "scored": 38,
+        "passed": 34
       },
       {
         "round": 3,
         "total": 920,
-        "done": 41,
+        "done": 43,
         "running": 200,
-        "init": 679,
+        "init": 677,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 43,
-        "scored": 42,
-        "passed": 37
+        "archives": 44,
+        "scored": 43,
+        "passed": 38
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-06T22:01:06+08:00",
+    "updated": "2026-12-06T22:30:39+08:00",
     "data": {
       "rounds": [
         {
@@ -153,15 +153,15 @@
         {
           "round": 2,
           "total": 920,
-          "done": 0,
-          "running": 200,
-          "init": 720,
+          "done": 311,
+          "running": 177,
+          "init": 432,
           "error": 0,
           "killed": 0,
           "state": "RUNNING",
           "gpu_submitted": 1,
-          "gpu_running": 0,
-          "gpu_serving": 0,
+          "gpu_running": 1,
+          "gpu_serving": 1,
           "archives": 0,
           "scored": 0,
           "passed": 0
