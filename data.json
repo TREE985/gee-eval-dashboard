@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-07T01:00:02+08:00",
+    "updated": "2026-12-07T01:30:03+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,31 +87,31 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-07T01:00:04+08:00",
+    "updated": "2026-12-07T01:30:05+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 51,
+        "done": 52,
         "running": 200,
-        "init": 669,
+        "init": 668,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 52,
-        "scored": 51,
-        "passed": 42
+        "archives": 53,
+        "scored": 52,
+        "passed": 43
       },
       {
         "round": 2,
         "total": 920,
-        "done": 41,
+        "done": 42,
         "running": 200,
-        "init": 679,
+        "init": 678,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 42,
+        "archives": 43,
         "scored": 42,
         "passed": 38
       },
@@ -124,14 +124,14 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 48,
-        "scored": 47,
+        "archives": 49,
+        "scored": 48,
         "passed": 42
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-07T01:00:07+08:00",
+    "updated": "2026-12-07T01:30:08+08:00",
     "data": {
       "rounds": [
         {
