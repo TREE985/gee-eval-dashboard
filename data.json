@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T17:11:05+08:00",
+    "updated": "2026-12-06T17:30:02+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,20 +87,20 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T17:11:06+08:00",
+    "updated": "2026-12-06T17:30:04+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 32,
+        "done": 33,
         "running": 200,
-        "init": 688,
+        "init": 687,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 33,
-        "scored": 32,
-        "passed": 28
+        "archives": 34,
+        "scored": 33,
+        "passed": 29
       },
       {
         "round": 2,
@@ -131,7 +131,7 @@
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-06T17:11:09+08:00",
+    "updated": "2026-12-06T17:30:07+08:00",
     "data": {
       "rounds": [
         {
