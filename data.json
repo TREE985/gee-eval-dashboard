@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T14:30:02+08:00",
+    "updated": "2026-12-06T15:00:03+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,43 +87,43 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T14:30:04+08:00",
+    "updated": "2026-12-06T15:00:04+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 27,
+        "done": 28,
         "running": 200,
-        "init": 693,
+        "init": 692,
         "error": 0,
         "killed": 0,
-        "archives": 28,
-        "scored": 27,
-        "passed": 23
+        "archives": 29,
+        "scored": 28,
+        "passed": 24
       },
       {
         "round": 2,
         "total": 920,
-        "done": 22,
+        "done": 23,
         "running": 200,
-        "init": 698,
+        "init": 697,
         "error": 0,
         "killed": 0,
-        "archives": 23,
-        "scored": 22,
-        "passed": 19
+        "archives": 24,
+        "scored": 23,
+        "passed": 20
       },
       {
         "round": 3,
         "total": 920,
-        "done": 25,
+        "done": 26,
         "running": 200,
-        "init": 695,
+        "init": 694,
         "error": 0,
         "killed": 0,
-        "archives": 26,
-        "scored": 26,
-        "passed": 24
+        "archives": 27,
+        "scored": 27,
+        "passed": 25
       }
     ]
   }
