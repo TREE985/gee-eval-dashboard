@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-06T12:30:03+08:00",
+    "updated": "2026-12-06T13:00:03+08:00",
     "data": {
       "models": {
         "glm": {
@@ -14,10 +14,10 @@
           }
         },
         "deepseek": {
-          "scored": 509,
+          "scored": 510,
           "passed": 132,
           "standalone": {
-            "questions": 169,
+            "questions": 170,
             "passes": 132,
             "any": 69,
             "all": 22
@@ -51,13 +51,13 @@
         },
         "deepseek": {
           "baseline": {
-            "questions": 169,
+            "questions": 170,
             "passes": 117,
             "any": 59,
             "all": 18
           },
           "deepseek": {
-            "questions": 169,
+            "questions": 170,
             "passes": 132,
             "any": 69,
             "all": 22
@@ -65,19 +65,19 @@
         },
         "shared": {
           "glm": {
-            "questions": 169,
+            "questions": 170,
             "passes": 106,
             "any": 59,
             "all": 13
           },
           "deepseek": {
-            "questions": 169,
+            "questions": 170,
             "passes": 132,
             "any": 69,
             "all": 22
           },
           "baseline": {
-            "questions": 169,
+            "questions": 170,
             "passes": 117,
             "any": 59,
             "all": 18
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-06T12:30:08+08:00",
+    "updated": "2026-12-06T13:00:13+08:00",
     "data": [
       {
         "round": 1,
@@ -104,14 +104,14 @@
       {
         "round": 2,
         "total": 920,
-        "done": 19,
+        "done": 20,
         "running": 200,
-        "init": 701,
+        "init": 700,
         "error": 0,
         "killed": 0,
         "archives": 20,
-        "scored": 19,
-        "passed": 17
+        "scored": 20,
+        "passed": 18
       },
       {
         "round": 3,
@@ -122,8 +122,8 @@
         "error": 0,
         "killed": 0,
         "archives": 23,
-        "scored": 22,
-        "passed": 20
+        "scored": 23,
+        "passed": 21
       }
     ]
   }
