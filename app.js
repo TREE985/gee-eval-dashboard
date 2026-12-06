@@ -29,7 +29,7 @@ function compare() {
 }
 const states = {INIT:'初始化', RUNNING:'运行中', DONE:'已完成', ERROR:'失败', KILLED:'已终止'};
 function renderRounds(id, rounds) {
-  byId(id).innerHTML = rounds.map(r=>'<article class="card"><h3>第 '+r.round+' 轮'+(states[r.state]?' · '+states[r.state]:'')+'</h3><strong>'+r.done+' / '+r.total+'</strong><progress aria-label="平台完成进度" value="'+r.done+'" max="'+r.total+'"></progress><p>运行 '+r.running+' · 待调度 '+r.init+' · 报错 '+r.error+' · 已终止 '+r.killed+'</p><p>可见归档 '+r.archives+' · 已评分 '+r.scored+' · 满分 '+r.passed+'</p></article>').join('');
+  byId(id).innerHTML = rounds.map(r=>'<article class="card"><h3>第 '+r.round+' 轮'+(states[r.state]?' · '+states[r.state]:'')+'</h3><strong>'+r.done+' / '+r.total+'</strong><progress aria-label="平台完成进度" value="'+r.done+'" max="'+r.total+'"></progress><p>运行 '+r.running+' · 待调度 '+r.init+' · 报错 '+r.error+' · 已终止 '+r.killed+'</p><p>可见归档 '+r.archives+' · 已评分 '+r.scored+' · 满分 '+r.passed+'</p>'+(r.gpu_submitted===undefined?'':'<p>推理实例 '+(r.gpu_serving?'服务中':r.gpu_running?'启动中':r.gpu_submitted?'已提交 MLP':r.state==='ERROR'||r.state==='KILLED'?'已终止':'等待提交')+'</p>')+'</article>' ).join('');
 }
 function render() {
   byId('rollout-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.rollout.updated));
