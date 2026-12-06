@@ -4,12 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="MiniMax rollout 与 GEE v3 续训评测汇总">
 <title>GEE v3 实验进度</title>
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=2" defer></script>
 </head>
 <body><main>
 <header><div><h1>GEE v3 实验进度</h1><p>MiniMax 数据采样与 GLM / DeepSeek 续训评测</p></div><button id="refresh" type="button">刷新数据</button></header>
 <p id="notice" role="status"></p>
 <section><div class="section-head"><h2>MiniMax · GEE Core rollout</h2><time id="rollout-time"></time></div><div id="rounds" class="cards"></div></section>
+<section id="teacher-section">
+<div class="section-head"><h2>DeepSeek step-8 · OpenClaw 自采样</h2><time id="teacher-time"></time></div>
+<p>p01 共 920 题，每题两次，计划 1,840 次。满分按 GEE 最终评分统计。</p>
+<div id="teacher-rounds" class="cards"><p>等待采集</p></div><p id="teacher-summary"></p></section>
 <section><div class="section-head"><h2>各模型已出分结果</h2><time id="evaluation-time"></time></div>
 <p>本组完成三轮的题目用于统计三次指标。各模型的题集可能不同。</p><div id="standalone"></div></section>
 <section><h2>同题对比</h2><nav id="cohorts" aria-label="对比题集"><button data-cohort="shared" aria-pressed="true">三模型共同题</button><button data-cohort="glm" aria-pressed="false">GLM vs 6600</button><button data-cohort="deepseek" aria-pressed="false">DeepSeek vs 6600</button></nav>

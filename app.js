@@ -27,17 +27,30 @@ function compare() {
     return [labels[k],m.passes+'/'+m.questions*3,...scores(m).map((value,i)=>percent(value)+(k==='baseline'?'':' ('+delta(value,baseline[i])+')'))];
   }));
 }
+const states = {INIT:'初始化', RUNNING:'运行中', DONE:'已完成', ERROR:'失败', KILLED:'已终止'};
+function renderRounds(id, rounds) {
+  byId(id).innerHTML = rounds.map(r=>'<article class="card"><h3>第 '+r.round+' 轮'+(states[r.state]?' · '+states[r.state]:'')+'</h3><strong>'+r.done+' / '+r.total+'</strong><progress aria-label="平台完成进度" value="'+r.done+'" max="'+r.total+'"></progress><p>运行 '+r.running+' · 待调度 '+r.init+' · 报错 '+r.error+' · 已终止 '+r.killed+'</p><p>可见归档 '+r.archives+' · 已评分 '+r.scored+' · 满分 '+r.passed+'</p></article>').join('');
+}
 function render() {
   byId('rollout-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.rollout.updated));
   byId('evaluation-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.evaluation.updated));
-  byId('rounds').innerHTML = snapshot.rollout.data.map(r=>'<article class="card"><h3>第 '+r.round+' 轮</h3><strong>'+r.done+' / '+r.total+'</strong><progress aria-label="平台完成进度" value="'+r.done+'" max="'+r.total+'"></progress><p>运行 '+r.running+' · 待调度 '+r.init+' · 报错 '+r.error+'</p><p>可见归档 '+r.archives+' · 已评分 '+r.scored+' · 满分 '+r.passed+'</p></article>').join('');
+  renderRounds('rounds', snapshot.rollout.data);
+  const teacher = snapshot.teacher_rollout;
+  if (teacher) {
+    byId('teacher-time').textContent = '采集于 '+timeFormat.format(new Date(teacher.updated));
+    renderRounds('teacher-rounds', teacher.data.rounds);
+    const total = field => teacher.data.rounds.reduce((sum, round) => sum + round[field], 0);
+    const exported = teacher.data.exported_reward1;
+    byId('teacher-summary').textContent = '合计已评分 '+total('scored')+' 条，最终满分 '+total('passed')+
+      ' 条。'+(exported === null ? '满分 JSONL 等待首次导出。' : '满分 JSONL 已导出 '+exported+' 条。');
+  }
   const models=snapshot.evaluation.data.models;
   byId('standalone').innerHTML=table(['模型','通过／已出分','三轮齐全题','avg@3','pass@3','pass³'],order.map(k=>{
     const m=models[k];
     return [labels[k],m.passed+'/'+m.scored+'（'+percent(rate(m.passed,m.scored))+'）',m.standalone.questions,...scores(m.standalone).map(percent)];
   }));
   compare();
-  const oldest=Math.min(Date.parse(snapshot.rollout.updated),Date.parse(snapshot.evaluation.updated));
+  const oldest=Math.min(...[snapshot.rollout,snapshot.evaluation,snapshot.teacher_rollout].filter(Boolean).map(s=>Date.parse(s.updated)));
   byId('notice').textContent=Date.now()-oldest>65*60*1000?'部分数据超过 65 分钟未更新，页面保留上次成功快照。':'';
 }
 async function refresh() {
