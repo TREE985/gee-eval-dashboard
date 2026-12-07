@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-08T06:30:02+08:00",
+    "updated": "2026-12-08T07:00:42+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,20 +87,20 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-08T06:30:04+08:00",
+    "updated": "2026-12-08T07:00:44+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 164,
+        "done": 166,
         "running": 200,
-        "init": 556,
+        "init": 554,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 167,
-        "scored": 164,
-        "passed": 140
+        "archives": 168,
+        "scored": 166,
+        "passed": 142
       },
       {
         "round": 2,
@@ -111,44 +111,44 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 142,
-        "scored": 142,
-        "passed": 125
+        "archives": 143,
+        "scored": 143,
+        "passed": 126
       },
       {
         "round": 3,
         "total": 920,
-        "done": 135,
+        "done": 138,
         "running": 200,
-        "init": 585,
+        "init": 582,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 138,
-        "scored": 136,
-        "passed": 117
+        "archives": 141,
+        "scored": 139,
+        "passed": 120
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-08T06:30:16+08:00",
+    "updated": "2026-12-08T07:00:50+08:00",
     "data": {
       "rounds": [
         {
           "round": 1,
           "state": "RUNNING",
           "total": 920,
-          "done": 751,
-          "running": 169,
+          "done": 753,
+          "running": 167,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 789,
-          "scored": 752,
-          "passed": 633
+          "archives": 791,
+          "scored": 754,
+          "passed": 635
         },
         {
           "round": 2,
@@ -167,7 +167,7 @@
           "passed": 636
         }
       ],
-      "exported_reward1": 1268
+      "exported_reward1": 1269
     }
   }
 }
