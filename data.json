@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-08T07:00:42+08:00",
+    "updated": "2026-12-08T07:30:07+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-08T07:00:44+08:00",
+    "updated": "2026-12-08T07:30:09+08:00",
     "data": [
       {
         "round": 1,
@@ -98,57 +98,57 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 168,
+        "archives": 169,
         "scored": 166,
         "passed": 142
       },
       {
         "round": 2,
         "total": 920,
-        "done": 142,
+        "done": 143,
         "running": 200,
-        "init": 578,
+        "init": 577,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 143,
+        "archives": 144,
         "scored": 143,
         "passed": 126
       },
       {
         "round": 3,
         "total": 920,
-        "done": 138,
+        "done": 139,
         "running": 200,
-        "init": 582,
+        "init": 581,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 141,
-        "scored": 139,
-        "passed": 120
+        "scored": 140,
+        "passed": 121
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-08T07:00:50+08:00",
+    "updated": "2026-12-08T07:30:12+08:00",
     "data": {
       "rounds": [
         {
           "round": 1,
           "state": "RUNNING",
           "total": 920,
-          "done": 753,
-          "running": 167,
+          "done": 754,
+          "running": 166,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 791,
-          "scored": 754,
-          "passed": 635
+          "archives": 792,
+          "scored": 755,
+          "passed": 636
         },
         {
           "round": 2,
@@ -167,7 +167,7 @@
           "passed": 636
         }
       ],
-      "exported_reward1": 1269
+      "exported_reward1": 1271
     }
   }
 }
