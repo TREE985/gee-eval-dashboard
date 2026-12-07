@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-08T01:00:03+08:00",
+    "updated": "2026-12-08T01:30:02+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-08T01:00:04+08:00",
+    "updated": "2026-12-08T01:30:04+08:00",
     "data": [
       {
         "round": 1,
@@ -105,69 +105,69 @@
       {
         "round": 2,
         "total": 920,
-        "done": 130,
+        "done": 131,
         "running": 200,
-        "init": 590,
+        "init": 589,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 131,
-        "scored": 130,
-        "passed": 115
+        "scored": 131,
+        "passed": 116
       },
       {
         "round": 3,
         "total": 920,
-        "done": 122,
+        "done": 123,
         "running": 200,
-        "init": 598,
+        "init": 597,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 123,
-        "scored": 123,
-        "passed": 106
+        "archives": 125,
+        "scored": 124,
+        "passed": 107
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-08T01:00:08+08:00",
+    "updated": "2026-12-08T01:30:07+08:00",
     "data": {
       "rounds": [
         {
           "round": 1,
           "state": "RUNNING",
           "total": 920,
-          "done": 654,
-          "running": 266,
+          "done": 684,
+          "running": 236,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 4,
           "gpu_running": 4,
           "gpu_serving": 4,
-          "archives": 757,
-          "scored": 658,
-          "passed": 561
+          "archives": 759,
+          "scored": 688,
+          "passed": 584
         },
         {
           "round": 2,
           "state": "RUNNING",
           "total": 920,
-          "done": 649,
-          "running": 271,
+          "done": 677,
+          "running": 243,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 4,
           "gpu_running": 4,
           "gpu_serving": 4,
-          "archives": 761,
-          "scored": 652,
-          "passed": 556
+          "archives": 763,
+          "scored": 678,
+          "passed": 578
         }
       ],
-      "exported_reward1": 1104
+      "exported_reward1": 1149
     }
   }
 }
