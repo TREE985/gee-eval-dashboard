@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-07T11:00:02+08:00",
+    "updated": "2026-12-07T11:30:43+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-07T11:00:04+08:00",
+    "updated": "2026-12-07T11:30:45+08:00",
     "data": [
       {
         "round": 1,
@@ -98,40 +98,40 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 94,
+        "archives": 95,
         "scored": 94,
         "passed": 83
       },
       {
         "round": 2,
         "total": 920,
-        "done": 71,
+        "done": 74,
         "running": 200,
-        "init": 649,
+        "init": 646,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 72,
-        "scored": 71,
-        "passed": 65
+        "archives": 75,
+        "scored": 75,
+        "passed": 69
       },
       {
         "round": 3,
         "total": 920,
-        "done": 79,
-        "running": 200,
-        "init": 641,
+        "done": 84,
+        "running": 199,
+        "init": 637,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 82,
-        "scored": 81,
-        "passed": 74
+        "archives": 85,
+        "scored": 85,
+        "passed": 77
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-07T11:00:07+08:00",
+    "updated": "2026-12-07T11:30:47+08:00",
     "data": {
       "rounds": [
         {
@@ -144,8 +144,8 @@
           "killed": 0,
           "state": "RUNNING",
           "gpu_submitted": 1,
-          "gpu_running": 0,
-          "gpu_serving": 0,
+          "gpu_running": 1,
+          "gpu_serving": 1,
           "archives": 0,
           "scored": 0,
           "passed": 0
@@ -153,9 +153,9 @@
         {
           "round": 2,
           "total": 920,
-          "done": 41,
+          "done": 53,
           "running": 200,
-          "init": 679,
+          "init": 667,
           "error": 0,
           "killed": 0,
           "state": "RUNNING",
