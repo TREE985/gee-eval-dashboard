@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-08T04:30:31+08:00",
+    "updated": "2026-12-08T05:00:05+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-08T04:30:33+08:00",
+    "updated": "2026-12-08T05:00:07+08:00",
     "data": [
       {
         "round": 1,
@@ -98,55 +98,55 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 162,
+        "archives": 163,
         "scored": 160,
         "passed": 137
       },
       {
         "round": 2,
         "total": 920,
-        "done": 136,
+        "done": 138,
         "running": 200,
-        "init": 584,
+        "init": 582,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 137,
-        "scored": 136,
-        "passed": 119
+        "archives": 139,
+        "scored": 138,
+        "passed": 121
       },
       {
         "round": 3,
         "total": 920,
-        "done": 131,
+        "done": 132,
         "running": 200,
-        "init": 589,
+        "init": 588,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 132,
-        "scored": 132,
-        "passed": 114
+        "archives": 134,
+        "scored": 133,
+        "passed": 115
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-08T04:30:37+08:00",
+    "updated": "2026-12-08T05:00:10+08:00",
     "data": {
       "rounds": [
         {
           "round": 1,
           "state": "RUNNING",
           "total": 920,
-          "done": 747,
-          "running": 173,
+          "done": 749,
+          "running": 171,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 779,
+          "archives": 783,
           "scored": 749,
           "passed": 631
         },
@@ -154,20 +154,20 @@
           "round": 2,
           "state": "RUNNING",
           "total": 920,
-          "done": 747,
-          "running": 173,
+          "done": 750,
+          "running": 170,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 786,
-          "scored": 748,
-          "passed": 631
+          "archives": 788,
+          "scored": 751,
+          "passed": 632
         }
       ],
-      "exported_reward1": 1260
+      "exported_reward1": 1263
     }
   }
 }
