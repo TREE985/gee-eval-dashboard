@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-07T13:23:48+08:00",
+    "updated": "2026-12-07T13:30:03+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,31 +87,31 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-07T13:23:50+08:00",
+    "updated": "2026-12-07T13:30:05+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 105,
+        "done": 106,
         "running": 200,
-        "init": 615,
+        "init": 614,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 106,
+        "archives": 107,
         "scored": 106,
         "passed": 91
       },
       {
         "round": 2,
         "total": 920,
-        "done": 84,
+        "done": 86,
         "running": 200,
-        "init": 636,
+        "init": 634,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 86,
+        "archives": 87,
         "scored": 86,
         "passed": 80
       },
@@ -124,14 +124,14 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 91,
+        "archives": 92,
         "scored": 91,
         "passed": 82
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-07T13:23:56+08:00",
+    "updated": "2026-12-07T13:30:08+08:00",
     "data": {
       "rounds": [
         {
@@ -144,8 +144,8 @@
           "error": 0,
           "killed": 0,
           "gpu_submitted": 4,
-          "gpu_running": 0,
-          "gpu_serving": 0,
+          "gpu_running": 4,
+          "gpu_serving": 4,
           "archives": 0,
           "scored": 0,
           "passed": 0
@@ -160,8 +160,8 @@
           "error": 0,
           "killed": 0,
           "gpu_submitted": 4,
-          "gpu_running": 0,
-          "gpu_serving": 0,
+          "gpu_running": 4,
+          "gpu_serving": 2,
           "archives": 0,
           "scored": 0,
           "passed": 0
