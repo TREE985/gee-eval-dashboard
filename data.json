@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-09T00:30:13+08:00",
+    "updated": "2026-12-09T01:00:16+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-09T00:30:18+08:00",
+    "updated": "2026-12-09T01:00:20+08:00",
     "data": [
       {
         "round": 1,
@@ -99,39 +99,39 @@
         "killed": 0,
         "state": "RUNNING",
         "archives": 192,
-        "scored": 188,
-        "passed": 163
+        "scored": 189,
+        "passed": 164
       },
       {
         "round": 2,
         "total": 920,
-        "done": 170,
+        "done": 171,
         "running": 200,
-        "init": 550,
+        "init": 549,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 172,
-        "scored": 170,
-        "passed": 153
+        "archives": 173,
+        "scored": 171,
+        "passed": 154
       },
       {
         "round": 3,
         "total": 920,
-        "done": 162,
+        "done": 164,
         "running": 200,
-        "init": 558,
+        "init": 556,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 166,
-        "scored": 164,
-        "passed": 144
+        "archives": 167,
+        "scored": 165,
+        "passed": 145
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-09T00:30:21+08:00",
+    "updated": "2026-12-09T01:00:23+08:00",
     "data": {
       "rounds": [
         {
@@ -154,51 +154,51 @@
           "round": 2,
           "state": "RUNNING",
           "total": 920,
-          "done": 845,
-          "running": 75,
+          "done": 848,
+          "running": 72,
           "init": 0,
           "error": 0,
           "killed": 0,
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 885,
-          "scored": 847,
-          "passed": 706
+          "archives": 889,
+          "scored": 849,
+          "passed": 708
         }
       ],
-      "exported_reward1": 1396
+      "exported_reward1": 1400
     }
   },
   "rpm": {
-    "updated": "2026-12-09T00:55:03+08:00",
+    "updated": "2026-12-09T01:00:03+08:00",
     "data": {
-      "start": "00:25",
-      "end": "00:55",
+      "start": "00:30",
+      "end": "01:00",
       "rows": [
         {
-          "last5": 0,
-          "total": 9,
+          "last5": 2,
+          "total": 15,
           "peak": 2,
-          "minutes": 7
+          "minutes": 13
         },
         {
           "last5": 0,
-          "total": 2,
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        },
+        {
+          "last5": 0,
+          "total": 3,
           "peak": 1,
-          "minutes": 2
+          "minutes": 3
         },
         {
           "last5": 0,
           "total": 6,
-          "peak": 1,
-          "minutes": 6
-        },
-        {
-          "last5": 0,
-          "total": 10,
-          "peak": 3,
-          "minutes": 7
+          "peak": 2,
+          "minutes": 5
         },
         {
           "last5": 0,
@@ -214,27 +214,27 @@
         }
       ],
       "combined": {
-        "last5": 0,
-        "total": 27,
+        "last5": 2,
+        "total": 24,
         "peak": 3,
-        "minutes": 16
+        "minutes": 17
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-09T00:30:15+08:00",
+    "updated": "2026-12-09T01:00:18+08:00",
     "data": {
       "total": 920,
-      "done": 38,
-      "running": 200,
-      "init": 681,
+      "done": 40,
+      "running": 199,
+      "init": 680,
       "error": 1,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-09T00:30:03+08:00",
+    "updated": "2026-12-09T01:00:04+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -248,6 +248,14 @@
       "scored": 847,
       "passed": 719,
       "hours": [
+        {
+          "hour": "12/09 01:00",
+          "archives": 0,
+          "scored": 0,
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        },
         {
           "hour": "12/09 00:00",
           "archives": 0,
@@ -356,7 +364,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-09T00:30:08+08:00",
+    "updated": "2026-12-09T01:00:10+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -370,6 +378,14 @@
       "scored": 920,
       "passed": 821,
       "hours": [
+        {
+          "hour": "12/09 01:00",
+          "archives": 0,
+          "scored": 0,
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        },
         {
           "hour": "12/09 00:00",
           "archives": 0,
