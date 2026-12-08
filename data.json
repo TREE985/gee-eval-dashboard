@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-08T12:00:03+08:00",
+    "updated": "2026-12-08T12:09:13+08:00",
     "data": {
       "models": {
         "glm": {
@@ -87,7 +87,7 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-08T12:00:05+08:00",
+    "updated": "2026-12-08T12:09:17+08:00",
     "data": [
       {
         "round": 1,
@@ -119,19 +119,19 @@
         "round": 3,
         "total": 920,
         "done": 147,
-        "running": 199,
-        "init": 574,
+        "running": 200,
+        "init": 573,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 149,
+        "archives": 150,
         "scored": 148,
         "passed": 129
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-08T12:00:08+08:00",
+    "updated": "2026-12-08T12:09:22+08:00",
     "data": {
       "rounds": [
         {
@@ -146,7 +146,7 @@
           "gpu_submitted": 1,
           "gpu_running": 1,
           "gpu_serving": 1,
-          "archives": 818,
+          "archives": 819,
           "scored": 782,
           "passed": 653
         },
@@ -163,11 +163,52 @@
           "gpu_running": 1,
           "gpu_serving": 1,
           "archives": 824,
-          "scored": 785,
-          "passed": 662
+          "scored": 786,
+          "passed": 663
         }
       ],
       "exported_reward1": 1315
+    }
+  },
+  "rpm": {
+    "updated": "2026-12-08T12:09:14+08:00",
+    "data": {
+      "start": "11:39",
+      "end": "12:09",
+      "rows": [
+        {
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        },
+        {
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        },
+        {
+          "total": 4,
+          "peak": 2,
+          "minutes": 3
+        },
+        {
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        }
+      ]
+    }
+  },
+  "dp100": {
+    "updated": "2026-12-08T12:09:15+08:00",
+    "data": {
+      "total": 920,
+      "done": 0,
+      "running": 200,
+      "init": 720,
+      "error": 0,
+      "killed": 0,
+      "state": "RUNNING"
     }
   }
 }
