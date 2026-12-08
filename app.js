@@ -90,12 +90,14 @@ function renderRPM(){
   if(!block)return;
   const d=block.data;
   byId('rpm-time').textContent=timeFormat.format(new Date(block.updated))+' 更新 · '+d.start+'–'+d.end;
+  const short=r=>r.last5?(r.last5/5).toFixed(2)+' RPM':'待归档';
+  if(Date.now()-Date.parse(block.updated)>10*60000)byId('rpm-time').textContent+=' · 更新延迟';
   if(d.combined){
     const c=d.combined;
-    byId('combined-rpm').textContent='六组合计 · 平均 '+(c.total/30).toFixed(2)+' RPM · 峰值 '+c.peak+' RPM · 成功请求 '+c.total+' 次 · 共享额度 100 RPM';
+    byId('combined-rpm').textContent='六组合计 · 近 5 分钟 '+short(c)+' · 近 30 分钟 '+(c.total/30).toFixed(2)+' RPM · 峰值 '+c.peak+' RPM · 成功请求 '+c.total+' 次 · 共享额度 100 RPM';
   }
-  byId('rpm-table').innerHTML=table(['任务','平均 RPM','峰值 RPM','成功请求','配置上限','额度利用率'],d.rows.map((r,i)=>{
+  byId('rpm-table').innerHTML=table(['任务','近 5 分钟','近 30 分钟 RPM','峰值 RPM','成功请求','配置上限','额度利用率'],d.rows.map((r,i)=>{
     const cap=i===4?95:i?30:10;
-    return [i===5?'20 Worker · DP200':i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
+    return [i===5?'20 Worker · DP200':i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',short(r),r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
   }));
 }
