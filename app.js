@@ -33,12 +33,14 @@ function renderRounds(id, rounds) {
 }
 function render() {
   renderRPM();
-  const w=snapshot.w30;
+  for(const id of ["w20","w30"]){
+  const w=snapshot[id];
   if(w){
     const a=w.data;
-    byId('w30-time').textContent='采集于 '+timeFormat.format(new Date(w.updated));
-    byId('w30-summary').textContent=(states[a.state]||'状态待确认')+' · 平台完成 '+a.done+' / '+a.total+' · 异常 '+a.error+' · 累计对话轨迹 '+a.archives+' · 已评分 '+a.scored+' · 满分 '+a.passed;
-    byId('hour-table').innerHTML=table(['小时起始','轨迹','待核验','异常包','已评分','满分','满分率'],a.hours.map((h,i)=>[h.hour+(i?'':' · 进行中'),h.archives,h.pending,h.failed,h.scored,h.passed,h.scored?percent(rate(h.passed,h.scored)):'—']));
+    byId(id+'-time').textContent='采集于 '+timeFormat.format(new Date(w.updated));
+    byId(id+'-summary').textContent=(states[a.state]||'状态待确认')+ (a.ready==null?'':' · Agent 就绪 '+a.ready+'/'+id.slice(1))+' · 平台完成 '+a.done+' / '+a.total+' · 异常 '+a.error+' · 累计对话轨迹 '+a.archives+' · 已评分 '+a.scored+' · 满分 '+a.passed;
+    byId(id==='w20'?'hour-table20':'hour-table').innerHTML=table(['小时起始','轨迹','待核验','异常包','已评分','满分','满分率'],a.hours.map((h,i)=>[h.hour+(i?'':' · 进行中'),h.archives,h.pending,h.failed,h.scored,h.passed,h.scored?percent(rate(h.passed,h.scored)):'—']));
+  }
   }
   byId('rollout-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.rollout.updated));
   byId('evaluation-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.evaluation.updated));
@@ -58,7 +60,7 @@ function render() {
     return [labels[k],m.passed+'/'+m.scored+'（'+percent(rate(m.passed,m.scored))+'）',m.standalone.questions,...scores(m.standalone).map(percent)];
   }));
   compare();
-  const oldest=Math.min(...[snapshot.rollout,snapshot.evaluation,snapshot.teacher_rollout,snapshot.w30,snapshot.rpm].filter(Boolean).map(s=>Date.parse(s.updated)));
+  const oldest=Math.min(...[snapshot.rollout,snapshot.evaluation,snapshot.teacher_rollout,snapshot.w30,snapshot.w20,snapshot.rpm].filter(Boolean).map(s=>Date.parse(s.updated)));
   byId('notice').textContent=Date.now()-oldest>65*60*1000?'部分数据超过 65 分钟未更新，页面保留上次成功快照。':'';
 }
 async function refresh() {
@@ -88,8 +90,12 @@ function renderRPM(){
   if(!block)return;
   const d=block.data;
   byId('rpm-time').textContent=timeFormat.format(new Date(block.updated))+' 更新 · '+d.start+'–'+d.end;
+  if(d.combined){
+    const c=d.combined;
+    byId('combined-rpm').textContent='六组合计 · 平均 '+(c.total/30).toFixed(2)+' RPM · 峰值 '+c.peak+' RPM · 成功请求 '+c.total+' 次 · 共享额度 100 RPM';
+  }
   byId('rpm-table').innerHTML=table(['任务','平均 RPM','峰值 RPM','成功请求','配置上限','额度利用率'],d.rows.map((r,i)=>{
     const cap=i===4?95:i?30:10;
-    return [i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
+    return [i===5?'20 Worker · DP200':i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
   }));
 }
