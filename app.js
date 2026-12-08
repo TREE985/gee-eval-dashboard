@@ -33,6 +33,13 @@ function renderRounds(id, rounds) {
 }
 function render() {
   renderRPM();
+  const w=snapshot.w30;
+  if(w){
+    const a=w.data;
+    byId('w30-time').textContent='采集于 '+timeFormat.format(new Date(w.updated));
+    byId('w30-summary').textContent=(states[a.state]||'状态待确认')+' · 平台完成 '+a.done+' / '+a.total+' · 异常 '+a.error+' · 累计对话轨迹 '+a.archives+' · 已评分 '+a.scored+' · 满分 '+a.passed;
+    byId('hour-table').innerHTML=table(['小时起始','轨迹','待核验','异常包','已评分','满分','满分率'],a.hours.map((h,i)=>[h.hour+(i?'':' · 进行中'),h.archives,h.pending,h.failed,h.scored,h.passed,h.scored?percent(rate(h.passed,h.scored)):'—']));
+  }
   byId('rollout-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.rollout.updated));
   byId('evaluation-time').textContent = '采集于 '+timeFormat.format(new Date(snapshot.evaluation.updated));
   renderRounds('rounds', snapshot.rollout.data);
@@ -51,7 +58,7 @@ function render() {
     return [labels[k],m.passed+'/'+m.scored+'（'+percent(rate(m.passed,m.scored))+'）',m.standalone.questions,...scores(m.standalone).map(percent)];
   }));
   compare();
-  const oldest=Math.min(...[snapshot.rollout,snapshot.evaluation,snapshot.teacher_rollout].filter(Boolean).map(s=>Date.parse(s.updated)));
+  const oldest=Math.min(...[snapshot.rollout,snapshot.evaluation,snapshot.teacher_rollout,snapshot.w30,snapshot.rpm].filter(Boolean).map(s=>Date.parse(s.updated)));
   byId('notice').textContent=Date.now()-oldest>65*60*1000?'部分数据超过 65 分钟未更新，页面保留上次成功快照。':'';
 }
 async function refresh() {
@@ -82,7 +89,7 @@ function renderRPM(){
   const d=block.data;
   byId('rpm-time').textContent=timeFormat.format(new Date(block.updated))+' 更新 · '+d.start+'–'+d.end;
   byId('rpm-table').innerHTML=table(['任务','平均 RPM','峰值 RPM','成功请求','配置上限','额度利用率'],d.rows.map((r,i)=>{
-    const cap=i?30:10;
-    return [i?'原 R'+i+' · DP10':'新 · DP100',r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
+    const cap=i===4?95:i?30:10;
+    return [i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
   }));
 }

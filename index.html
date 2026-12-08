@@ -4,12 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="MiniMax rollout 与 GEE v3 续训评测汇总">
 <title>GEE v3 实验进度</title>
-<link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=5" defer></script>
 </head>
 <body><main>
 <header><div><h1>GEE v3 实验进度</h1><p>MiniMax 数据采样与 GLM / DeepSeek 续训评测</p></div><button id="refresh" type="button">刷新数据</button></header>
 <p id="notice" role="status"></p>
 <section><div class="section-head"><h2>MiniMax · GEE Core rollout</h2><time id="rollout-time"></time></div><div id="rounds" class="cards"></div></section>
+<section id="w30"><div class="section-head"><h2>MiniMax · 30 Worker 每小时产出</h2><time id="w30-time"></time></div>
+<p id="w30-summary">等待采集</p><div id="hour-table" style="max-height:340px;overflow:auto"></div>
+<p>按轨迹归档时间分组（北京时间），评分完成后回填到原小时。首小时从 12:33 起，本小时尚未结束。满分率按已评分轨迹计算。</p></section>
 <section id="rpm"><div class="section-head"><h2>MiniMax · 每分钟成功请求数</h2><time id="rpm-time"></time></div><p id="dp-status"></p><div id="rpm-table"></div><p>按北京时间最近 30 个完整分钟统计，每半小时更新。按响应创建时间去重计数，排除自检和失败请求。轨迹完成后才归档，观测值为下限，未计入其他调用方。</p></section>
 <section id="teacher-section">
 <div class="section-head"><h2>DeepSeek step-8 · OpenClaw 自采样</h2><time id="teacher-time"></time></div>
