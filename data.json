@@ -1,25 +1,25 @@
 {
   "evaluation": {
-    "updated": "2026-12-09T23:00:23+08:00",
+    "updated": "2026-12-09T23:30:13+08:00",
     "data": {
       "models": {
         "minimax": {
-          "scored": 413,
-          "passed": 112,
+          "scored": 449,
+          "passed": 115,
           "standalone": {
-            "questions": 136,
-            "passes": 112,
-            "any": 55,
+            "questions": 149,
+            "passes": 115,
+            "any": 58,
             "all": 22
           }
         },
         "minimax2": {
-          "scored": 165,
-          "passed": 59,
+          "scored": 191,
+          "passed": 61,
           "standalone": {
-            "questions": 53,
-            "passes": 58,
-            "any": 31,
+            "questions": 61,
+            "passes": 60,
+            "any": 32,
             "all": 8
           }
         },
@@ -85,43 +85,43 @@
         },
         "minimax": {
           "baseline": {
-            "questions": 136,
-            "passes": 108,
-            "any": 54,
+            "questions": 149,
+            "passes": 111,
+            "any": 56,
             "all": 17
           },
           "minimax": {
-            "questions": 136,
-            "passes": 112,
-            "any": 55,
+            "questions": 149,
+            "passes": 115,
+            "any": 58,
             "all": 22
           }
         },
         "minimax2": {
           "baseline": {
-            "questions": 53,
-            "passes": 63,
-            "any": 29,
+            "questions": 61,
+            "passes": 65,
+            "any": 31,
             "all": 11
           },
           "minimax2": {
-            "questions": 53,
-            "passes": 58,
-            "any": 31,
+            "questions": 61,
+            "passes": 60,
+            "any": 32,
             "all": 8
           }
         },
         "epochs": {
           "minimax": {
-            "questions": 53,
-            "passes": 63,
-            "any": 28,
+            "questions": 61,
+            "passes": 65,
+            "any": 30,
             "all": 16
           },
           "minimax2": {
-            "questions": 53,
-            "passes": 58,
-            "any": 31,
+            "questions": 61,
+            "passes": 60,
+            "any": 32,
             "all": 8
           }
         },
@@ -147,59 +147,59 @@
         },
         "four": {
           "baseline": {
-            "questions": 136,
-            "passes": 108,
-            "any": 54,
+            "questions": 149,
+            "passes": 111,
+            "any": 56,
             "all": 17
           },
           "glm": {
-            "questions": 136,
+            "questions": 149,
             "passes": 99,
             "any": 54,
             "all": 13
           },
           "deepseek": {
-            "questions": 136,
-            "passes": 123,
-            "any": 63,
+            "questions": 149,
+            "passes": 127,
+            "any": 66,
             "all": 22
           },
           "minimax": {
-            "questions": 136,
-            "passes": 112,
-            "any": 55,
+            "questions": 149,
+            "passes": 115,
+            "any": 58,
             "all": 22
           }
         },
         "five": {
           "minimax": {
-            "questions": 53,
-            "passes": 63,
-            "any": 28,
+            "questions": 61,
+            "passes": 65,
+            "any": 30,
             "all": 16
           },
           "minimax2": {
-            "questions": 53,
-            "passes": 58,
-            "any": 31,
+            "questions": 61,
+            "passes": 60,
+            "any": 32,
             "all": 8
           },
           "glm": {
-            "questions": 53,
-            "passes": 55,
-            "any": 27,
+            "questions": 61,
+            "passes": 57,
+            "any": 28,
             "all": 11
           },
           "deepseek": {
-            "questions": 53,
-            "passes": 71,
-            "any": 32,
+            "questions": 61,
+            "passes": 74,
+            "any": 34,
             "all": 16
           },
           "baseline": {
-            "questions": 53,
-            "passes": 63,
-            "any": 29,
+            "questions": 61,
+            "passes": 65,
+            "any": 31,
             "all": 11
           }
         }
@@ -208,51 +208,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-09T23:00:34+08:00",
+    "updated": "2026-12-09T23:30:27+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 220,
+        "done": 221,
         "running": 200,
-        "init": 500,
+        "init": 499,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 223,
-        "scored": 220,
-        "passed": 187
+        "archives": 224,
+        "scored": 221,
+        "passed": 188
       },
       {
         "round": 2,
         "total": 920,
-        "done": 196,
+        "done": 197,
         "running": 200,
-        "init": 524,
+        "init": 523,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 199,
-        "scored": 196,
-        "passed": 178
+        "scored": 197,
+        "passed": 179
       },
       {
         "round": 3,
         "total": 920,
-        "done": 190,
+        "done": 191,
         "running": 200,
-        "init": 530,
+        "init": 529,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 194,
-        "scored": 191,
-        "passed": 170
+        "scored": 192,
+        "passed": 171
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-09T23:00:37+08:00",
+    "updated": "2026-12-09T23:30:30+08:00",
     "data": {
       "rounds": [
         {
@@ -292,28 +292,28 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-09T23:25:02+08:00",
+    "updated": "2026-12-09T23:30:02+08:00",
     "data": {
-      "start": "22:55",
-      "end": "23:25",
+      "start": "23:00",
+      "end": "23:30",
       "rows": [
         {
-          "last5": 0,
-          "total": 17,
+          "last5": 4,
+          "total": 28,
           "peak": 3,
-          "minutes": 9
+          "minutes": 19
         },
         {
           "last5": 0,
-          "total": 5,
+          "total": 1,
           "peak": 1,
-          "minutes": 5
+          "minutes": 1
         },
         {
           "last5": 0,
-          "total": 2,
-          "peak": 2,
-          "minutes": 1
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
         },
         {
           "last5": 0,
@@ -335,27 +335,27 @@
         }
       ],
       "combined": {
-        "last5": 0,
-        "total": 24,
-        "peak": 5,
-        "minutes": 11
+        "last5": 4,
+        "total": 29,
+        "peak": 3,
+        "minutes": 20
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-09T23:00:32+08:00",
+    "updated": "2026-12-09T23:30:22+08:00",
     "data": {
       "total": 920,
-      "done": 176,
+      "done": 180,
       "running": 200,
-      "init": 543,
+      "init": 539,
       "error": 1,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-09T23:00:12+08:00",
+    "updated": "2026-12-09T23:30:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -661,7 +661,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-09T23:00:17+08:00",
+    "updated": "2026-12-09T23:30:08+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -951,11 +951,11 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-09T23:00:31+08:00",
+    "updated": "2026-12-09T23:30:21+08:00",
     "data": {
-      "init": 145,
-      "running": 200,
-      "done": 165,
+      "init": 122,
+      "running": 197,
+      "done": 191,
       "error": 0,
       "killed": 0,
       "total": 510,
