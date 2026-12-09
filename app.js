@@ -1,10 +1,10 @@
-const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 数据续训 · step-4'};
+const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 1ep · step-4', minimax2: 'MiniMax 2ep · step-7'};
 const order = Object.keys(labels);
 const byId = id => document.getElementById(id);
 const rate = (n, d) => d ? n / d * 100 : null;
 const percent = value => value === null ? '—' : value.toFixed(2) + '%';
 const timeFormat = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-let snapshot, active = 'four';
+let snapshot, active = 'epochs';
 function scores(m) {
   return [rate(m.passes, m.questions * 3), rate(m.any, m.questions), rate(m.all, m.questions)];
 }
@@ -20,16 +20,17 @@ function table(headers, rows) {
 }
 function compare() {
   const cohort = snapshot.evaluation.data.cohorts[active];
-  if (!cohort?.baseline?.questions) {
+  const ref = active === 'epochs' ? 'minimax' : 'baseline';
+  if (!cohort?.[ref]?.questions) {
     byId('cohort-note').textContent='等待共同题出齐三轮评分。';
     byId('comparison').innerHTML='';
     return;
   }
-  const baseline = scores(cohort.baseline);
-  byId('cohort-note').textContent = cohort.baseline.questions + ' 道共同题，每题三轮。括号内为相对 6600 的百分点变化。';
+  const baseline = scores(cohort[ref]);
+  byId('cohort-note').textContent = cohort[ref].questions + ' 道共同题，每题三轮。括号内为相对 '+labels[ref]+' 的百分点变化。';
   byId('comparison').innerHTML = table(['模型','通过执行','avg@3','pass@3','pass³'], order.filter(k=>cohort[k]).map(k=>{
     const m=cohort[k];
-    return [labels[k],m.passes+'/'+m.questions*3,...scores(m).map((value,i)=>percent(value)+(k==='baseline'?'':' ('+delta(value,baseline[i])+')'))];
+    return [labels[k],m.passes+'/'+m.questions*3,...scores(m).map((value,i)=>percent(value)+(k===ref?'':' ('+delta(value,baseline[i])+')'))];
   }));
 }
 const states = {INIT:'初始化', RUNNING:'运行中', DONE:'已完成', ERROR:'失败', KILLED:'已终止'};
@@ -59,6 +60,8 @@ function render() {
     byId('teacher-summary').textContent = '合计已评分 '+total('scored')+' 条，最终满分 '+total('passed')+
       ' 条。'+(exported === null ? '满分 JSONL 等待首次导出。' : '满分 JSONL 已导出 '+exported+' 条。');
   }
+  const job=snapshot.step7_status?.data;
+  if (job) byId('step7-status').textContent='MiniMax 2ep 作业'+(states[job.state] || job.state)+' · 已完成 '+job.done+'/'+job.total+' · 已终止 '+job.killed;
   const models=snapshot.evaluation.data.models;
   const proof=snapshot.evaluation.data.minimax_first_reward;
   const hint=byId('minimax-verifier');

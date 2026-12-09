@@ -1,16 +1,26 @@
 {
   "evaluation": {
-    "updated": "2026-12-09T18:00:14+08:00",
+    "updated": "2026-12-09T18:01:15+08:00",
     "data": {
       "models": {
         "minimax": {
-          "scored": 213,
-          "passed": 73,
+          "scored": 215,
+          "passed": 74,
           "standalone": {
-            "questions": 68,
-            "passes": 71,
-            "any": 35,
-            "all": 14
+            "questions": 69,
+            "passes": 74,
+            "any": 36,
+            "all": 15
+          }
+        },
+        "minimax2": {
+          "scored": 0,
+          "passed": 0,
+          "standalone": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
           }
         },
         "glm": {
@@ -75,16 +85,44 @@
         },
         "minimax": {
           "baseline": {
-            "questions": 68,
-            "passes": 75,
-            "any": 36,
-            "all": 13
+            "questions": 69,
+            "passes": 78,
+            "any": 37,
+            "all": 14
           },
           "minimax": {
-            "questions": 68,
-            "passes": 71,
-            "any": 35,
-            "all": 14
+            "questions": 69,
+            "passes": 74,
+            "any": 36,
+            "all": 15
+          }
+        },
+        "minimax2": {
+          "baseline": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "minimax2": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          }
+        },
+        "epochs": {
+          "minimax": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "minimax2": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
           }
         },
         "shared": {
@@ -108,29 +146,61 @@
           }
         },
         "four": {
-          "minimax": {
-            "questions": 68,
-            "passes": 71,
-            "any": 35,
+          "baseline": {
+            "questions": 69,
+            "passes": 78,
+            "any": 37,
             "all": 14
           },
           "glm": {
-            "questions": 68,
-            "passes": 67,
-            "any": 33,
-            "all": 10
+            "questions": 69,
+            "passes": 70,
+            "any": 34,
+            "all": 11
           },
           "deepseek": {
-            "questions": 68,
-            "passes": 83,
-            "any": 39,
+            "questions": 69,
+            "passes": 85,
+            "any": 40,
             "all": 17
           },
-          "baseline": {
-            "questions": 68,
-            "passes": 75,
+          "minimax": {
+            "questions": 69,
+            "passes": 74,
             "any": 36,
-            "all": 13
+            "all": 15
+          }
+        },
+        "five": {
+          "minimax": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "minimax2": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "glm": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "deepseek": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
+          },
+          "baseline": {
+            "questions": 0,
+            "passes": 0,
+            "any": 0,
+            "all": 0
           }
         }
       },
@@ -798,6 +868,18 @@
           "pending": 0
         }
       ]
+    }
+  },
+  "step7_status": {
+    "updated": "2026-12-09T18:01:20+08:00",
+    "data": {
+      "init": 0,
+      "running": 0,
+      "done": 0,
+      "error": 0,
+      "killed": 510,
+      "total": 510,
+      "state": "ERROR"
     }
   }
 }
