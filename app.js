@@ -60,6 +60,10 @@ function render() {
       ' 条。'+(exported === null ? '满分 JSONL 等待首次导出。' : '满分 JSONL 已导出 '+exported+' 条。');
   }
   const models=snapshot.evaluation.data.models;
+  const proof=snapshot.evaluation.data.minimax_first_reward;
+  const hint=byId('minimax-verifier');
+  hint.hidden=proof==null || models.minimax?.scored>0;
+  if (!hint.hidden) hint.textContent='MiniMax 首条轨迹的 verifier reward 为 '+Number(proof).toFixed(1)+'。表格等待最终评分汇总。';
   byId('standalone').innerHTML=table(['模型','通过／已出分','三轮齐全题','avg@3','pass@3','pass³'],order.map(k=>{
     const m=models[k];
     if (!m?.scored) return [labels[k],'待出分',0,'—','—','—'];

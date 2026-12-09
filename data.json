@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-09T14:30:14+08:00",
+    "updated": "2026-12-09T14:42:30+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -133,7 +133,8 @@
             "all": 0
           }
         }
-      }
+      },
+      "minimax_first_reward": 1.0
     }
   },
   "rollout": {
