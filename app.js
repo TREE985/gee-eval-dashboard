@@ -1,10 +1,10 @@
-const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训'};
+const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 数据续训 · step-4'};
 const order = Object.keys(labels);
 const byId = id => document.getElementById(id);
 const rate = (n, d) => d ? n / d * 100 : null;
 const percent = value => value === null ? '—' : value.toFixed(2) + '%';
 const timeFormat = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-let snapshot, active = 'shared';
+let snapshot, active = 'four';
 function scores(m) {
   return [rate(m.passes, m.questions * 3), rate(m.any, m.questions), rate(m.all, m.questions)];
 }
@@ -20,6 +20,11 @@ function table(headers, rows) {
 }
 function compare() {
   const cohort = snapshot.evaluation.data.cohorts[active];
+  if (!cohort?.baseline?.questions) {
+    byId('cohort-note').textContent='等待共同题出齐三轮评分。';
+    byId('comparison').innerHTML='';
+    return;
+  }
   const baseline = scores(cohort.baseline);
   byId('cohort-note').textContent = cohort.baseline.questions + ' 道共同题，每题三轮。括号内为相对 6600 的百分点变化。';
   byId('comparison').innerHTML = table(['模型','通过执行','avg@3','pass@3','pass³'], order.filter(k=>cohort[k]).map(k=>{
@@ -57,6 +62,7 @@ function render() {
   const models=snapshot.evaluation.data.models;
   byId('standalone').innerHTML=table(['模型','通过／已出分','三轮齐全题','avg@3','pass@3','pass³'],order.map(k=>{
     const m=models[k];
+    if (!m?.scored) return [labels[k],'待出分',0,'—','—','—'];
     return [labels[k],m.passed+'/'+m.scored+'（'+percent(rate(m.passed,m.scored))+'）',m.standalone.questions,...scores(m.standalone).map(percent)];
   }));
   compare();
