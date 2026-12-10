@@ -292,34 +292,34 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-11T06:10:03+08:00",
+    "updated": "2026-12-11T06:15:02+08:00",
     "data": {
-      "start": "05:40",
-      "end": "06:10",
+      "start": "05:45",
+      "end": "06:15",
       "rows": [
         {
-          "last5": 4,
-          "total": 40,
+          "last5": 5,
+          "total": 47,
           "peak": 4,
-          "minutes": 24
+          "minutes": 28
         },
         {
           "last5": 0,
-          "total": 5,
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        },
+        {
+          "last5": 0,
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
+        },
+        {
+          "last5": 1,
+          "total": 6,
           "peak": 2,
-          "minutes": 3
-        },
-        {
-          "last5": 0,
-          "total": 0,
-          "peak": 0,
-          "minutes": 0
-        },
-        {
-          "last5": 0,
-          "total": 0,
-          "peak": 0,
-          "minutes": 0
+          "minutes": 5
         },
         {
           "last5": 0,
@@ -335,10 +335,10 @@
         }
       ],
       "combined": {
-        "last5": 4,
-        "total": 45,
+        "last5": 6,
+        "total": 53,
         "peak": 4,
-        "minutes": 24
+        "minutes": 29
       }
     }
   },
