@@ -292,13 +292,13 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-11T03:35:03+08:00",
+    "updated": "2026-12-11T03:40:03+08:00",
     "data": {
-      "start": "03:05",
-      "end": "03:35",
+      "start": "03:10",
+      "end": "03:40",
       "rows": [
         {
-          "last5": 0,
+          "last5": 1,
           "total": 3,
           "peak": 1,
           "minutes": 3
@@ -335,7 +335,7 @@
         }
       ],
       "combined": {
-        "last5": 0,
+        "last5": 1,
         "total": 16,
         "peak": 2,
         "minutes": 14
