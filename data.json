@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-10T17:00:13+08:00",
+    "updated": "2026-12-10T17:30:14+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -208,19 +208,19 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-10T17:00:20+08:00",
+    "updated": "2026-12-10T17:30:21+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 245,
+        "done": 247,
         "running": 200,
-        "init": 475,
+        "init": 473,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 249,
-        "scored": 246,
+        "archives": 250,
+        "scored": 247,
         "passed": 212
       },
       {
@@ -232,7 +232,7 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 227,
+        "archives": 228,
         "scored": 224,
         "passed": 199
       },
@@ -245,14 +245,14 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 221,
+        "archives": 222,
         "scored": 219,
         "passed": 197
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-10T17:00:23+08:00",
+    "updated": "2026-12-10T17:30:26+08:00",
     "data": {
       "rounds": [
         {
@@ -292,28 +292,28 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-10T17:25:42+08:00",
+    "updated": "2026-12-10T17:30:03+08:00",
     "data": {
-      "start": "16:55",
-      "end": "17:25",
+      "start": "17:00",
+      "end": "17:30",
       "rows": [
         {
-          "last5": 5,
-          "total": 26,
-          "peak": 3,
-          "minutes": 19
-        },
-        {
           "last5": 0,
-          "total": 9,
+          "total": 19,
           "peak": 2,
-          "minutes": 7
+          "minutes": 15
         },
         {
           "last5": 0,
-          "total": 0,
-          "peak": 0,
-          "minutes": 0
+          "total": 7,
+          "peak": 2,
+          "minutes": 5
+        },
+        {
+          "last5": 4,
+          "total": 4,
+          "peak": 1,
+          "minutes": 4
         },
         {
           "last5": 0,
@@ -335,27 +335,27 @@
         }
       ],
       "combined": {
-        "last5": 5,
-        "total": 37,
+        "last5": 4,
+        "total": 32,
         "peak": 3,
-        "minutes": 23
+        "minutes": 22
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-10T17:00:17+08:00",
+    "updated": "2026-12-10T17:30:18+08:00",
     "data": {
       "total": 920,
-      "done": 294,
+      "done": 296,
       "running": 200,
-      "init": 425,
+      "init": 423,
       "error": 1,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-10T17:00:03+08:00",
+    "updated": "2026-12-10T17:30:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -805,7 +805,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-10T17:00:08+08:00",
+    "updated": "2026-12-10T17:30:08+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -1239,7 +1239,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-10T17:00:16+08:00",
+    "updated": "2026-12-10T17:30:17+08:00",
     "data": {
       "init": 0,
       "running": 0,
