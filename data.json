@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-10T23:30:15+08:00",
+    "updated": "2026-12-11T00:00:14+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -208,51 +208,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-10T23:30:21+08:00",
+    "updated": "2026-12-11T00:00:21+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 259,
+        "done": 260,
         "running": 200,
-        "init": 461,
+        "init": 460,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 263,
-        "scored": 259,
-        "passed": 223
+        "scored": 260,
+        "passed": 224
       },
       {
         "round": 2,
         "total": 920,
         "done": 236,
-        "running": 199,
-        "init": 485,
+        "running": 200,
+        "init": 484,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 239,
+        "archives": 240,
         "scored": 236,
         "passed": 209
       },
       {
         "round": 3,
         "total": 920,
-        "done": 225,
+        "done": 226,
         "running": 200,
-        "init": 495,
+        "init": 494,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 229,
+        "archives": 228,
         "scored": 226,
         "passed": 203
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-10T23:30:24+08:00",
+    "updated": "2026-12-11T00:00:24+08:00",
     "data": {
       "rounds": [
         {
@@ -292,16 +292,16 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-10T23:55:55+08:00",
+    "updated": "2026-12-11T00:00:03+08:00",
     "data": {
-      "start": "23:25",
-      "end": "23:55",
+      "start": "23:30",
+      "end": "00:00",
       "rows": [
         {
-          "last5": 3,
-          "total": 38,
+          "last5": 0,
+          "total": 28,
           "peak": 3,
-          "minutes": 24
+          "minutes": 19
         },
         {
           "last5": 0,
@@ -310,10 +310,10 @@
           "minutes": 0
         },
         {
-          "last5": 0,
-          "total": 0,
-          "peak": 0,
-          "minutes": 0
+          "last5": 3,
+          "total": 22,
+          "peak": 4,
+          "minutes": 16
         },
         {
           "last5": 0,
@@ -336,26 +336,26 @@
       ],
       "combined": {
         "last5": 3,
-        "total": 38,
-        "peak": 3,
-        "minutes": 24
+        "total": 50,
+        "peak": 4,
+        "minutes": 27
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-10T23:30:18+08:00",
+    "updated": "2026-12-11T00:00:18+08:00",
     "data": {
       "total": 920,
-      "done": 362,
-      "running": 199,
-      "init": 358,
+      "done": 368,
+      "running": 200,
+      "init": 351,
       "error": 1,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-10T23:30:04+08:00",
+    "updated": "2026-12-11T00:00:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -369,6 +369,14 @@
       "scored": 847,
       "passed": 719,
       "hours": [
+        {
+          "hour": "12/11 00:00",
+          "archives": 0,
+          "scored": 0,
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        },
         {
           "hour": "12/10 23:00",
           "archives": 0,
@@ -853,7 +861,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-10T23:30:09+08:00",
+    "updated": "2026-12-11T00:00:08+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -867,6 +875,14 @@
       "scored": 920,
       "passed": 821,
       "hours": [
+        {
+          "hour": "12/11 00:00",
+          "archives": 0,
+          "scored": 0,
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        },
         {
           "hour": "12/10 23:00",
           "archives": 0,
@@ -1335,7 +1351,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-10T23:30:17+08:00",
+    "updated": "2026-12-11T00:00:16+08:00",
     "data": {
       "init": 0,
       "running": 0,
