@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-10T11:00:16+08:00",
+    "updated": "2026-12-10T11:30:18+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -14,7 +14,7 @@
           }
         },
         "minimax2": {
-          "scored": 444,
+          "scored": 445,
           "passed": 98,
           "standalone": {
             "questions": 117,
@@ -208,51 +208,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-10T11:00:23+08:00",
+    "updated": "2026-12-10T11:30:29+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 237,
+        "done": 238,
         "running": 200,
-        "init": 483,
+        "init": 482,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 241,
-        "scored": 237,
+        "scored": 238,
         "passed": 204
       },
       {
         "round": 2,
         "total": 920,
-        "done": 212,
+        "done": 213,
         "running": 200,
-        "init": 508,
+        "init": 507,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 215,
+        "archives": 216,
         "scored": 213,
         "passed": 190
       },
       {
         "round": 3,
         "total": 920,
-        "done": 206,
-        "running": 200,
+        "done": 207,
+        "running": 199,
         "init": 514,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
         "archives": 210,
-        "scored": 207,
-        "passed": 186
+        "scored": 208,
+        "passed": 187
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-10T11:00:27+08:00",
+    "updated": "2026-12-10T11:30:36+08:00",
     "data": {
       "rounds": [
         {
@@ -292,34 +292,34 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-10T11:25:08+08:00",
+    "updated": "2026-12-10T11:30:03+08:00",
     "data": {
-      "start": "10:55",
-      "end": "11:25",
+      "start": "11:00",
+      "end": "11:30",
       "rows": [
         {
           "last5": 0,
-          "total": 13,
+          "total": 10,
           "peak": 1,
-          "minutes": 13
+          "minutes": 10
         },
         {
           "last5": 0,
-          "total": 2,
-          "peak": 1,
-          "minutes": 2
-        },
-        {
-          "last5": 4,
-          "total": 18,
-          "peak": 2,
-          "minutes": 13
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
         },
         {
           "last5": 0,
-          "total": 3,
+          "total": 15,
           "peak": 2,
-          "minutes": 2
+          "minutes": 11
+        },
+        {
+          "last5": 0,
+          "total": 0,
+          "peak": 0,
+          "minutes": 0
         },
         {
           "last5": 0,
@@ -335,27 +335,27 @@
         }
       ],
       "combined": {
-        "last5": 4,
-        "total": 36,
+        "last5": 0,
+        "total": 25,
         "peak": 3,
-        "minutes": 21
+        "minutes": 16
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-10T11:00:20+08:00",
+    "updated": "2026-12-10T11:30:26+08:00",
     "data": {
       "total": 920,
-      "done": 247,
+      "done": 251,
       "running": 200,
-      "init": 472,
+      "init": 468,
       "error": 1,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-10T11:00:04+08:00",
+    "updated": "2026-12-10T11:30:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -757,7 +757,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-10T11:00:11+08:00",
+    "updated": "2026-12-10T11:30:13+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -1143,15 +1143,15 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-10T11:00:19+08:00",
+    "updated": "2026-12-10T11:30:25+08:00",
     "data": {
       "init": 0,
-      "running": 1,
-      "done": 509,
+      "running": 0,
+      "done": 510,
       "error": 0,
       "killed": 0,
       "total": 510,
-      "state": "RUNNING"
+      "state": "DONE"
     }
   }
 }
