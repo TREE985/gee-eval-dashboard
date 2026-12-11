@@ -1,10 +1,10 @@
-const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 1ep · step-4', minimax2: 'MiniMax 2ep · step-7'};
+const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 1ep · step-4', minimax2: 'MiniMax 2ep · step-7', repaired: 'MiniMax 补全 reasoning · 1ep step-4'};
 const order = Object.keys(labels);
 const byId = id => document.getElementById(id);
 const rate = (n, d) => d ? n / d * 100 : null;
 const percent = value => value === null ? '—' : value.toFixed(2) + '%';
 const timeFormat = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-let snapshot, active = 'epochs';
+let snapshot, active = 'repair4';
 function scores(m) {
   return [rate(m.passes, m.questions * 3), rate(m.any, m.questions), rate(m.all, m.questions)];
 }
@@ -62,6 +62,8 @@ function render() {
   }
   const job=snapshot.step7_status?.data;
   if (job) byId('step7-status').textContent='MiniMax 2ep 作业'+(states[job.state] || job.state)+' · 已完成 '+job.done+'/'+job.total+' · 已终止 '+job.killed;
+  const repairedJob=snapshot.repair_status?.data;
+  if (repairedJob) byId('repair-status').textContent='MiniMax 补全 reasoning · '+(states[repairedJob.state] || repairedJob.state)+' · 已完成 '+repairedJob.done+'/'+repairedJob.total+' · 执行中 '+repairedJob.running+' · 报错 '+repairedJob.error;
   const models=snapshot.evaluation.data.models;
   const proof=snapshot.evaluation.data.minimax_first_reward;
   const hint=byId('minimax-verifier');
