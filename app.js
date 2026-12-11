@@ -19,16 +19,18 @@ function table(headers, rows) {
     '</tr></thead><tbody>' + rows.map(([label,...cols])=>'<tr><th scope="row">'+label+'</th>'+cols.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>';
 }
 function compare() {
-  const cohort = snapshot.evaluation.data.cohorts[active];
-  const ref = active === 'epochs' ? 'minimax' : 'baseline';
+  renderComparison(snapshot.evaluation.data.cohorts.m4trio, 'minimax', 'trio-note', 'trio-table');
+  renderComparison(snapshot.evaluation.data.cohorts[active], active === 'epochs' ? 'minimax' : 'baseline', 'cohort-note', 'comparison');
+}
+function renderComparison(cohort, ref, noteId, tableId) {
   if (!cohort?.[ref]?.questions) {
-    byId('cohort-note').textContent='等待共同题出齐三轮评分。';
-    byId('comparison').innerHTML='';
+    byId(noteId).textContent='等待共同题出齐三轮评分。';
+    byId(tableId).innerHTML='';
     return;
   }
   const baseline = scores(cohort[ref]);
-  byId('cohort-note').textContent = cohort[ref].questions + ' 道共同题，每题三轮。括号内为相对 '+labels[ref]+' 的百分点变化。';
-  byId('comparison').innerHTML = table(['模型','通过执行','avg@3','pass@3','pass³'], order.filter(k=>cohort[k]).map(k=>{
+  byId(noteId).textContent = cohort[ref].questions + ' 道共同题，每题三轮。括号内为相对 '+labels[ref]+' 的百分点变化。';
+  byId(tableId).innerHTML = table(['模型','通过执行','avg@3','pass@3','pass³'], order.filter(k=>cohort[k]).map(k=>{
     const m=cohort[k];
     return [labels[k],m.passes+'/'+m.questions*3,...scores(m).map((value,i)=>percent(value)+(k===ref?'':' ('+delta(value,baseline[i])+')'))];
   }));
