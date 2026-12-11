@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-11T18:00:34+08:00",
+    "updated": "2026-12-11T18:30:14+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -14,12 +14,12 @@
           }
         },
         "repaired": {
-          "scored": 335,
-          "passed": 98,
+          "scored": 356,
+          "passed": 101,
           "standalone": {
-            "questions": 110,
-            "passes": 97,
-            "any": 48,
+            "questions": 117,
+            "passes": 101,
+            "any": 51,
             "all": 17
           }
         },
@@ -215,47 +215,47 @@
         },
         "repair4": {
           "baseline": {
-            "questions": 110,
-            "passes": 104,
-            "any": 50,
+            "questions": 117,
+            "passes": 107,
+            "any": 53,
             "all": 17
           },
           "deepseek": {
-            "questions": 110,
-            "passes": 114,
-            "any": 58,
-            "all": 20
+            "questions": 117,
+            "passes": 118,
+            "any": 60,
+            "all": 21
           },
           "minimax": {
-            "questions": 110,
-            "passes": 106,
-            "any": 50,
+            "questions": 117,
+            "passes": 110,
+            "any": 53,
             "all": 22
           },
           "repaired": {
-            "questions": 110,
-            "passes": 97,
-            "any": 48,
+            "questions": 117,
+            "passes": 101,
+            "any": 51,
             "all": 17
           }
         },
         "m4trio": {
           "minimax": {
-            "questions": 91,
-            "passes": 96,
-            "any": 44,
+            "questions": 96,
+            "passes": 97,
+            "any": 45,
             "all": 22
           },
           "minimax2": {
-            "questions": 91,
+            "questions": 96,
             "passes": 80,
             "any": 42,
             "all": 11
           },
           "repaired": {
-            "questions": 91,
-            "passes": 86,
-            "any": 42,
+            "questions": 96,
+            "passes": 87,
+            "any": 43,
             "all": 16
           }
         }
@@ -264,33 +264,33 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-11T18:00:47+08:00",
+    "updated": "2026-12-11T18:30:27+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 296,
+        "done": 297,
         "running": 200,
-        "init": 424,
+        "init": 423,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 297,
-        "scored": 294,
-        "passed": 256
+        "archives": 299,
+        "scored": 295,
+        "passed": 257
       },
       {
         "round": 2,
         "total": 920,
-        "done": 267,
+        "done": 269,
         "running": 200,
-        "init": 453,
+        "init": 451,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 268,
-        "scored": 264,
-        "passed": 234
+        "archives": 270,
+        "scored": 266,
+        "passed": 236
       },
       {
         "round": 3,
@@ -301,14 +301,14 @@
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 260,
+        "archives": 261,
         "scored": 258,
         "passed": 231
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-11T17:30:34+08:00",
+    "updated": "2026-12-11T18:30:30+08:00",
     "data": {
       "rounds": [
         {
@@ -348,34 +348,34 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-11T18:25:05+08:00",
+    "updated": "2026-12-11T18:30:03+08:00",
     "data": {
-      "start": "17:55",
-      "end": "18:25",
+      "start": "18:00",
+      "end": "18:30",
       "rows": [
         {
-          "last5": 2,
-          "total": 58,
+          "last5": 0,
+          "total": 53,
           "peak": 4,
-          "minutes": 27
+          "minutes": 24
         },
         {
-          "last5": 3,
-          "total": 19,
+          "last5": 0,
+          "total": 15,
           "peak": 2,
-          "minutes": 17
+          "minutes": 13
         },
         {
-          "last5": 5,
+          "last5": 0,
           "total": 20,
           "peak": 3,
           "minutes": 13
         },
         {
-          "last5": 0,
-          "total": 0,
-          "peak": 0,
-          "minutes": 0
+          "last5": 3,
+          "total": 6,
+          "peak": 3,
+          "minutes": 3
         },
         {
           "last5": 0,
@@ -391,27 +391,27 @@
         }
       ],
       "combined": {
-        "last5": 10,
-        "total": 97,
+        "last5": 3,
+        "total": 94,
         "peak": 5,
-        "minutes": 30
+        "minutes": 26
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-11T18:00:43+08:00",
+    "updated": "2026-12-11T18:30:24+08:00",
     "data": {
       "total": 920,
-      "done": 512,
+      "done": 516,
       "running": 200,
-      "init": 205,
+      "init": 201,
       "error": 3,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-11T18:00:22+08:00",
+    "updated": "2026-12-11T18:30:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -1061,7 +1061,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-11T18:00:28+08:00",
+    "updated": "2026-12-11T18:30:08+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -1695,7 +1695,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-11T18:00:42+08:00",
+    "updated": "2026-12-11T18:30:23+08:00",
     "data": {
       "init": 0,
       "running": 0,
@@ -1707,11 +1707,11 @@
     }
   },
   "repair_status": {
-    "updated": "2026-12-11T18:00:40+08:00",
+    "updated": "2026-12-11T18:30:20+08:00",
     "data": {
       "total": 510,
-      "done": 335,
-      "running": 175,
+      "done": 353,
+      "running": 157,
       "init": 0,
       "error": 0,
       "killed": 0,
