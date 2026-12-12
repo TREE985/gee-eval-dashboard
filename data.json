@@ -348,14 +348,14 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-12T14:10:03+08:00",
+    "updated": "2026-12-12T14:15:03+08:00",
     "data": {
-      "start": "13:40",
-      "end": "14:10",
+      "start": "13:45",
+      "end": "14:15",
       "rows": [
         {
-          "last5": 8,
-          "total": 65,
+          "last5": 5,
+          "total": 63,
           "peak": 4,
           "minutes": 28
         },
@@ -367,9 +367,9 @@
         },
         {
           "last5": 0,
-          "total": 9,
+          "total": 6,
           "peak": 3,
-          "minutes": 7
+          "minutes": 4
         },
         {
           "last5": 0,
@@ -391,8 +391,8 @@
         }
       ],
       "combined": {
-        "last5": 8,
-        "total": 74,
+        "last5": 5,
+        "total": 69,
         "peak": 4,
         "minutes": 29
       }
