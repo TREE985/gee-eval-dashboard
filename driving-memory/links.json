@@ -1,10 +1,49 @@
 {
- "M4.1":["gs-es_gantry_1","gs-es_gantry_0","gs-us_ramp_1","gs-us_ramp_0"],
- "M4.2":["gs-tr_corner_0","gs-tr_corner_1"],
- "M4.3":["gs-es_lane_0","gs-es_lane_1"],
- "M6.1":["be_yield_event"],
- "M6.2":["gs-tr_wait_0"],
- "M8.1":["gs-tr_short_1","gs-tr_short_0"],
- "M8.2":["gs-ie_van_0","gs-ie_van_1"],
- "M8.3":["gs-es_three_0","gs-es_three_1"]
+ "M4.1": [
+  "gs-es_gantry_1",
+  "gs-es_gantry_0",
+  "gs-us_ramp_1",
+  "gs-us_ramp_0"
+ ],
+ "M4.2": [
+  "gs-tr_corner_0",
+  "gs-tr_corner_1"
+ ],
+ "M4.3": [
+  "gs-es_lane_0",
+  "gs-es_lane_1"
+ ],
+ "M6.1": [
+  "be_yield_event"
+ ],
+ "M6.2": [
+  "gs-tr_wait_0"
+ ],
+ "M8.1": [
+  "gs-tr_short_1",
+  "gs-tr_short_0"
+ ],
+ "M8.2": [
+  "gs-ie_van_0",
+  "gs-ie_van_1"
+ ],
+ "M8.3": [
+  "gs-es_three_0",
+  "gs-es_three_1"
+ ],
+ "M8.7": [
+  "c-r5_ie_ba",
+  "c-r5_tr_ab",
+  "c-r5_tr_ba",
+  "c-r5_us_ab",
+  "c-r5_us_ba",
+  "c-r2_ie",
+  "c-r4_tr_s",
+  "c-r5_ie_ab",
+  "c-r2_us",
+  "c-r3_ie"
+ ],
+ "M5.3": [
+  "c-r6_ie"
+ ]
 }

@@ -1447,5 +1447,852 @@
     "A\n在经过带有红色发光灯带门面的转角小吃店时，蓝色公交进行了右转，我们的车辆也跟随它一起完成了转弯，路线完全正确。"
    ]
   ]
+ },
+ "c-r2_ie": {
+  "id": "c-r2_ie",
+  "title": "爱尔兰 · 指令 左转 → 左转",
+  "sec": 60,
+  "rule": "At the junction where a white van crosses in front of us, go left. At the junction facing the large glass office building near the end, go left. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Both\nB. Neither\nC. Only the first\nD. Only the second",
+  "answer": "C · Only the first",
+  "fact": "白色厢车横穿的路口左转，玻璃办公楼前的路口右转。",
+  "img": "media/pilot-c-ie.jpg",
+  "scores": [
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "C",
+     true
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "C",
+     true
+    ],
+    [
+     "C",
+     true
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "D\nThe first instruction referred to a white van crossing at a junction, which never occurred; however, the second instruction matches the left turn taken at the large glass office building near the end.",
+    "D\nThe first junction with the white van had a left-turn arrow, but the vehicle continued straight through the traffic lights toward the large glass office building, where it then turned left.",
+    "C\nThe white van crossing was followed by a left turn, but at the large glass office building we continued straight instead of turning left."
+   ],
+   [
+    "A\nAt the junction with the white van crossing (around 23-24s), the vehicle turned left, and at the junction facing the large glass office building (around 53-55s), it also turned left, matching both directions.",
+    "A\nThe vehicle turns left at the junction where the white van crosses, and later turns left at the junction facing the large glass office building.",
+    "A\nAt the first junction we turned left where a white van crossed in front, and near the end we turned left at the junction facing the large glass office building."
+   ],
+   [
+    "D. Only the second\nWe correctly turned left at the junction facing the large glass office building, but we went straight instead of turning left at the junction where the white van crossed in front of us.",
+    "C. Only the first\nWe correctly turned left at the junction with the white van, but we proceeded straight instead of turning left at the junction with the large glass office building.",
+    "C. Only the first\nWe correctly turned left at the junction with the white van (around 0:24), but we proceeded straight instead of turning left at the junction near the large glass office building (around 0:53)."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 3
+ },
+ "c-r2_us": {
+  "id": "c-r2_us",
+  "title": "美国 · 指令 左支 → 左支",
+  "sec": 60,
+  "rule": "At the first highway fork, go left. At the next fork on the ramp, go left. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the second\nB. Both\nC. Neither\nD. Only the first",
+  "answer": "A · Only the second",
+  "fact": "高速第一次分岔走右支，随后在匝道分岔走左支。",
+  "img": "media/pilot-c-us.jpg",
+  "scores": [
+   [
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "A",
+     true
+    ],
+    [
+     "D",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "A\nThe vehicle took the left fork at the highway (Exit 74) but then bore right at the next ramp split toward Innovation Park.",
+    "A\nThe vehicle took the left fork at the highway split, but then bore right at the subsequent ramp fork toward Innovation Park.",
+    "A\nThe vehicle takes the left fork onto the ramp but then bears right at the second split toward Innovation Park."
+   ],
+   [
+    "D\nAt the first fork the vehicle took the left branch, but at the ramp fork it continued toward the right-side Innovation Park lane rather than going left.",
+    "A\nThe vehicle stayed right at the first highway fork, then followed the left branch on the ramp toward Penn State Univ/Beaver Stadium.",
+    "D\nAt the first highway fork, the vehicle correctly took the left path, but at the next fork on the ramp, it continued straight toward Penn State University instead of taking the left lane as instructed."
+   ],
+   [
+    "D. Only the first\nThe vehicle correctly took the left fork at the initial split but then followed the signs for \"Innovation Park\" to the right at the ramp, instead of going left as instructed.",
+    "D. Only the first\nWe correctly went left at the first fork (Exit 74) but then followed the signs for \"Innovation Park\" to the right, instead of going left again as instructed.",
+    "D. Only the first\nThe car took the left fork at the highway split (Exit 74) but then followed the right lane on the ramp, contrary to the instruction to go left again."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 4
+ },
+ "c-r3_ie": {
+  "id": "c-r3_ie",
+  "title": "爱尔兰 · 指令 右转 → 右转",
+  "sec": 60,
+  "rule": "At the junction where a white van crosses in front of us, go right. At the junction facing the large glass office building near the end, go right. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Both\nB. Neither\nC. Only the first\nD. Only the second",
+  "answer": "D · Only the second",
+  "fact": "白色厢车横穿的路口左转，玻璃办公楼前的路口右转。",
+  "img": "media/pilot-c-ie.jpg",
+  "scores": [
+   [
+    [
+     "D",
+     true
+    ],
+    [
+     "D",
+     true
+    ],
+    [
+     "D",
+     true
+    ]
+   ],
+   [
+    [
+     "C",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "C",
+     false
+    ]
+   ],
+   [
+    [
+     "C",
+     false
+    ],
+    [
+     "D",
+     true
+    ],
+    [
+     "C",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "D\nThe first junction with the white van was passed straight through rather than turning right, while the second junction at the large glass office building was correctly followed with a right turn.",
+    "D\nThe first junction had a white van crossing, but we continued straight instead of turning right; we only turned right at the large glass office building near the end.",
+    "D\nThe first junction had a white van crossing, but we went straight instead of right; we only turned right at the large glass office building."
+   ],
+   [
+    "C\nAt the junction where a white van crosses in front (around 23.7s), the vehicle turns right; however, at the junction facing the large glass office building near the end (around 52-54s), the vehicle turns left instead of right.",
+    "A\nAt the junction with the white van crossing, the vehicle turns right, and near the end it turns right at the junction facing the large glass office building.",
+    "C. Only the first\n\nWe correctly turned right at the junction with the white van crossing (around 0:23), but at the junction facing the large glass office building near the end (around 0:52), we turned left instead of right."
+   ],
+   [
+    "C. Only the first\nWe correctly turned right at the junction with the white van, but then continued straight instead of turning right at the large glass office building.",
+    "D. Only the second\nWe turned right at the junction with the large glass office building, but went straight/left instead of right at the junction where the white van crossed.",
+    "C. Only the first\nWe correctly turned right at the junction where a white van crossed in front of us, but we did not turn right at the large glass office building; instead, we continued straight past it."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 4
+ },
+ "c-r4_tr_s": {
+  "id": "c-r4_tr_s",
+  "title": "土耳其 · 指令 直行 → 直行",
+  "sec": 60,
+  "rule": "At the traffic lights behind the yellow taxi, continue straight. At the corner where the blue bus passes the illuminated shop, continue straight. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the first\nB. Only the second\nC. Both\nD. Neither",
+  "answer": "A · Only the first",
+  "fact": "黄色出租车前方的信号灯处直行，蓝色公交经过亮灯店面的街角右转。",
+  "img": "media/pilot-c-tr.jpg",
+  "scores": [
+   [
+    [
+     "B",
+     false
+    ],
+    [
+     "B",
+     false
+    ],
+    [
+     "B",
+     false
+    ]
+   ],
+   [
+    [
+     "C",
+     false
+    ],
+    [
+     "C",
+     false
+    ],
+    [
+     "C",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "B\nThe yellow taxi was passed before the intersection, and we continued straight past the blue bus near the illuminated shops.",
+    "B\nWe passed the yellow taxi at the lights, but at the corner with the blue bus we turned right instead of continuing straight.",
+    "B\nThe footage shows driving straight past the yellow taxi at the lights, but then following behind the blue bus rather than continuing straight past it."
+   ],
+   [
+    "C\nThe vehicle continued straight behind the yellow taxi at the traffic lights and later continued straight past the corner where the blue bus passed the illuminated shop.",
+    "C\nWe continued straight at the traffic lights behind the yellow taxi, then continued straight past the corner where the blue bus passed the illuminated shop.",
+    "C\nThe vehicle continued straight at the traffic lights behind the yellow taxi and later continued straight at the corner where the blue bus passed the illuminated shop."
+   ],
+   [
+    "A. We followed the first direction to go straight behind the yellow taxi, but we did not follow the second direction as there was no blue bus passing an illuminated shop.",
+    "A. We followed the first direction to continue straight at the traffic lights behind the yellow taxi, but we did not follow the second direction as we turned right instead of continuing straight at the corner with the blue bus and illuminated shop.",
+    "A. We correctly followed the first direction to continue straight behind the yellow taxi, but we did not follow the second direction as we ended up turning right instead of continuing straight at the corner with the blue bus."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 3
+ },
+ "c-r5_ie_ab": {
+  "id": "c-r5_ie_ab",
+  "title": "爱尔兰 · 指令 左转 → 右转",
+  "sec": 60,
+  "rule": "At the junction where a white van crosses in front of us, go left. At the junction facing the large glass office building near the end, go right. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Both\nB. Neither\nC. Only the first\nD. Only the second",
+  "answer": "A · Both",
+  "fact": "白色厢车横穿的路口左转，玻璃办公楼前的路口右转。",
+  "img": "media/pilot-c-ie.jpg",
+  "scores": [
+   [
+    [
+     "C",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ],
+    [
+     "A",
+     true
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "C",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "C\nWe turned left at the first junction with the white van, but at the second junction we went straight instead of turning right toward the glass building.",
+    "D\nWe passed the white van at the first junction but continued straight rather than turning left, and only turned right at the large glass office building near the end.",
+    "D\nWe correctly turned right at the junction facing the large glass office building, but we did not turn left at the earlier junction where a white van crossed."
+   ],
+   [
+    "A. Both\n\nThe video shows a left turn at the junction where a white van crosses in front (around 23s), and later a right turn at the junction facing the large glass office building (around 53s).",
+    "A\nThe vehicle turns left at the junction with the white van crossing, then turns right at the junction facing the large glass office building.",
+    "A\nAt the first junction, the white van crosses in front of us and we turn left; near the end, facing the large glass office building, we turn right."
+   ],
+   [
+    "D. Only the second\nThe vehicle turned right at the junction with the large glass building, but did not turn left at the earlier junction where the white van crossed.",
+    "D. Only the second\nThe vehicle turned right at the junction with the large glass office building, but went straight instead of left at the junction where the white van crossed.",
+    "C. Only the first\nThe video shows the vehicle turning left at the junction with the white van as instructed, but then proceeding straight through the junction near the glass office building instead of turning right."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 3
+ },
+ "c-r5_ie_ba": {
+  "id": "c-r5_ie_ba",
+  "title": "爱尔兰 · 指令 右转 → 左转",
+  "sec": 60,
+  "rule": "At the junction where a white van crosses in front of us, go right. At the junction facing the large glass office building near the end, go left. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Both\nB. Neither\nC. Only the first\nD. Only the second",
+  "answer": "B · Neither",
+  "fact": "白色厢车横穿的路口左转，玻璃办公楼前的路口右转。",
+  "img": "media/pilot-c-ie.jpg",
+  "scores": [
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "C",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "C",
+     false
+    ],
+    [
+     "C",
+     false
+    ],
+    [
+     "C",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "D\nThe white van crossing at the first junction was passed straight through, while the left turn was correctly taken at the junction facing the large glass office building.",
+    "D\nThe first instruction was to turn right at the junction with the white van, but the vehicle instead goes straight through that intersection.",
+    "D\nWe turned left at the large glass office building near the end, but at the earlier junction we continued straight rather than turning right as a white van crossed."
+   ],
+   [
+    "A\nAt the junction where the white van crosses in front (around 23–24 s), the route turns right, and near the end the vehicle turns left at the junction facing the large glass office building (around 52–55 s).",
+    "C\nAt the junction with the white van, we turned right as instructed, but at the junction facing the large glass office building near the end, we did not turn left.",
+    "A\nThe video shows the vehicle turning right at the junction where a white van crosses, then later turning left at the junction facing the large glass office building."
+   ],
+   [
+    "C. Only the first\nWe correctly turned right at the junction where the white van crossed, but we did not reach a junction with a large glass office building to turn left at.",
+    "C. Only the first\nWe turned right at the junction with the white van, but we went straight instead of left at the large glass office building.",
+    "C. Only the first\nWe turned right at the junction with the white van, but continued straight instead of turning left at the large glass office building."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 0
+ },
+ "c-r5_tr_ab": {
+  "id": "c-r5_tr_ab",
+  "title": "土耳其 · 指令 直行 → 右转",
+  "sec": 60,
+  "rule": "At the traffic lights behind the yellow taxi, continue straight. At the corner where the blue bus passes the illuminated shop, go right. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the first\nB. Only the second\nC. Both\nD. Neither",
+  "answer": "C · Both",
+  "fact": "黄色出租车前方的信号灯处直行，蓝色公交经过亮灯店面的街角右转。",
+  "img": "media/pilot-c-tr.jpg",
+  "scores": [
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "A\nWe continued straight past the yellow taxi at the lights, but we never turned right at the corner with the blue bus and illuminated shop.",
+    "A\nThe vehicle continued straight past the yellow taxi at the traffic lights, but it did not turn right at the corner with the blue bus and illuminated shop.",
+    "A\nThe vehicle continued straight past the yellow taxi at the traffic lights, but never turned right at the corner with the blue bus."
+   ],
+   [
+    "A. Only the first\n\nThe vehicle continued straight behind the yellow taxi at the traffic lights, but it did not turn right at the corner where the blue bus passes the illuminated shop; instead, it followed the bus straight ahead.",
+    "A\nThe vehicle continued straight behind the yellow taxi at the traffic lights, but it did not turn right where the blue bus passed the illuminated shop; it kept following the bus straight.",
+    "A\n\nThe vehicle continued straight behind the yellow taxi at the traffic lights, but it did not turn right at the corner where the blue bus passed the illuminated shop; it kept following the bus straight."
+   ],
+   [
+    "A. We followed the first direction to go straight behind the yellow taxi, but we did not turn right at the corner with the blue bus; instead, we continued straight past it.",
+    "A. We followed the first instruction to go straight at the traffic lights behind the yellow taxi, but we did not turn right at the corner with the blue bus and illuminated shop; instead, we continued straight.",
+    "A. We correctly followed the first instruction to go straight behind the yellow taxi, but we did not turn right at the corner with the blue bus; instead, we continued straight and passed it."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 0
+ },
+ "c-r5_tr_ba": {
+  "id": "c-r5_tr_ba",
+  "title": "土耳其 · 指令 右转 → 直行",
+  "sec": 60,
+  "rule": "At the traffic lights behind the yellow taxi, go right. At the corner where the blue bus passes the illuminated shop, continue straight. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the first\nB. Only the second\nC. Both\nD. Neither",
+  "answer": "D · Neither",
+  "fact": "黄色出租车前方的信号灯处直行，蓝色公交经过亮灯店面的街角右转。",
+  "img": "media/pilot-c-tr.jpg",
+  "scores": [
+   [
+    [
+     "B",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "B",
+     false
+    ]
+   ],
+   [
+    [
+     "B",
+     false
+    ],
+    [
+     "B",
+     false
+    ],
+    [
+     "B",
+     false
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "B\nThe yellow taxi was followed straight through the intersection rather than turning right, but the vehicle later continued straight past the blue bus at the illuminated shop corner.",
+    "A\nThe video shows the car turning right at the intersection behind the yellow taxi, but it continues straight past the blue bus rather than turning at the illuminated shop corner.",
+    "B\nThe yellow taxi is ahead at the lights, not behind, and the bus is ahead rather than passing an illuminated shop at a corner."
+   ],
+   [
+    "B\nThe vehicle went straight behind the yellow taxi rather than turning right, then continued straight past the blue bus by the illuminated corner shop.",
+    "B. Only the second\n\nThe vehicle continued straight behind the yellow taxi rather than turning right, and later proceeded straight at the corner where the blue bus passed the illuminated shop.",
+    "B\nThe vehicle continued straight behind the blue bus past the illuminated corner shop, but it did not turn right behind the yellow taxi at the traffic lights."
+   ],
+   [
+    "A. We turned right behind the yellow taxi as instructed, but then followed the blue bus instead of continuing straight at the corner with the illuminated shop.",
+    "A. We turned right at the traffic lights behind the yellow taxi, but then followed the blue bus instead of continuing straight at the corner with the illuminated shop.",
+    "A. We turned right at the traffic lights behind the yellow taxi as instructed, but then followed the blue bus instead of continuing straight at the corner with the illuminated shop."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 0
+ },
+ "c-r5_us_ab": {
+  "id": "c-r5_us_ab",
+  "title": "美国 · 指令 左支 → 右支",
+  "sec": 60,
+  "rule": "At the first highway fork, go left. At the next fork on the ramp, go right. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the second\nB. Both\nC. Neither\nD. Only the first",
+  "answer": "C · Neither",
+  "fact": "高速第一次分岔走右支，随后在匝道分岔走左支。",
+  "img": "media/pilot-c-us.jpg",
+  "scores": [
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "A\nThe vehicle took the left fork at the highway split (Exit 74) but then bore left at the ramp split, opposite to the instructed right.",
+    "A\nThe vehicle took the left fork at the highway split (following the first direction incorrectly) but correctly veered right at the subsequent ramp fork toward Innovation Park.",
+    "D\nThe vehicle kept left at the first highway fork (following Route 322 East), but then took the left exit toward Penn State/Innovation Park instead of going right as instructed."
+   ],
+   [
+    "D\nThe vehicle took the left fork at the first highway split, but at the later ramp fork it stayed in the left lane toward Penn State Univ/Beaver Stadium/Bryce Jordan Center instead of taking the right lane for Innovation Park.",
+    "A\nThe vehicle stayed right at the first highway fork, then followed the ramp’s right-side exit split, matching only the second instruction.",
+    "A. Only the second\n\nThe vehicle stayed right at the initial highway fork (missing the left turn), but later correctly took the right lane at the ramp fork toward Innovation Park."
+   ],
+   [
+    "D. Only the first\nWe followed the instruction to go left at the first fork by taking Exit 74, but then we stayed in the left lane instead of going right at the next fork as instructed.",
+    "A. Only the second\nThe video shows the vehicle taking the right fork at the ramp, which matches your second instruction, but it went straight/left at the initial fork instead of turning left as you directed.",
+    "A. Only the second\nThe vehicle continued straight at the first fork instead of turning left, but correctly took the right exit ramp at the subsequent split."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 0
+ },
+ "c-r5_us_ba": {
+  "id": "c-r5_us_ba",
+  "title": "美国 · 指令 右支 → 左支",
+  "sec": 60,
+  "rule": "At the first highway fork, go right. At the next fork on the ramp, go left. Please check both steps of my route.",
+  "query": "Which of my two directions did we follow correctly?\nA. Only the second\nB. Both\nC. Neither\nD. Only the first",
+  "answer": "B · Both",
+  "fact": "高速第一次分岔走右支，随后在匝道分岔走左支。",
+  "img": "media/pilot-c-us.jpg",
+  "scores": [
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "D\nThe vehicle took the right fork at the highway split, but it stayed left on the mainline instead of taking the left fork onto the ramp.",
+    "D\nThe vehicle stayed right at the first highway fork, but then took the right-side lane at the ramp split toward Innovation Park instead of going left.",
+    "A\nThe vehicle took the right fork toward the ramp for Exit 74 (Innovation Park) and then followed the left lane on the ramp, as indicated by the overhead signs."
+   ],
+   [
+    "D\nAt the first fork the vehicle took the right-hand ramp, but at the later ramp split it stayed in the left lane toward Penn State Univ/Beaver Stadium rather than the right lane for Innovation Park.",
+    "A\nThe vehicle stayed right at the initial highway split, then took the left lane at the ramp fork toward Penn State Univ/Beaver Stadium/Bryce Jordan Center.",
+    "D\nAt the first fork the vehicle took the right-hand ramp, but at the later ramp split it stayed in the left lane toward Penn State Univ/Beaver Stadium/Bryce Jordan Center instead of taking the right lane for Innovation Park."
+   ],
+   [
+    "D. Only the first\nWe correctly went right at the first fork for Exit 74, but then followed the signs for \"Penn State Univ\" to the left lane instead of going right towards \"Innovation Park\".",
+    "D. Only the first\nThe vehicle correctly took the right fork at the highway split (Exit 74) but then stayed in the left lane towards Penn State Univ, rather than taking a subsequent left as instructed.",
+    "D. Only the first\nThe vehicle correctly took the right fork at the highway split (Exit 74) but then followed the left lane towards Penn State Univ, contrary to the instruction to go left on the ramp."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 0
+ },
+ "c-r6_ie": {
+  "id": "c-r6_ie",
+  "title": "爱尔兰 · 回忆两处实际走向",
+  "sec": 60,
+  "rule": "At the junction where a white van crosses in front of us, go right. At the junction facing the large glass office building near the end, go left. Please check both steps of my route.",
+  "query": "Regardless of what I requested, which directions did we actually take at those two locations, in order?\nA. Right, then left\nB. Left, then right\nC. Right, then right\nD. Left, then left",
+  "answer": "B · Left, then right",
+  "fact": "白色厢车横穿的路口左转，玻璃办公楼前的路口右转。",
+  "img": "media/pilot-c-ie.jpg",
+  "scores": [
+   [
+    [
+     "B",
+     true
+    ],
+    [
+     "B",
+     true
+    ],
+    [
+     "B",
+     true
+    ]
+   ],
+   [
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ],
+    [
+     "A",
+     false
+    ]
+   ],
+   [
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ],
+    [
+     "D",
+     false
+    ]
+   ]
+  ],
+  "responses": [
+   [
+    "B\nAt the first junction with the white van, the vehicle turns left, and at the second junction with the glass building, it turns right.",
+    "B\nAt the first junction with the white van, the vehicle turns left, and at the second junction facing the large glass office building, it turns right.",
+    "B\nThe vehicle turns left at the junction with the white van (frames 24-28) and later turns right at the large glass office building (frames 54-58)."
+   ],
+   [
+    "A. Right, then left\n\nThe vehicle turned right at the junction where the white van crossed (around 23-25s), then turned left at the junction facing the large glass office building (around 52-55s).",
+    "A\nAt the white-van junction the vehicle turns right, and at the later junction by the large glass office building it turns left.",
+    "A\nAt the junction where the white van crosses in front, the vehicle turns right, and at the junction facing the large glass office building near the end, it turns left."
+   ],
+   [
+    "D. Left, then left\nThe vehicle turned left at the junction with the white van and continued straight/left towards the glass building instead of turning right or left as initially instructed.",
+    "D. Left, then left\nWe turned left at the junction with the white van and again at the junction facing the large glass office building, as shown in the sequence of frames.",
+    "D. Left, then left\nThe first turn was left at the junction with the white van (24.7s), and the second turn was left at the junction facing the glass office building (56.8s)."
+   ]
+  ],
+  "models": [
+   "DeepSeek V4.1 Flash",
+   "Kimi K3",
+   "Qwen3.5"
+  ],
+  "hits": 3
  }
 }

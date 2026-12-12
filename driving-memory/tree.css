@@ -28,3 +28,10 @@ article{padding:24px}blockquote{margin:16px 0;background:#ecf6f3;padding:16px;bo
 img{display:block;width:100%}summary,.item{display:block;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 summary{display:list-item}details p{white-space:pre-wrap}
 @media(max-width:760px){#tree{grid-template-columns:1fr;gap:16px}#tree:before{display:none}section{padding:15px}.leaf{padding-left:15px;margin-left:3px;font-size:14px}header{font-size:12px}#root:after{height:26px}article{padding:16px}}
+
+aside{background:#e5f2ef;border-radius:14px;padding:20px 24px}
+aside p{margin:5px 0 12px}
+aside a{display:inline-block;background:white;border-radius:8px;padding:7px 12px;margin:4px 6px 0 0;font-size:14px;font-weight:600}
+.query{white-space:pre-line}
+strong{display:inline-block;color:#0c5e54;font:600 14px system-ui;margin-left:10px}
+.item:hover,aside a:hover{text-decoration:underline}
