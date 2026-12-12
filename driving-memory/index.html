@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>驾驶记忆题型树 · DrivingMemBench</title>
-<link rel="stylesheet" href="tree.css?v=pilotC">
+<link rel="stylesheet" href="tree.css?v=concept1">
 <header><b>DrivingMemBench</b><span>研究设计　/　题型树</span></header>
 <main>
 <h1>驾驶记忆题型树</h1>
-<p>先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
-<aside><b>60 秒路线实验 · 11 道入选</b>
+<nav id="views"><a href="#">实测题型树</a><a href="#concepts">定义与概念树</a></nav><p id="intro">先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
+<div id="concepts" hidden></div><div id="catalog"><aside><b>60 秒路线实验 · 11 道入选</b>
 <p>本轮 17 道题，每题由 DeepSeek V4.1 Flash、Kimi K3、Qwen3.5 各答 3 次。仅展示合计正确率低于 50% 的题，其中 5 道无人答对。筛选后的分数不代表全量表现。</p>
 <a href="#type=M8.7">路线指令核对 · 10 题 ↗</a> <a href="#q=c-r6_ie">实际走向回忆 · 1 题 ↗</a></aside>
 <div id="root">驾驶记忆</div>
 <div id="tree">正在载入题型…</div>
-<footer><b>如何读这棵树</b><p>编号沿用研究记录。M2 跨时段车辆身份匹配暂缓，局部连续轨迹仅作证据。一个场景可用于多个题型。题目数量按题面计，相反指令可能共用同一视频。</p>
+</div><footer><b>如何读这棵树</b><p>编号沿用研究记录。M2 跨时段车辆身份匹配暂缓，局部连续轨迹仅作证据。一个场景可用于多个题型。题目数量按题面计，相反指令可能共用同一视频。</p>
 <b>评测方式</b><p>已挂题面均为离线完整视觉历史实验，模型回答时可见历史画面。流式验证要求按时间输入，在指定窗口内作答，并检查提前回答与误报。两种成绩分开记录。</p></footer>
 </main>
-<dialog><div class="bar"><a id="back">返回题型</a><a href="#" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
-<script src="tree.js?v=pilotC"></script></html>
+<dialog><div class="bar"><a id="back">返回题型</a><a id="close" href="#" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
+<script src="concepts.js?v=concept1"></script><script src="tree.js?v=concept1"></script></html>

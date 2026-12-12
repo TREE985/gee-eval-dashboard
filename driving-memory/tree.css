@@ -35,3 +35,20 @@ aside a{display:inline-block;background:white;border-radius:8px;padding:7px 12px
 .query{white-space:pre-line}
 strong{display:inline-block;color:#0c5e54;font:600 14px system-ui;margin-left:10px}
 .item:hover,aside a:hover{text-decoration:underline}
+#views,.jump{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+#views a,.jump button{border:1px solid var(--line);padding:8px 15px;border-radius:20px;background:white;font:inherit;color:var(--ink);cursor:pointer}
+#views [aria-current=true],.jump button:hover{background:var(--ink);color:white}
+.principle{border-left:4px solid #087365;padding:12px 18px;background:#e5f2ef}
+.principle p,.family p{margin:5px 0 10px}
+.jump button{font-size:13px;padding:6px 10px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.family{scroll-margin-top:18px}
+.family details{border-left:2px solid var(--line);padding:0 0 12px 18px;margin:14px 0 0 5px}
+.family summary{font-weight:650;color:var(--c)}
+.preview{display:flex;gap:12px;align-items:center;padding:10px;background:#f3f7f7;font-size:14px;border-radius:10px}
+.preview img{width:30%;border-radius:5px}
+.preview:hover{background:#e6f0ee}
+.draft,.more{font-size:14px}
+.draft{padding:10px;background:#f5f5f3;color:var(--muted)}
+.more{display:block;margin-top:8px}
+@media(max-width:760px){.columns{grid-template-columns:1fr}#views a{font-size:14px}}
