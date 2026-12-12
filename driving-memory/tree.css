@@ -52,3 +52,6 @@ strong{display:inline-block;color:#0c5e54;font:600 14px system-ui;margin-left:10
 .draft{padding:10px;background:#f5f5f3;color:var(--muted)}
 .more{display:block;margin-top:8px}
 @media(max-width:760px){.columns{grid-template-columns:1fr}#views a{font-size:14px}}
+.review{background:#edf6f4;border-radius:10px;margin-top:14px;padding:14px}
+.review.hold{background:#fff3dc;color:#78420e}
+.review p{margin:6px 0;color:inherit;font-size:14px}

@@ -1523,7 +1523,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 3
+  "hits": 3,
+  "review": {
+   "status": "verified",
+   "ans": "C",
+   "evidence": [
+    {
+     "start_s": 23.739,
+     "end_s": 28.737,
+     "ego": "left",
+     "observation": "At the signalized intersection where a white van crosses from right to left, the vehicle makes a left turn across the bridge past the cafe sign."
+    },
+    {
+     "start_s": 53.754,
+     "end_s": 58.751,
+     "ego": "right",
+     "observation": "At the junction directly facing the modern glass office building, the vehicle makes a right turn along the road."
+    }
+   ]
+  }
  },
  "c-r2_us": {
   "id": "c-r2_us",
@@ -1600,7 +1618,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 4
+  "hits": 4,
+  "review": {
+   "status": "verified",
+   "ans": "A",
+   "evidence": [
+    {
+     "start_s": 23.739,
+     "end_s": 28.737,
+     "ego": "right",
+     "observation": "At the highway fork for Exit 74, the vehicle branches to the right onto the exit ramp rather than staying on the main highway to the left."
+    },
+    {
+     "start_s": 38.76,
+     "end_s": 43.758,
+     "ego": "left",
+     "observation": "At the fork on the exit ramp, the vehicle follows the left lane leading toward Penn State University and Beaver Stadium."
+    }
+   ]
+  }
  },
  "c-r3_ie": {
   "id": "c-r3_ie",
@@ -1677,7 +1713,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 4
+  "hits": 4,
+  "review": {
+   "status": "verified",
+   "ans": "D",
+   "evidence": [
+    {
+     "start_s": 23.739,
+     "end_s": 28.737,
+     "ego": "left",
+     "observation": "At the traffic-light junction where a white van crosses in front from right to left, the camera car turns left onto the bridge road alongside Lee Cafe."
+    },
+    {
+     "start_s": 52.754,
+     "end_s": 58.751,
+     "ego": "right",
+     "observation": "At the junction facing the large glass office building, the camera car executes a right turn."
+    }
+   ]
+  }
  },
  "c-r4_tr_s": {
   "id": "c-r4_tr_s",
@@ -1754,7 +1808,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 3
+  "hits": 3,
+  "review": {
+   "status": "verified",
+   "ans": "A",
+   "evidence": [
+    {
+     "start_s": 10.747,
+     "end_s": 16.745,
+     "ego": "straight",
+     "observation": "The vehicle drives straight through the green traffic lights following the yellow taxi and blue bus."
+    },
+    {
+     "start_s": 44.763,
+     "end_s": 54.76,
+     "ego": "right",
+     "observation": "At the corner with the illuminated food kiosk displaying red and green LED signs, the vehicle turns right behind the blue bus onto a narrower side street rather than continuing straight."
+    }
+   ]
+  }
  },
  "c-r5_ie_ab": {
   "id": "c-r5_ie_ab",
@@ -1831,7 +1903,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 3
+  "hits": 3,
+  "review": {
+   "status": "verified",
+   "ans": "A",
+   "evidence": [
+    {
+     "start_s": 23.739,
+     "end_s": 28.737,
+     "ego": "left",
+     "observation": "At the signalized junction where a white van crosses in front of the vehicle, the camera car executes a left turn past the 'Lee Café' sign onto the bridge road."
+    },
+    {
+     "start_s": 52.754,
+     "end_s": 58.751,
+     "ego": "right",
+     "observation": "At the T-junction facing the large modern glass office building, the camera car turns right, heading along the perimeter wall and tree-lined road."
+    }
+   ]
+  }
  },
  "c-r5_ie_ba": {
   "id": "c-r5_ie_ba",
@@ -1908,7 +1998,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 0
+  "hits": 0,
+  "review": {
+   "status": "verified",
+   "ans": "B",
+   "evidence": [
+    {
+     "start_s": 23.739,
+     "end_s": 28.737,
+     "ego": "left",
+     "observation": "At the signalized junction where a white van crosses in front from right to left, the vehicle turns left past the cafe building onto the bridge."
+    },
+    {
+     "start_s": 52.754,
+     "end_s": 57.752,
+     "ego": "right",
+     "observation": "At the T-junction directly facing the large glass office building, the vehicle turns right."
+    }
+   ]
+  }
  },
  "c-r5_tr_ab": {
   "id": "c-r5_tr_ab",
@@ -1985,7 +2093,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 0
+  "hits": 0,
+  "review": {
+   "status": "manual_review",
+   "ans": "A",
+   "evidence": [
+    {
+     "start_s": 10.747,
+     "end_s": 16.745,
+     "ego": "straight",
+     "observation": "The vehicle continues straight through the intersection with overhead green traffic lights behind the yellow taxi."
+    },
+    {
+     "start_s": 48.762,
+     "end_s": 54.76,
+     "ego": "straight",
+     "observation": "The vehicle continues straight following the blue bus past the illuminated corner eatery instead of turning right into the side street."
+    }
+   ]
+  }
  },
  "c-r5_tr_ba": {
   "id": "c-r5_tr_ba",
@@ -2062,7 +2188,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 0
+  "hits": 0,
+  "review": {
+   "status": "manual_review",
+   "ans": "B",
+   "evidence": [
+    {
+     "start_s": 10.747,
+     "end_s": 16.745,
+     "ego": "straight",
+     "observation": "The ego vehicle approaches the overhead traffic lights behind the yellow taxi and proceeds straight across the intersection rather than turning right."
+    },
+    {
+     "start_s": 46.763,
+     "end_s": 54.76,
+     "ego": "straight",
+     "observation": "At the corner where the blue bus passes the illuminated food shop/kiosk on the right, the ego car continues straight along the roadway behind the bus."
+    }
+   ]
+  }
  },
  "c-r5_us_ab": {
   "id": "c-r5_us_ab",
@@ -2139,7 +2283,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 0
+  "hits": 0,
+  "review": {
+   "status": "verified",
+   "ans": "C",
+   "evidence": [
+    {
+     "start_s": 22.74,
+     "end_s": 28.737,
+     "ego": "right",
+     "observation": "The vehicle approaches a highway split where the main lanes continue to the left and Exit 74 branches off to the right; the vehicle takes the right exit ramp."
+    },
+    {
+     "start_s": 36.761,
+     "end_s": 42.759,
+     "ego": "left",
+     "observation": "On the ramp, the road forks into a left branch (towards Penn State Univ / Beaver Stadium) and a right branch (towards Innovation Park); the vehicle follows the left branch."
+    }
+   ]
+  }
  },
  "c-r5_us_ba": {
   "id": "c-r5_us_ba",
@@ -2216,7 +2378,25 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 0
+  "hits": 0,
+  "review": {
+   "status": "verified",
+   "ans": "B",
+   "evidence": [
+    {
+     "start_s": 22.74,
+     "end_s": 28.737,
+     "ego": "right",
+     "observation": "At the highway split for Exit 74, the ego vehicle takes the right exit ramp."
+    },
+    {
+     "start_s": 36.761,
+     "end_s": 42.759,
+     "ego": "left",
+     "observation": "On the ramp fork under the overhead gantry signs, the ego vehicle takes the left fork continuing towards Penn State Univ."
+    }
+   ]
+  }
  },
  "c-r6_ie": {
   "id": "c-r6_ie",
@@ -2293,6 +2473,24 @@
    "Kimi K3",
    "Qwen3.5"
   ],
-  "hits": 3
+  "hits": 3,
+  "review": {
+   "status": "verified",
+   "ans": "B",
+   "evidence": [
+    {
+     "start_s": 24.739,
+     "end_s": 29.737,
+     "ego": "left",
+     "observation": "At the signalized junction where a white van crosses leftwards across our path, the camera car turns left onto the bridge."
+    },
+    {
+     "start_s": 53.754,
+     "end_s": 58.751,
+     "ego": "right",
+     "observation": "At the T-junction facing directly towards the large glass office building, the camera car executes a right turn."
+    }
+   ]
+  }
  }
 }
