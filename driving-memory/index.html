@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驾驶记忆题型树 · DrivingMemBench</title>
+<link rel="stylesheet" href="tree.css">
+<header><b>DrivingMemBench</b><span>研究设计　/　题型树</span></header>
+<main>
+<h1>驾驶记忆题型树</h1>
+<p>先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
+<div id="root">驾驶记忆</div>
+<div id="tree">正在载入题型…</div>
+<footer><b>如何读这棵树</b><p>编号沿用研究记录。M2 跨时段车辆身份匹配暂缓，局部连续轨迹仅作证据。一个场景可用于多个题型。题目数量按题面计，相反指令可能共用同一视频。</p>
+<b>评测方式</b><p>已挂题面均为离线完整视觉历史实验，模型回答时可见历史画面。流式验证要求按时间输入，在指定窗口内作答，并检查提前回答与误报。两种成绩分开记录。</p></footer>
+</main>
+<dialog><div class="bar"><a id="back">返回题型</a><a href="#" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
+<script src="tree.js"></script></html>
