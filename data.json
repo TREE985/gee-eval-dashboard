@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-12T10:00:13+08:00",
+    "updated": "2026-12-12T10:30:19+08:00",
     "data": {
       "models": {
         "minimax": {
@@ -264,51 +264,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-12T10:00:23+08:00",
+    "updated": "2026-12-12T10:30:29+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 330,
-        "running": 199,
-        "init": 391,
+        "done": 331,
+        "running": 200,
+        "init": 389,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 331,
-        "scored": 328,
-        "passed": 286
+        "archives": 333,
+        "scored": 329,
+        "passed": 287
       },
       {
         "round": 2,
         "total": 920,
-        "done": 298,
+        "done": 300,
         "running": 200,
-        "init": 422,
+        "init": 420,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 299,
-        "scored": 296,
-        "passed": 263
+        "archives": 300,
+        "scored": 297,
+        "passed": 264
       },
       {
         "round": 3,
         "total": 920,
-        "done": 284,
+        "done": 285,
         "running": 200,
-        "init": 436,
+        "init": 435,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 283,
-        "scored": 281,
-        "passed": 251
+        "archives": 285,
+        "scored": 282,
+        "passed": 252
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-12T10:00:26+08:00",
+    "updated": "2026-12-12T10:30:32+08:00",
     "data": {
       "rounds": [
         {
@@ -348,34 +348,34 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-12T10:25:03+08:00",
+    "updated": "2026-12-12T10:30:03+08:00",
     "data": {
-      "start": "09:55",
-      "end": "10:25",
+      "start": "10:00",
+      "end": "10:30",
       "rows": [
         {
-          "last5": 2,
-          "total": 33,
-          "peak": 2,
-          "minutes": 24
-        },
-        {
-          "last5": 4,
-          "total": 18,
-          "peak": 2,
-          "minutes": 16
+          "last5": 6,
+          "total": 64,
+          "peak": 4,
+          "minutes": 27
         },
         {
           "last5": 0,
-          "total": 13,
+          "total": 15,
           "peak": 2,
-          "minutes": 12
+          "minutes": 13
         },
         {
-          "last5": 1,
-          "total": 3,
+          "last5": 0,
+          "total": 7,
           "peak": 1,
-          "minutes": 3
+          "minutes": 7
+        },
+        {
+          "last5": 0,
+          "total": 2,
+          "peak": 1,
+          "minutes": 2
         },
         {
           "last5": 0,
@@ -391,27 +391,27 @@
         }
       ],
       "combined": {
-        "last5": 7,
-        "total": 67,
-        "peak": 4,
-        "minutes": 29
+        "last5": 6,
+        "total": 88,
+        "peak": 5,
+        "minutes": 28
       }
     }
   },
   "dp100": {
-    "updated": "2026-12-12T10:00:20+08:00",
+    "updated": "2026-12-12T10:30:26+08:00",
     "data": {
       "total": 920,
-      "done": 653,
+      "done": 658,
       "running": 200,
-      "init": 64,
+      "init": 59,
       "error": 3,
       "killed": 0,
       "state": "RUNNING"
     }
   },
   "w30": {
-    "updated": "2026-12-12T10:00:03+08:00",
+    "updated": "2026-12-12T10:30:03+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -1189,7 +1189,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-12T10:00:08+08:00",
+    "updated": "2026-12-12T10:30:12+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -1951,7 +1951,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-12T10:00:19+08:00",
+    "updated": "2026-12-12T10:30:25+08:00",
     "data": {
       "init": 0,
       "running": 0,
@@ -1963,7 +1963,7 @@
     }
   },
   "repair_status": {
-    "updated": "2026-12-12T10:00:17+08:00",
+    "updated": "2026-12-12T10:30:22+08:00",
     "data": {
       "total": 510,
       "done": 510,
