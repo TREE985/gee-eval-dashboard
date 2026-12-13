@@ -77,3 +77,6 @@ strong{display:inline-block;color:#0c5e54;font:600 14px system-ui;margin-left:10
 .answers a{color:var(--tone);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 #low h2{margin-top:26px;font-size:21px}
 @media(max-width:620px){.tracks{grid-template-columns:1fr;gap:8px}.tracks>div{padding:12px 14px}.pair{padding:0 12px}.answers{font-size:13px}.answers b{font-size:16px}#views a{padding:6px 9px}#views{gap:5px}}
+
+.edition{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;background:#133b43;border-radius:14px;padding:18px 22px;margin:12px 0 18px;font-size:19px;font-weight:650}
+.edition small{font:14px system-ui;color:#b9ded9}.edition b{font-size:15px;white-space:nowrap}.edition:hover{background:#126459}

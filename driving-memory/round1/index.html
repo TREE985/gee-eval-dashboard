@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驾驶交互记忆 · 第一轮 150 题</title>
+<link rel="stylesheet" href="style.css?v=150a">
+<header><a href="../">← DrivingMemBench</a><a href="../#concepts">定义与概念树 ↗</a></header>
+<main>
+<div class="eyebrow">DRIVING MEMORY　/　01</div>
+<h1>驾驶交互记忆 · 150 题</h1>
+<p>固定 60 秒前视画面，最后提问。每个细类 10 题，每题由三个模型各答一次。</p>
+<div id="stats"></div>
+<details class="method"><summary>如何构题和计分</summary>
+<p>环境交互记忆关注真实经历，用户交互记忆需要把乘客早先的要求和沿途事实结合。这里按 15 个分支等量抽题，环境 100 题、用户 50 题。多题可共用一段视频，反向要求也可能共用证据。</p>
+<p>新题从 Gemini 3.7 Flash 标注中选取事件，经局部复核和人工核图后，由代码组合问句、选项和参考答案。图片是证据摘录。模型答题时可访问完整的 60 帧历史，属于离线实验。新题在一次请求中按指令、画面、问题排列。早期 Pilot C 使用追加完整历史的两次请求，计首轮回答。部分早期题的图像尺寸和推理设置不同。</p>
+<p>按首行选项计分，解释与选项冲突仍按选项判分。每个分支的目标是低于 15/30。最多三轮，从通过题面和证据核查的候选中优先保留三模型合计得分较低的题。表格列出截至该轮的入选集成绩，未满 10 题按实际题数计分，横线表示没有新增候选。</p>
+<p>224 道候选中，19 道因歧义、证据不足或重复被剔除。其余 205 题的三模型合计正确率为 316/615（51.4%）。最终保留 130 道新题和 20 道历史题。每类低于 50% 指三个模型合计，单个模型可能超过 50%。</p><p>这是用同一组模型筛选并评分的开发集。分数受选题、样本复用和选项映射影响，不能解释为独立测试集成绩或稳定的遗忘率。</p></details>
+<div class="row"><h2>分类与成绩</h2><button id="all">全部题目</button></div>
+<div class="scroll"><table><thead><tr><th>分支 · 点击筛选</th><th>第 1 轮</th><th>第 2 轮</th><th>第 3 轮</th><th>DeepSeek</th><th>Kimi</th><th>Qwen</th><th>最终正确率</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div class="row" id="list"><h2 id="heading">题目</h2><select aria-label="筛选正确数" id="hits"><option value="">全部正确数</option><option value="0">0 / 3</option><option value="1">1 / 3</option><option value="2">2 / 3</option><option value="3">3 / 3</option></select></div>
+<p id="desc"></p>
+<div id="cards">正在载入…</div>
+<footer><a href="#">返回分类与成绩 ↑</a>　　 <a href="data.json">查看公开数据</a></footer>
+</main>
+<dialog><div class="bar"><button id="prev">← 上一题</button><button id="next">下一题 →</button><button id="close">关闭 ×</button></div><article></article></dialog>
+<script src="app.js?v=150a"></script></html>

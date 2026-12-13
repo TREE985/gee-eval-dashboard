@@ -7,14 +7,14 @@ function conceptTree(data, links, cases, definitions) {
   }
   function sample(keys, fallback) {
     const v=cases[keys.find(k=>cases[k].pool==='low')||keys[0]];
-    if (!v) return '<div class="draft">设计示例 · 暂无实测题<br>'+esc(fallback)+'</div>';
+    if (!v) return '<div class="draft">设计示例 · 历史池暂无题目<br>'+esc(fallback)+'</div>';
     return '<a class="preview" href="#q='+v.id+'"><img loading="lazy" alt="行驶画面" src="'+v.img+'"><span><small>'+(v.pool==='low'?'低分案例':'对照案例')+' ↗</small><br>'+esc(v.title)+'</span></a>';
   }
   function family(g) {
     const keys=g.children.flatMap(c=>c.keys);
     return '<div class="family" id="def-'+g.id+'"><h3><small>'+g.id+'</small>'+esc(g.title)+'</h3><p>'+esc(definitions[g.id])+'</p>'+
       sample(keys,g.children[0].example)+g.children.map(c=>'<details open><summary><small>'+c.id+'</small>'+esc(c.title)+'</summary><p>'+esc(definitions[c.id])+'</p>'+
-      sample(c.keys,c.example)+'<a class="more" href="#branch='+c.id+'">构造规则与题目 ('+c.keys.filter(k=>cases[k].pool==='low').length+' 道低分 / 共 '+c.keys.length+') ↗</a></details>').join('')+'</div>';
+      '<a class="more" href="round1/#'+c.id+'">第一轮题库 · 10 题 ↗</a>'+sample(c.keys,c.example)+'<a class="more" href="#branch='+c.id+'">构造规则与历史题 ('+c.keys.filter(k=>cases[k].pool==='low').length+' 道低分 / 共 '+c.keys.length+') ↗</a></details>').join('')+'</div>';
   }
   const root=el('#concepts');
   root.innerHTML='<div class="jump">'+groups.map(g=>'<button data-jump="'+g.id+'">'+g.id+' '+esc(g.title)+'</button>').join('')+'</div><div class="columns">'+

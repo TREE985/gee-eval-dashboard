@@ -7,7 +7,7 @@ switches.forEach((button,i)=>button.onclick=()=>{
 });
 const el=s=>document.querySelector(s), modal=el('dialog');
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const read=async file=>{const r=await fetch(file+'?v=interaction14');if(!r.ok)throw Error(file);return r.text()};
+const read=async file=>{const r=await fetch(file+'?v=set150');if(!r.ok)throw Error(file);return r.text()};
 async function init(){
  const [data,l,q,d]=await Promise.all(['taxonomy.tsv','links.json','examples.json','concepts.json'].map(read));
  const links=JSON.parse(l), cases=JSON.parse(q), types={}, sections=['',''];
@@ -23,10 +23,10 @@ async function init(){
   const count=ids.filter(k=>cases[k].pool==="low").length;
   totals[side]+=count;
   types[id]={side,title,example,tags,recipe,reject,ids};
-  sections[side]+='<a class="leaf" href="#branch='+id+'"><small>'+id+'</small><span>'+title+'</span><em class="'+(ids.length?'done':'')+'">'+(ids.length?(count?count+' 低分':'仅对照'):'待补样例')+'</em></a>';
+  sections[side]+='<a class="leaf" href="#branch='+id+'"><small>'+id+'</small><span>'+title+'</span><em class="'+(ids.length?'done':'')+'">'+(ids.length?(count?count+' 低分':'仅对照'):'历史池为空')+'</em></a>';
  }
  const total=totals[0]+totals[1];
- totals.forEach((n,i)=>el(i?'#userCount':'#envCount').textContent='低分题面 '+n+' / '+total+' · 独立场景目标 50%');
+ totals.forEach((n,i)=>el(i?'#userCount':'#envCount').textContent='历史低分题面 '+n+' / '+total+' · 独立场景目标 50%');
  el('#tree').innerHTML=sections.map((s,i)=>'<section><h2>'+trackNames[i]+'</h2><p>'+['记住道路、动作和交互如何变化。','把乘客要求与沿途事实结合，在约定时机作答。'][i]+'</p>'+s+'</section>').join('');
  const definitions=JSON.parse(d),view=conceptTree(data,links,cases,definitions);
  const names=['DeepSeek V4.1','Kimi K3','Kimi K2.6','Gemini 3.7 Flash'];
@@ -50,7 +50,7 @@ async function init(){
   const keys=ids.filter(k=>cases[k].pool===pool);
   return keys.length?'<h4>'+name+' · '+keys.length+'</h4>'+keys.map(item).join(''):'';
  }).join('');
- el('#low').innerHTML='<aside><b>36 道低分候选 · 40–120 秒</b><p>每题各模型分别作答 3 次。不同轮次使用 3 或 4 个模型，正确率按该轮实际作答计算。3 道跨时长题分别展示成绩。9 道对照题和 2 道争议题另见实测题型树。</p></aside>'+trackNames.map((name,i)=>'<h2>'+name+' · '+totals[i]+' 题</h2>'+Object.entries(types).filter(([,t])=>t.side===i).map(([id,t])=>{
+ el('#low').innerHTML='<aside><b>36 道历史低分候选 · 40–120 秒</b><p>每题各模型分别作答 3 次。不同轮次使用 3 或 4 个模型，正确率按该轮实际作答计算。3 道跨时长题分别展示成绩。9 道对照题和 2 道争议题另见实测题型树。</p></aside>'+trackNames.map((name,i)=>'<h2>'+name+' · '+totals[i]+' 题</h2>'+Object.entries(types).filter(([,t])=>t.side===i).map(([id,t])=>{
   const keys=t.ids.filter(k=>cases[k].pool==='low');
   return keys.length?'<div class="bucket"><h3><a href="#branch='+id+'">'+id+'　'+esc(t.title)+' · '+keys.length+' 题 ↗</a></h3>'+keys.map(item).join('')+'</div>':'';
  }).join('')).join('');
@@ -66,7 +66,7 @@ async function init(){
   el('#back').hidden=!v;el('#back').href='#branch='+id;
   el('article').innerHTML='<small>'+trackNames[t.side]+' / '+id+'　'+esc(t.title)+'</small>'+(v?
    '<h2>'+esc(v.title)+'</h2><p>'+pools[v.pool]+' · '+v.sec+' 秒 · 完整视觉历史 '+rate(v)+(v.alternate?'<br>同题短窗口 · '+v.alternate.sec+' 秒 '+rate(v.alternate):'')+'</p><img alt="历史证据关键帧" src="'+v.img+'"><h4>起始语境</h4>'+esc(v.rule)+'<h4>后续问题</h4><div class="query">'+esc(v.query)+'</div><h4>参考答案　'+esc(v.answer)+'</h4>'+esc(v.fact)+(review(v)||'<p>历史题面，尚未统一复核 GT。</p>')+trialBlock(v)+(v.alternate?trialBlock(v.alternate):''):
-   '<h2>'+t.title+'</h2><p>'+esc(definitions[id])+'</p><blockquote>'+t.example+'</blockquote><h4>构造与判定</h4>'+t.recipe+'<h4>排除条件</h4>'+t.reject+'<h4>依赖标签</h4><code>'+t.tags+'</code><h4>已关联的离线题面</h4>'+(groups(t.ids)||'<p>尚未挂题。上方问句是设计示意，暂无实测成绩。</p>'));
+   '<h2>'+t.title+'</h2><a href="round1/#'+id+'">第一轮题库 · 10 题 ↗</a><p>'+esc(definitions[id])+'</p><blockquote>'+t.example+'</blockquote><h4>构造与判定</h4>'+t.recipe+'<h4>排除条件</h4>'+t.reject+'<h4>依赖标签</h4><code>'+t.tags+'</code><h4>已关联的离线题面</h4>'+(groups(t.ids)||'<p>历史池暂无题目。可通过上方链接进入第一轮题库。</p>'));
   if(!modal.open)modal.showModal();modal.scrollTop=0;
  }
  modal.oncancel=()=>location.hash=home();
