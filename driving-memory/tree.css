@@ -55,3 +55,8 @@ strong{display:inline-block;color:#0c5e54;font:600 14px system-ui;margin-left:10
 .review{background:#edf6f4;border-radius:10px;margin-top:14px;padding:14px}
 .review.hold{background:#fff3dc;color:#78420e}
 .review p{margin:6px 0;color:inherit;font-size:14px}
+.bucket{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-top:16px}
+.bucket h3{margin:0 0 12px}
+.item small{margin:0;color:var(--muted)}
+.item strong{margin:0 0 0 8px}
+.bar{z-index:1}

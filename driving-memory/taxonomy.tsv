@@ -21,7 +21,7 @@ M7.2	通行状态反转	刚才两条收费通道中，哪条曾关闭、后来�
 M8	用户记忆
 M8.1	跟随或分离指令	我让你在红色店面那里别跟公交转。刚才执行对了吗？	instruction.expected, anchor, same_outgoing_branch	把跟随或分开编码为布尔要求，与街口实际关系比较；翻转要求复测。	无法同时看清公交与自车去向。
 M8.2	参照物决定方向	我让你顺着刚才横穿车辆离开的方向转。走对了吗？	instruction.expected, target.crossing_direction, ego_action	以入路口坐标确定横穿去向，按同向或反向指令求目标方向，再核对自车。	混用来向与去向或转后坐标。
-M8.3	历史条件决定下一步	如果前两次分流走了不同侧，这次就提示左支，否则提示右支。现在报哪边？	instruction.branches, road.chosen_branch, trigger_event	取前两次分支做异或，选择指令对应输出，第三处分流才允许回答。	分流不足三次或条件两端给同一输出。
+M8.3	历史条件决定下一步	如果前两次分流走了不同侧，这次就提示左支，否则提示右支。现在报哪边？	instruction.branches, road.chosen_branch, trigger_event	先定位指令要求记住的历史事实，在后续决策点按条件选择输出。例如比较前两次走向是否相同，在第三处分流时提示。	历史证据不完整、决策点未出现或条件两端给同一输出。
 M8.4	按次数触发	过桥后到第二个有信号灯的路口，再告诉我桥前那次转向。	instruction.ordinal, anchor, ego_action, trigger_event	先保存桥前方向，桥后去重计数合格路口，第 N 个触发并读取方向。	计数起点不明、同一灯组重复计数。
 M8.5	用户改口与撤销	我把提醒地点从加油站改到停车场了。到地方时再报上次出口方向。	instruction.id, instruction.op, instruction.at_s, trigger_event	按时间更新同一请求，旧地点应静默，新地点输出历史方向；撤销对照全程静默。	改口晚于原触发或请求指代不唯一。
 M8.6	偏航后的延迟提醒	如果先前没按约定走右支，到下个路口才提醒我，并说出实际走法。	instruction.expected, road.chosen_branch, trigger_event	先计算是否偏离，再定位独立触发点；仅偏离且到达时输出实际方向，匹配正常路线负例。	触发与偏离发生在同一时刻，或缺少负例。
