@@ -14,11 +14,11 @@ function conceptTree(data, links, cases, definitions) {
     const keys=g.children.flatMap(c=>c.keys);
     return '<div class="family" id="def-'+g.id+'"><h3><small>'+g.id+'</small>'+esc(g.title)+'</h3><p>'+esc(definitions[g.id])+'</p>'+
       sample(keys,g.children[0].example)+g.children.map(c=>'<details open><summary><small>'+c.id+'</small>'+esc(c.title)+'</summary><p>'+esc(definitions[c.id])+'</p>'+
-      sample(c.keys,c.example)+'<a class="more" href="#type='+c.id+'">构造规则与题目 ('+c.keys.filter(k=>cases[k].pool==='low').length+' 道低分 / 共 '+c.keys.length+') ↗</a></details>').join('')+'</div>';
+      sample(c.keys,c.example)+'<a class="more" href="#branch='+c.id+'">构造规则与题目 ('+c.keys.filter(k=>cases[k].pool==='low').length+' 道低分 / 共 '+c.keys.length+') ↗</a></details>').join('')+'</div>';
   }
   const root=el('#concepts');
-  root.innerHTML='<div class="principle"><b>驾驶记忆</b><p>'+esc(definitions.root)+'</p></div><div class="jump">'+groups.map(g=>'<button data-jump="'+g.id+'">'+g.id+' '+esc(g.title)+'</button>').join('')+'</div><div class="columns">'+
-    ['environment','user'].map((key,i)=>'<section><h2>'+['环境记忆','用户记忆'][i]+'</h2><p>'+esc(definitions[key])+'</p>'+groups.filter(g=>(g.id==='M8')===Boolean(i)).map(family).join('')+'</section>').join('')+'</div>';
+  root.innerHTML='<div class="jump">'+groups.map(g=>'<button data-jump="'+g.id+'">'+g.id+' '+esc(g.title)+'</button>').join('')+'</div><div class="columns">'+
+    ['environment','user'].map((key,i)=>'<section><h2>'+trackNames[i]+'</h2><p>'+esc(definitions[key])+'</p>'+groups.filter(g=>(g.id==='M5')===Boolean(i)).map(family).join('')+'</section>').join('')+'</div>';
   root.querySelectorAll('button').forEach(b=>b.onclick=()=>el('#def-'+b.dataset.jump).scrollIntoView());
   return function view(mode) {
     if (!mode || mode==='concepts' || mode==='low') {

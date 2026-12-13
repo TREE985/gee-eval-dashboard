@@ -1,18 +1,28 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>驾驶记忆题型树 · DrivingMemBench</title>
-<link rel="stylesheet" href="tree.css?v=low36">
+<link rel="stylesheet" href="tree.css?v=interaction14">
 <header><b>DrivingMemBench</b><span>研究设计　/　题型树</span></header>
 <main>
 <h1>驾驶记忆题型树</h1>
+<p class="test">视频和最后的问题都不变，只换掉乘客先前的要求，正确答案会变吗？</p>
+<div class="tracks">
+<div><b>不变 · 环境交互记忆</b><span>Environment Interaction Memory</span>只看驾驶经历就能判断。<p id="envCount"></p></div>
+<div><b>改变 · 用户交互记忆</b><span>User Interaction Memory</span>要把早先的要求和驾驶经历结合起来。<p id="userCount"></p></div>
+</div>
+<details class="pair" open><summary>爱尔兰 · 同一段录像，换个要求试试</summary>
+<p>车在白色厢式车横穿的路口左转，随后在玻璃办公楼前右转。</p>
+<div class="jump" id="switch"><button aria-pressed="true">要求先左后右</button><button aria-pressed="false">要求先右后左</button></div>
+<div class="answers" aria-live="polite"><div>实际怎么走的？<b>先左后右</b><a href="#q=c-r6_ie">查看走向原题（要求先右后左）↗</a></div><div>两处都按要求走了吗？<b id="verdict">两处都符合</b><a id="match" href="#q=c-r5_ie_ab">查看指令核对题 ↗</a></div></div>
+</details>
 <nav id="views"><a href="#">实测题型树</a><a href="#low">低分题清单</a><a href="#concepts">定义与概念树</a></nav><p id="intro">先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
-<div id="concepts" hidden></div><div id="catalog"><aside><b>36 道低分候选 · 9 个分支</b>
+<div id="concepts" hidden></div><div id="catalog"><aside><b>36 道低分候选 · 8 个分支</b>
 <p>按每题实测模型合计正确率低于 50% 筛选。9 题与 Gemini 盲审一致，27 题尚未统一复核。另保留 9 道对照题和 2 道 GT 存疑题，均不计入 36 题。</p>
-<a href="#low">按分类查看 36 题 ↗</a><a href="#type=M8.3">历史条件决策 ↗</a><a href="#type=M8.7">双地点指令核对 ↗</a></aside>
+<a href="#low">按分类查看 36 题 ↗</a><a href="#branch=M5.4">历史条件决策 ↗</a><a href="#branch=M5.5">双地点指令核对 ↗</a></aside>
 <div id="root">驾驶记忆</div>
 <div id="tree">正在载入题型…</div>
-</div><div id="low" hidden></div><footer><b>如何读这棵树</b><p>编号沿用研究记录。M2 跨时段车辆身份匹配暂缓，局部连续轨迹仅作证据。一个场景可用于多个题型。题目数量按题面计，相反指令可能共用同一视频。</p>
+</div><div id="low" hidden></div><footer><b>如何读这棵树</b><p>M1–M4 考察环境交互，M5 考察用户交互。目标按独立场景各占 50%，同一事件的反向指令和不同时长合并计数。当前低分候选按题面统计，可能共享视频。</p>
 <b>评测方式</b><p>已挂题面均为离线完整视觉历史实验，模型回答时可见历史画面。流式验证要求按时间输入，在指定窗口内作答，并检查提前回答与误报。两种成绩分开记录。</p></footer>
 </main>
 <dialog><div class="bar"><a id="back">返回题型</a><a id="close" href="#" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
-<script src="concepts.js?v=low36"></script><script src="tree.js?v=low36"></script></html>
+<script src="concepts.js?v=interaction14"></script><script src="tree.js?v=interaction14"></script></html>
