@@ -132,10 +132,10 @@ function liveGroup(id,names){
     return `<article><div class="top"><strong>${names[k]}</strong><span class="${stale?'down':'up'}">${stale?'更新延迟':states[m.state]||'待核实'}</span></div>
     <div class="count">${m.scored} <small>/ ${m.total} 已出分</small></div>
     <progress value="${m.scored}" max="${m.total}" aria-label="${names[k]} 出分进度"></progress>
-    <p>通过 ${m.passed} · 成功率 ${percent(rate(m.passed,m.scored))} · 三轮齐全 ${m.standalone.questions} 题<br>平台完成 ${m.done} · 报错 ${m.error} · 终止 ${m.killed}</p><time>采集于 ${time}</time></article>`;
+    <p>通过 ${m.passed} · 平台通过率 ${percent(rate(m.passed,m.scored))} · 三轮齐全 ${m.standalone.questions} 题<br>平台完成 ${m.done} · 报错 ${m.error} · 终止 ${m.killed}</p><time>采集于 ${time}</time></article>`;
   }).join('');
   const grid=data=>table(['配置','题数','通过执行','avg@3','pass@3','pass³'],keys.map(k=>{
     const m=data(k);return m?.questions?[names[k],m.questions,m.passes+'/'+(3*m.questions),...scores(m).map(percent)]:[names[k],0,'—','—','—','—'];
   }));
-  byId(id).innerHTML='<div class="pair">'+cards+'</div><h3>各自三轮齐全</h3>'+grid(k=>rows[k]?.standalone)+'<h3>同题对比</h3>'+(pairs[keys[0]]?.questions?grid(k=>pairs[k]):'<p>等待双方在同一题上均完成三次评分。</p>');
+  byId(id).innerHTML='<div class="pair">'+cards+'</div>'; if(id==='commerce')return; byId(id).innerHTML+='<h3>各自三轮齐全</h3>'+grid(k=>rows[k]?.standalone)+'<h3>同题对比</h3>'+(pairs[keys[0]]?.questions?grid(k=>pairs[k]):'<p>等待双方在同一题上均完成三次评分。</p>');
 }
