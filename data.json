@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-15T18:50:19+08:00",
+    "updated": "2026-12-15T18:55:07+08:00",
     "data": {
-      "start": "18:20",
-      "end": "18:50",
+      "start": "18:25",
+      "end": "18:55",
       "rows": [
         {
           "last5": 0,
@@ -3315,32 +3315,32 @@
   "live": {
     "high": {
       "total": 510,
-      "done": 226,
-      "running": 198,
-      "init": 86,
+      "done": 229,
+      "running": 199,
+      "init": 82,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T18:50:19+08:00",
-      "scored": 227,
+      "updated": "2026-12-15T18:55:07+08:00",
+      "scored": 237,
       "passed": 86,
       "standalone": {
-        "questions": 71,
-        "passes": 82,
-        "any": 36,
+        "questions": 73,
+        "passes": 83,
+        "any": 37,
         "all": 18
       }
     },
     "max": {
       "total": 510,
-      "done": 87,
-      "running": 199,
-      "init": 224,
+      "done": 90,
+      "running": 198,
+      "init": 222,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T18:50:19+08:00",
-      "scored": 87,
+      "updated": "2026-12-15T18:55:06+08:00",
+      "scored": 90,
       "passed": 45,
       "standalone": {
         "questions": 28,
@@ -3351,17 +3351,17 @@
     },
     "codex": {
       "total": 510,
-      "done": 183,
-      "running": 196,
-      "init": 131,
+      "done": 196,
+      "running": 199,
+      "init": 115,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T18:50:18+08:00",
-      "scored": 185,
+      "updated": "2026-12-15T18:55:05+08:00",
+      "scored": 197,
       "passed": 0,
       "standalone": {
-        "questions": 61,
+        "questions": 65,
         "passes": 0,
         "any": 0,
         "all": 0
@@ -3375,7 +3375,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-15T18:50:18+08:00",
+      "updated": "2026-12-15T18:55:05+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3388,13 +3388,13 @@
   },
   "paired": {
     "cc": {
-      "questions": 61,
+      "questions": 65,
       "passes": 0,
       "any": 0,
       "all": 0
     },
     "codex": {
-      "questions": 61,
+      "questions": 65,
       "passes": 0,
       "any": 0,
       "all": 0
