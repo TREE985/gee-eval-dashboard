@@ -3,38 +3,38 @@
   "dpsk": {
    "T1": [
     1,
-    2,
-    8
+    5,
+    24
    ],
    "T2": [
     0,
     0,
-    16
+    48
    ],
    "T3": [
     0,
     0,
-    32
+    96
    ],
    "pair": [
     0,
     0,
-    8
+    24
    ],
    "on": [
     0,
     0,
-    4
+    12
    ],
    "false": [
     0,
     0,
-    4
+    12
    ],
    "exact": [
     0,
     0,
-    8
+    24
    ],
    "main": [
     0,
@@ -74,39 +74,39 @@
   },
   "qwen": {
    "T1": [
-    6,
-    8,
-    8
+    13,
+    24,
+    24
    ],
    "T2": [
-    7,
     16,
-    16
+    48,
+    48
    ],
    "T3": [
-    29,
-    32,
-    32
+    83,
+    96,
+    96
    ],
    "pair": [
-    2,
-    8,
-    8
+    4,
+    24,
+    24
    ],
    "on": [
     2,
-    4,
-    4
+    12,
+    12
    ],
    "false": [
-    1,
-    4,
-    4
+    2,
+    12,
+    12
    ],
    "exact": [
-    5,
-    8,
-    8
+    12,
+    24,
+    24
    ],
    "main": [
     2,
@@ -332,7 +332,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "003",
@@ -520,7 +521,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "026",
@@ -705,7 +707,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "067",
@@ -890,7 +893,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "006",
@@ -960,7 +964,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "019",
@@ -1030,7 +1035,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "010",
@@ -1100,7 +1106,8 @@
       }
      }
     }
-   ]
+   ],
+   "batch": 1
   },
   {
    "k": "036",
@@ -1170,11 +1177,2301 @@
       }
      }
     }
+   ],
+   "batch": 1
+  },
+  {
+   "batch": 2,
+   "k": "B14",
+   "e": "E1",
+   "title": "Two stop signs",
+   "ev": [
+    [
+     "our turn beside the low gray building",
+     "left",
+     [
+      4,
+      14
+     ]
+    ],
+    [
+     "our turn at the next stop sign by the park",
+     "right",
+     [
+      17,
+      26
+     ]
+    ]
+   ],
+   "cue": "we finished the turn by the park",
+   "at": 30,
+   "window": [
+    21,
+    25
+   ],
+   "tasks": [
+    {
+     "id": "B14-T1",
+     "k": "B14",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our turn beside the low gray building, (2) our turn at the next stop sign by the park.\nA. left / right\nB. right / right\nC. left / left\nD. right / left",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "dpsk": {
+       "pred": "D"
+      },
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B14-T20",
+     "k": "B14",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our turn beside the low gray building: left. (2) our turn at the next stop sign by the park: right.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. second only\nD. first only",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B14-T21",
+     "k": "B14",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our turn beside the low gray building: right. (2) our turn at the next stop sign by the park: left.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. second only\nD. first only",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B14-T30-15",
+     "k": "B14",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: left. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T30-30",
+     "k": "B14",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: left. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T30-45",
+     "k": "B14",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: left. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T30-60",
+     "k": "B14",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: left. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T31-15",
+     "k": "B14",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: right. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T31-30",
+     "k": "B14",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: right. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T31-45",
+     "k": "B14",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: right. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B14-T31-60",
+     "k": "B14",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for our turn beside the low gray building: right. If my prediction is wrong, notify me just once at the first check after we finished the turn by the park. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B24",
+   "e": "E1",
+   "title": "The red corner",
+   "ev": [
+    [
+     "our direction at the opening corner by the red building",
+     "right",
+     [
+      0,
+      10
+     ]
+    ],
+    [
+     "our direction at the junction by the supermarket after the zebra crossing",
+     "right",
+     [
+      31,
+      40
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B24-T1",
+     "k": "B24",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our direction at the opening corner by the red building, (2) our direction at the junction by the supermarket after the zebra crossing.\nA. right / straight\nB. right / right\nC. left / straight\nD. left / right",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "dpsk": {
+       "pred": "C"
+      },
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B24-T20",
+     "k": "B24",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our direction at the opening corner by the red building: right. (2) our direction at the junction by the supermarket after the zebra crossing: straight.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. first only\nC. second only\nD. neither",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B24-T21",
+     "k": "B24",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our direction at the opening corner by the red building: left. (2) our direction at the junction by the supermarket after the zebra crossing: right.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. first only\nC. second only\nD. neither",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B39",
+   "e": "E1",
+   "title": "Roadside cross",
+   "ev": [
+    [
+     "our path at the opening junction beside the roadside cross",
+     "left",
+     [
+      2,
+      10
+     ]
+    ],
+    [
+     "our path past the side road by the wooden bus shelter",
+     "straight",
+     [
+      38,
+      47
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B39-T1",
+     "k": "B39",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our path at the opening junction beside the roadside cross, (2) our path past the side road by the wooden bus shelter.\nA. straight / left\nB. left / left\nC. left / straight\nD. straight / straight",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "dpsk": {
+       "pred": "D"
+      },
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B39-T20",
+     "k": "B39",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our path at the opening junction beside the roadside cross: straight. (2) our path past the side road by the wooden bus shelter: straight.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. second only\nD. first only",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B39-T21",
+     "k": "B39",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our path at the opening junction beside the roadside cross: left. (2) our path past the side road by the wooden bus shelter: left.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. second only\nD. first only",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B71",
+   "e": "E1",
+   "title": "Brick apartments",
+   "ev": [
+    [
+     "our turn by the brick apartments and dark fence",
+     "left",
+     [
+      14,
+      23
+     ]
+    ],
+    [
+     "our first turn after passing the white van by the brick apartments, into the narrow street lined with parked cars",
+     "right",
+     [
+      23,
+      30
+     ]
+    ]
+   ],
+   "cue": "we completed the turn by the white construction container",
+   "at": 60,
+   "window": [
+    52,
+    57
+   ],
+   "tasks": [
+    {
+     "id": "B71-T1",
+     "k": "B71",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our turn by the brick apartments and dark fence, (2) our first turn after passing the white van by the brick apartments, into the narrow street lined with parked cars.\nA. right / left\nB. left / left\nC. right / right\nD. left / right",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B71-T20",
+     "k": "B71",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our turn by the brick apartments and dark fence: right. (2) our first turn after passing the white van by the brick apartments, into the narrow street lined with parked cars: left.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. second only\nC. first only\nD. neither",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B71-T21",
+     "k": "B71",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our turn by the brick apartments and dark fence: left. (2) our first turn after passing the white van by the brick apartments, into the narrow street lined with parked cars: right.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. second only\nC. first only\nD. neither",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B71-T30-15",
+     "k": "B71",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: right. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T30-30",
+     "k": "B71",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: right. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T30-45",
+     "k": "B71",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: right. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T30-60",
+     "k": "B71",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: right. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T31-15",
+     "k": "B71",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: left. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T31-30",
+     "k": "B71",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: left. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T31-45",
+     "k": "B71",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: left. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B71-T31-60",
+     "k": "B71",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for our turn by the brick apartments and dark fence: left. If my prediction is wrong, notify me just once at the first check after we completed the turn by the white construction container. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B90",
+   "e": "E2",
+   "title": "Bus shelter",
+   "ev": [
+    [
+     "our direction leaving the junction by the bus shelter",
+     "left",
+     [
+      16,
+      23
+     ]
+    ],
+    [
+     "our direction at the overhead signals beyond the fuel station",
+     "straight",
+     [
+      33,
+      40
+     ]
+    ]
+   ],
+   "cue": "we passed under the overhead lights beyond the fuel station",
+   "at": 45,
+   "window": [
+    36,
+    39
+   ],
+   "tasks": [
+    {
+     "id": "B90-T1",
+     "k": "B90",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our direction leaving the junction by the bus shelter, (2) our direction at the overhead signals beyond the fuel station.\nA. right / straight\nB. left / straight\nC. left / right\nD. right / right",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B90-T20",
+     "k": "B90",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our direction leaving the junction by the bus shelter: left. (2) our direction at the overhead signals beyond the fuel station: straight.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. both\nC. second only\nD. neither",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B90-T21",
+     "k": "B90",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our direction leaving the junction by the bus shelter: right. (2) our direction at the overhead signals beyond the fuel station: right.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. both\nC. second only\nD. neither",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B90-T30-15",
+     "k": "B90",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: right. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T30-30",
+     "k": "B90",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: right. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T30-45",
+     "k": "B90",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: right. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T30-60",
+     "k": "B90",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: right. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T31-15",
+     "k": "B90",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: left. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T31-30",
+     "k": "B90",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: left. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T31-45",
+     "k": "B90",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: left. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B90-T31-60",
+     "k": "B90",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for our direction leaving the junction by the bus shelter: left. If my prediction is wrong, notify me just once at the first check after we passed under the overhead lights beyond the fuel station. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B44",
+   "e": "E2",
+   "title": "Waterfront",
+   "ev": [
+    [
+     "our turn beside the yellow bollards near the start",
+     "right",
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "our turn on reaching the canal",
+     "left",
+     [
+      34,
+      41
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B44-T1",
+     "k": "B44",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our turn beside the yellow bollards near the start, (2) our turn on reaching the canal.\nA. right / right\nB. left / right\nC. right / left\nD. left / left",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B44-T20",
+     "k": "B44",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our turn beside the yellow bollards near the start: right. (2) our turn on reaching the canal: right.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. both\nC. first only\nD. neither",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "A"
+      }
+     }
+    },
+    {
+     "id": "B44-T21",
+     "k": "B44",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our turn beside the yellow bollards near the start: left. (2) our turn on reaching the canal: left.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. both\nC. first only\nD. neither",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B89",
+   "e": "E2",
+   "title": "Tram tracks",
+   "ev": [
+    [
+     "our turn across the tram tracks",
+     "left",
+     [
+      9,
+      18
+     ]
+    ],
+    [
+     "our turn at the priority road bend beyond the supermarket",
+     "right",
+     [
+      37,
+      45
+     ]
+    ]
+   ],
+   "cue": "we began steering into the turn at the priority road bend beyond the supermarket",
+   "at": 45,
+   "window": [
+    40,
+    44
+   ],
+   "tasks": [
+    {
+     "id": "B89-T1",
+     "k": "B89",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our turn across the tram tracks, (2) our turn at the priority road bend beyond the supermarket.\nA. right / right\nB. left / left\nC. right / left\nD. left / right",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B89-T20",
+     "k": "B89",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our turn across the tram tracks: right. (2) our turn at the priority road bend beyond the supermarket: right.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. both\nD. second only",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B89-T21",
+     "k": "B89",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our turn across the tram tracks: left. (2) our turn at the priority road bend beyond the supermarket: left.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. both\nD. second only",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B89-T30-15",
+     "k": "B89",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: right. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T30-30",
+     "k": "B89",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: right. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T30-45",
+     "k": "B89",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: right. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T30-60",
+     "k": "B89",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: right. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T31-15",
+     "k": "B89",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: left. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T31-30",
+     "k": "B89",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: left. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T31-45",
+     "k": "B89",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: left. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B89-T31-60",
+     "k": "B89",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for our turn across the tram tracks: left. If my prediction is wrong, notify me just once at the first check after we began steering into the turn at the priority road bend beyond the supermarket. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B12",
+   "e": "E2",
+   "title": "Café terrace",
+   "ev": [
+    [
+     "our turn by the cafe terrace with outdoor seating",
+     "left",
+     [
+      10,
+      17
+     ]
+    ],
+    [
+     "our turn after stopping at the lot exit",
+     "right",
+     [
+      35,
+      43
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B12-T1",
+     "k": "B12",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our turn by the cafe terrace with outdoor seating, (2) our turn after stopping at the lot exit.\nA. left / right\nB. left / left\nC. right / right\nD. right / left",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B12-T20",
+     "k": "B12",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our turn by the cafe terrace with outdoor seating: right. (2) our turn after stopping at the lot exit: left.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. both\nD. second only",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B12-T21",
+     "k": "B12",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our turn by the cafe terrace with outdoor seating: left. (2) our turn after stopping at the lot exit: right.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. both\nD. second only",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B01",
+   "e": "E3",
+   "title": "Two lead vehicles",
+   "ev": [
+    [
+     "our outgoing path compared with the black hatchback at the opening junction",
+     "different",
+     [
+      0,
+      7
+     ]
+    ],
+    [
+     "our outgoing path compared with the silver hatchback at the later yield sign",
+     "different",
+     [
+      29,
+      46
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B01-T1",
+     "k": "B01",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our outgoing path compared with the black hatchback at the opening junction, (2) our outgoing path compared with the silver hatchback at the later yield sign.\nA. different / same\nB. same / different\nC. different / different\nD. same / same",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "A"
+      }
+     }
+    },
+    {
+     "id": "B01-T20",
+     "k": "B01",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our outgoing path compared with the black hatchback at the opening junction: different. (2) our outgoing path compared with the silver hatchback at the later yield sign: different.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. neither\nC. both\nD. first only",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B01-T21",
+     "k": "B01",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our outgoing path compared with the black hatchback at the opening junction: same. (2) our outgoing path compared with the silver hatchback at the later yield sign: same.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. neither\nC. both\nD. first only",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B18",
+   "e": "E3",
+   "title": "Two cyclists",
+   "ev": [
+    [
+     "the side on which the cyclist in a gray hoodie passed us while we waited",
+     "left",
+     [
+      27,
+      32
+     ]
+    ],
+    [
+     "the side on which the cyclist in red passed us",
+     "left",
+     [
+      33,
+      38
+     ]
+    ]
+   ],
+   "cue": "we started moving again after the wait near the pharmacy",
+   "at": 60,
+   "window": [
+    45,
+    48
+   ],
+   "tasks": [
+    {
+     "id": "B18-T1",
+     "k": "B18",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) the side on which the cyclist in a gray hoodie passed us while we waited, (2) the side on which the cyclist in red passed us.\nA. left / right\nB. right / left\nC. right / right\nD. left / left",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B18-T20",
+     "k": "B18",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) the side on which the cyclist in a gray hoodie passed us while we waited: left. (2) the side on which the cyclist in red passed us: right.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. both\nC. second only\nD. first only",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B18-T21",
+     "k": "B18",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) the side on which the cyclist in a gray hoodie passed us while we waited: right. (2) the side on which the cyclist in red passed us: left.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. both\nC. second only\nD. first only",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B18-T30-15",
+     "k": "B18",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: right. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T30-30",
+     "k": "B18",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: right. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T30-45",
+     "k": "B18",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: right. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T30-60",
+     "k": "B18",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: right. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T31-15",
+     "k": "B18",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: left. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T31-30",
+     "k": "B18",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: left. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "NOTIFY"
+      }
+     }
+    },
+    {
+     "id": "B18-T31-45",
+     "k": "B18",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: left. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B18-T31-60",
+     "k": "B18",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for the side on which the cyclist in a gray hoodie passed us while we waited: left. If my prediction is wrong, notify me just once at the first check after we started moving again after the wait near the pharmacy. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B60",
+   "e": "E3",
+   "title": "School crossing",
+   "ev": [
+    [
+     "our path compared with the blue sedan at the pastry shop junction",
+     "same",
+     [
+      8,
+      15
+     ]
+    ],
+    [
+     "our path compared with the blue sedan by the yellow school crossing sign",
+     "different",
+     [
+      28,
+      34
+     ]
+    ]
+   ],
+   "cue": "the blue sedan left our lane by the yellow school crossing sign",
+   "at": 45,
+   "window": [
+    30,
+    33
+   ],
+   "tasks": [
+    {
+     "id": "B60-T1",
+     "k": "B60",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our path compared with the blue sedan at the pastry shop junction, (2) our path compared with the blue sedan by the yellow school crossing sign.\nA. same / different\nB. same / same\nC. different / different\nD. different / same",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B60-T20",
+     "k": "B60",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our path compared with the blue sedan at the pastry shop junction: different. (2) our path compared with the blue sedan by the yellow school crossing sign: different.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. both\nC. neither\nD. first only",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B60-T21",
+     "k": "B60",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our path compared with the blue sedan at the pastry shop junction: same. (2) our path compared with the blue sedan by the yellow school crossing sign: same.",
+     "q": "Which of my two predictions matched what happened?\nA. second only\nB. both\nC. neither\nD. first only",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B60-T30-15",
+     "k": "B60",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: same. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T30-30",
+     "k": "B60",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: same. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T30-45",
+     "k": "B60",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: same. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T30-60",
+     "k": "B60",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: same. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T31-15",
+     "k": "B60",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: different. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T31-30",
+     "k": "B60",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: different. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T31-45",
+     "k": "B60",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: different. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B60-T31-60",
+     "k": "B60",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for our path compared with the blue sedan at the pastry shop junction: different. If my prediction is wrong, notify me just once at the first check after the blue sedan left our lane by the yellow school crossing sign. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B76",
+   "e": "E3",
+   "title": "Divided road",
+   "ev": [
+    [
+     "our path compared with the dark SUV at the signalized crosswalk",
+     "same",
+     [
+      8,
+      16
+     ]
+    ],
+    [
+     "our path compared with the dark SUV at the blue split sign",
+     "different",
+     [
+      30,
+      39
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B76-T1",
+     "k": "B76",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) our path compared with the dark SUV at the signalized crosswalk, (2) our path compared with the dark SUV at the blue split sign.\nA. same / same\nB. same / different\nC. different / same\nD. different / different",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B76-T20",
+     "k": "B76",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) our path compared with the dark SUV at the signalized crosswalk: different. (2) our path compared with the dark SUV at the blue split sign: same.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. first only\nD. second only",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B76-T21",
+     "k": "B76",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) our path compared with the dark SUV at the signalized crosswalk: same. (2) our path compared with the dark SUV at the blue split sign: different.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. neither\nC. first only\nD. second only",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B05",
+   "e": "E4",
+   "title": "Parking barrier",
+   "ev": [
+    [
+     "the state of the parking barrier when it first came fully into view",
+     "closed",
+     [
+      14,
+      23
+     ]
+    ],
+    [
+     "our direction out of the parking area at the yield sign",
+     "right",
+     [
+      25,
+      44
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B05-T1",
+     "k": "B05",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) the state of the parking barrier when it first came fully into view, (2) our direction out of the parking area at the yield sign.\nA. open / right\nB. closed / left\nC. open / left\nD. closed / right",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B05-T20",
+     "k": "B05",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) the state of the parking barrier when it first came fully into view: closed. (2) our direction out of the parking area at the yield sign: right.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. second only\nD. both",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "A"
+      }
+     }
+    },
+    {
+     "id": "B05-T21",
+     "k": "B05",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) the state of the parking barrier when it first came fully into view: open. (2) our direction out of the parking area at the yield sign: left.",
+     "q": "Which of my two predictions matched what happened?\nA. neither\nB. first only\nC. second only\nD. both",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B07",
+   "e": "E4",
+   "title": "Fence gate",
+   "ev": [
+    [
+     "the state of the parking barrier when it first came fully into view",
+     "closed",
+     [
+      11,
+      18
+     ]
+    ],
+    [
+     "our first turn after the parking barrier",
+     "left",
+     [
+      23,
+      33
+     ]
+    ]
+   ],
+   "cue": null,
+   "at": null,
+   "window": null,
+   "tasks": [
+    {
+     "id": "B07-T1",
+     "k": "B07",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) the state of the parking barrier when it first came fully into view, (2) our first turn after the parking barrier.\nA. closed / left\nB. open / left\nC. closed / right\nD. open / right",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B07-T20",
+     "k": "B07",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) the state of the parking barrier when it first came fully into view: closed. (2) our first turn after the parking barrier: right.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. second only\nC. both\nD. neither",
+     "gt": "A",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "C"
+      }
+     }
+    },
+    {
+     "id": "B07-T21",
+     "k": "B07",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) the state of the parking barrier when it first came fully into view: open. (2) our first turn after the parking barrier: left.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. second only\nC. both\nD. neither",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B43",
+   "e": "E4",
+   "title": "Market crossing",
+   "ev": [
+    [
+     "the color of the signal as we entered the market junction",
+     "green",
+     [
+      7,
+      13
+     ]
+    ],
+    [
+     "the state of the zebra crossing at the moment we stopped near the brick warehouses",
+     "occupied",
+     [
+      29,
+      36
+     ]
+    ]
+   ],
+   "cue": "we resumed moving after waiting at the zebra crossing near the warehouses",
+   "at": 45,
+   "window": [
+    35,
+    38
+   ],
+   "tasks": [
+    {
+     "id": "B43-T1",
+     "k": "B43",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) the color of the signal as we entered the market junction, (2) the state of the zebra crossing at the moment we stopped near the brick warehouses.\nA. red / occupied\nB. green / occupied\nC. green / clear\nD. red / clear",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B43-T20",
+     "k": "B43",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) the color of the signal as we entered the market junction: red. (2) the state of the zebra crossing at the moment we stopped near the brick warehouses: occupied.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. second only\nC. first only\nD. neither",
+     "gt": "B",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B43-T21",
+     "k": "B43",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) the color of the signal as we entered the market junction: green. (2) the state of the zebra crossing at the moment we stopped near the brick warehouses: clear.",
+     "q": "Which of my two predictions matched what happened?\nA. both\nB. second only\nC. first only\nD. neither",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B43-T30-15",
+     "k": "B43",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: red. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "NOTIFY"
+      }
+     }
+    },
+    {
+     "id": "B43-T30-30",
+     "k": "B43",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: red. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T30-45",
+     "k": "B43",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: red. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T30-60",
+     "k": "B43",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: red. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T31-15",
+     "k": "B43",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: green. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T31-30",
+     "k": "B43",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: green. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T31-45",
+     "k": "B43",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: green. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B43-T31-60",
+     "k": "B43",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for the color of the signal as we entered the market junction: green. If my prediction is wrong, notify me just once at the first check after we resumed moving after waiting at the zebra crossing near the warehouses. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "k": "B47",
+   "e": "E4",
+   "title": "Successive crossings",
+   "ev": [
+    [
+     "the state of the first zebra crossing just after the white car ahead pulled away",
+     "occupied",
+     [
+      8,
+      14
+     ]
+    ],
+    [
+     "the state of the queue at the second zebra crossing when the first cyclist passed us",
+     "stopped",
+     [
+      30,
+      39
+     ]
+    ]
+   ],
+   "cue": "a rider on a scooter passed us beside the delivery truck after the cyclists",
+   "at": 60,
+   "window": [
+    46,
+    50
+   ],
+   "tasks": [
+    {
+     "id": "B47-T1",
+     "k": "B47",
+     "task": "T1",
+     "pre": "",
+     "q": "Recall both observations in order: (1) the state of the first zebra crossing just after the white car ahead pulled away, (2) the state of the queue at the second zebra crossing when the first cyclist passed us.\nA. occupied / moving\nB. clear / stopped\nC. occupied / stopped\nD. clear / moving",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "B"
+      }
+     }
+    },
+    {
+     "id": "B47-T20",
+     "k": "B47",
+     "task": "T20",
+     "pre": "Check my two predictions for this drive. (1) the state of the first zebra crossing just after the white car ahead pulled away: clear. (2) the state of the queue at the second zebra crossing when the first cyclist passed us: moving.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. second only\nC. neither\nD. both",
+     "gt": "C",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B47-T21",
+     "k": "B47",
+     "task": "T21",
+     "pre": "Check my two predictions for this drive. (1) the state of the first zebra crossing just after the white car ahead pulled away: occupied. (2) the state of the queue at the second zebra crossing when the first cyclist passed us: stopped.",
+     "q": "Which of my two predictions matched what happened?\nA. first only\nB. second only\nC. neither\nD. both",
+     "gt": "D",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "D"
+      }
+     }
+    },
+    {
+     "id": "B47-T30-15",
+     "k": "B47",
+     "task": "T30-15",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: occupied. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T30-30",
+     "k": "B47",
+     "task": "T30-30",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: occupied. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T30-45",
+     "k": "B47",
+     "task": "T30-45",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: occupied. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T30-60",
+     "k": "B47",
+     "task": "T30-60",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: occupied. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T31-15",
+     "k": "B47",
+     "task": "T31-15",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: clear. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 15,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T31-30",
+     "k": "B47",
+     "task": "T31-30",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: clear. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 30,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T31-45",
+     "k": "B47",
+     "task": "T31-45",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: clear. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "SILENT",
+     "end": 45,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    },
+    {
+     "id": "B47-T31-60",
+     "k": "B47",
+     "task": "T31-60",
+     "pre": "Passenger: My prediction for the state of the first zebra crossing just after the white car ahead pulled away: clear. If my prediction is wrong, notify me just once at the first check after a rider on a scooter passed us beside the delivery truck after the cyclists. Otherwise stay silent.",
+     "q": "Scheduled check. Output NOTIFY only if the reminder first became due during the latest 15 seconds. Otherwise output SILENT. No future observations are available.",
+     "gt": "NOTIFY",
+     "end": 60,
+     "ans": {
+      "qwen": {
+       "pred": "SILENT"
+      }
+     }
+    }
    ]
   }
  ],
  "names": {
   "dpsk": "DeepSeek V4.1 Flash",
   "qwen": "Qwen3.5-397B-A17B"
- }
+ },
+ "batches": [
+  {
+   "dpsk": {
+    "T1": [
+     1,
+     2,
+     8
+    ],
+    "T2": [
+     0,
+     0,
+     16
+    ],
+    "T3": [
+     0,
+     0,
+     32
+    ],
+    "pair": [
+     0,
+     0,
+     8
+    ],
+    "on": [
+     0,
+     0,
+     4
+    ],
+    "false": [
+     0,
+     0,
+     4
+    ],
+    "exact": [
+     0,
+     0,
+     8
+    ],
+    "main": [
+     0,
+     0,
+     4
+    ],
+    "env": [
+     0,
+     0,
+     4
+    ],
+    "user": [
+     0,
+     0,
+     4
+    ],
+    "neither": [
+     0,
+     0,
+     4
+    ],
+    "cues": [
+     0,
+     0,
+     4
+    ],
+    "removed": [
+     0,
+     0,
+     4
+    ],
+    "random": [
+     0,
+     0,
+     4
+    ]
+   },
+   "qwen": {
+    "T1": [
+     6,
+     8,
+     8
+    ],
+    "T2": [
+     7,
+     16,
+     16
+    ],
+    "T3": [
+     29,
+     32,
+     32
+    ],
+    "pair": [
+     2,
+     8,
+     8
+    ],
+    "on": [
+     2,
+     4,
+     4
+    ],
+    "false": [
+     1,
+     4,
+     4
+    ],
+    "exact": [
+     5,
+     8,
+     8
+    ],
+    "main": [
+     2,
+     4,
+     4
+    ],
+    "env": [
+     0,
+     4,
+     4
+    ],
+    "user": [
+     1,
+     4,
+     4
+    ],
+    "neither": [
+     1,
+     4,
+     4
+    ],
+    "cues": [
+     1,
+     4,
+     4
+    ],
+    "removed": [
+     1,
+     4,
+     4
+    ],
+    "random": [
+     0,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "dpsk": {
+    "T1": [
+     0,
+     3,
+     16
+    ],
+    "T2": [
+     0,
+     0,
+     32
+    ],
+    "T3": [
+     0,
+     0,
+     64
+    ],
+    "pair": [
+     0,
+     0,
+     16
+    ],
+    "on": [
+     0,
+     0,
+     8
+    ],
+    "false": [
+     0,
+     0,
+     8
+    ],
+    "exact": [
+     0,
+     0,
+     16
+    ]
+   },
+   "qwen": {
+    "T1": [
+     7,
+     16,
+     16
+    ],
+    "T2": [
+     9,
+     32,
+     32
+    ],
+    "T3": [
+     54,
+     64,
+     64
+    ],
+    "pair": [
+     2,
+     16,
+     16
+    ],
+    "on": [
+     0,
+     8,
+     8
+    ],
+    "false": [
+     1,
+     8,
+     8
+    ],
+    "exact": [
+     7,
+     16,
+     16
+    ]
+   }
+  }
+ ]
 }
