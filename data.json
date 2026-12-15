@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-15T21:35:30+08:00",
+    "updated": "2026-12-15T21:40:27+08:00",
     "data": {
-      "start": "21:05",
-      "end": "21:35",
+      "start": "21:10",
+      "end": "21:40",
       "rows": [
         {
           "last5": 0,
@@ -3363,35 +3363,35 @@
   "live": {
     "high": {
       "total": 510,
-      "done": 428,
-      "running": 82,
+      "done": 434,
+      "running": 76,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T21:35:30+08:00",
-      "scored": 431,
+      "updated": "2026-12-15T21:40:27+08:00",
+      "scored": 438,
       "passed": 134,
       "standalone": {
-        "questions": 140,
-        "passes": 133,
-        "any": 61,
+        "questions": 142,
+        "passes": 134,
+        "any": 62,
         "all": 27
       }
     },
     "max": {
       "total": 510,
-      "done": 158,
+      "done": 159,
       "running": 200,
-      "init": 152,
+      "init": 151,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T21:35:28+08:00",
-      "scored": 158,
-      "passed": 69,
+      "updated": "2026-12-15T21:40:24+08:00",
+      "scored": 160,
+      "passed": 70,
       "standalone": {
-        "questions": 52,
+        "questions": 53,
         "passes": 69,
         "any": 28,
         "all": 16
@@ -3405,7 +3405,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-15T21:35:27+08:00",
+      "updated": "2026-12-15T21:40:23+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3423,7 +3423,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-15T21:35:27+08:00",
+      "updated": "2026-12-15T21:40:23+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3448,13 +3448,13 @@
       "all": 1
     },
     "max": {
-      "questions": 52,
+      "questions": 53,
       "passes": 69,
       "any": 28,
       "all": 16
     },
     "high": {
-      "questions": 52,
+      "questions": 53,
       "passes": 68,
       "any": 30,
       "all": 15
