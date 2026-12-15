@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-15T23:10:07+08:00",
+    "updated": "2026-12-15T23:15:11+08:00",
     "data": {
-      "start": "22:40",
-      "end": "23:10",
+      "start": "22:45",
+      "end": "23:15",
       "rows": [
         {
           "last5": 0,
@@ -3395,14 +3395,14 @@
   "live": {
     "high": {
       "total": 510,
-      "done": 505,
-      "running": 5,
+      "done": 506,
+      "running": 4,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T23:10:05+08:00",
-      "scored": 505,
+      "updated": "2026-12-15T23:15:11+08:00",
+      "scored": 506,
       "passed": 144,
       "standalone": {
         "questions": 168,
@@ -3413,17 +3413,17 @@
     },
     "max": {
       "total": 510,
-      "done": 194,
+      "done": 196,
       "running": 200,
-      "init": 116,
+      "init": 114,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-15T23:10:07+08:00",
-      "scored": 195,
+      "updated": "2026-12-15T23:15:08+08:00",
+      "scored": 196,
       "passed": 83,
       "standalone": {
-        "questions": 63,
+        "questions": 64,
         "passes": 80,
         "any": 33,
         "all": 18
@@ -3437,7 +3437,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-15T23:10:06+08:00",
+      "updated": "2026-12-15T23:15:06+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3455,7 +3455,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-15T23:10:06+08:00",
+      "updated": "2026-12-15T23:15:06+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3480,13 +3480,13 @@
       "all": 1
     },
     "max": {
-      "questions": 63,
+      "questions": 64,
       "passes": 80,
       "any": 33,
       "all": 18
     },
     "high": {
-      "questions": 63,
+      "questions": 64,
       "passes": 74,
       "any": 32,
       "all": 17
