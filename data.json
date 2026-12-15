@@ -1,8 +1,28 @@
 {
   "evaluation": {
-    "updated": "2026-12-15T17:00:22+08:00",
+    "updated": "2026-12-15T17:24:58+08:00",
     "data": {
       "models": {
+        "empty": {
+          "scored": 510,
+          "passed": 105,
+          "standalone": {
+            "questions": 170,
+            "passes": 105,
+            "any": 54,
+            "all": 19
+          }
+        },
+        "masked": {
+          "scored": 510,
+          "passed": 109,
+          "standalone": {
+            "questions": 170,
+            "passes": 109,
+            "any": 60,
+            "all": 14
+          }
+        },
         "minimax": {
           "scored": 510,
           "passed": 121,
@@ -237,6 +257,44 @@
             "passes": 111,
             "any": 58,
             "all": 17
+          }
+        },
+        "mask4": {
+          "baseline": {
+            "questions": 170,
+            "passes": 117,
+            "any": 59,
+            "all": 18
+          },
+          "minimax": {
+            "questions": 170,
+            "passes": 121,
+            "any": 62,
+            "all": 23
+          },
+          "repaired": {
+            "questions": 170,
+            "passes": 111,
+            "any": 58,
+            "all": 17
+          },
+          "empty": {
+            "questions": 170,
+            "passes": 105,
+            "any": 54,
+            "all": 19
+          },
+          "masked": {
+            "questions": 170,
+            "passes": 109,
+            "any": 60,
+            "all": 14
+          },
+          "deepseek": {
+            "questions": 170,
+            "passes": 132,
+            "any": 69,
+            "all": 22
           }
         },
         "m4trio": {

@@ -2,14 +2,30 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MiniMax rollout 与 GEE v3 续训评测汇总">
+<meta name="description" content="GEE v3 在线评测与历史实验">
 <title>GEE v3 实验进度</title>
-<link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=15"><script src="app.js?v=15" defer></script>
 </head>
 <body><main>
-<header><div><h1>GEE v3 实验进度</h1><p>MiniMax 数据采样与 GLM / DeepSeek 续训评测</p></div><button id="refresh" type="button">刷新数据</button></header>
+<header><div><h1>GEE v3 实验进度</h1><p>170 题 × 3 次 · 当前评测每 5 分钟采集</p></div><button id="refresh" type="button">刷新数据</button></header>
 <p id="notice" role="status"></p>
-<section><div class="section-head"><h2>MiniMax · GEE Core rollout</h2><time id="rollout-time"></time></div><div id="rounds" class="cards"></div></section>
+<section><h2>LongCat 2.6 Flash Commerce · High</h2><div id="commerce"></div><p class="warn">Claude Code 早期归档发现 API 重试耗尽。评分包含异常风险，暂不用于判断模型能力。</p></section>
+<section><h2>DeepSeek V4.1 Flash · OpenClaw</h2><div id="flash"></div></section>
+<p>进度条按最终已出分次数计算。平台完成数与出分数独立更新，可能暂时不同。组内对比仅统计双方三轮齐全的共同题。</p>
+<h2 class="history">历史实验</h2>
+<details class="archive"><summary>续训评测 · 6600、GLM、DeepSeek 与 MiniMax</summary><section id="evaluation"><div class="section-head"><h2>各模型已出分结果</h2><time id="evaluation-time"></time></div>
+<p>本组完成三轮的题目用于统计三次指标。各模型的题集可能不同。</p><p id="repair-status"></p><p id="step7-status"></p><div id="standalone"></div><p id="minimax-verifier" hidden></p></section>
+<section><h2>同题对比</h2><nav id="cohorts" aria-label="对比题集"><button data-cohort="repair4" aria-pressed="true">补全版 vs 原版 M4、DPSK、6600</button><button data-cohort="epochs" aria-pressed="false">MiniMax 1ep vs 2ep</button><button data-cohort="five" aria-pressed="false">五模型共同题</button><button data-cohort="minimax2" aria-pressed="false">MiniMax 2ep vs 6600</button><button data-cohort="four" aria-pressed="false">四模型共同题</button><button data-cohort="shared" aria-pressed="false">三模型共同题</button><button data-cohort="glm" aria-pressed="false">GLM vs 6600</button><button data-cohort="deepseek" aria-pressed="false">DeepSeek vs 6600</button><button data-cohort="minimax" aria-pressed="false">MiniMax 1ep vs 6600</button></nav>
+<p id="cohort-note"></p><div id="comparison"></div></section>
+</details>
+<details class="archive"><summary>MiniMax · 训练轮数、补全与 mask 对照</summary><section id="minimax-trio"><h2>MiniMax 原版、2ep 与补全版</h2><p id="trio-note"></p><div id="trio-table"></div><h2 class="history">Reasoning 监督策略对比</h2><p id="mask-note"></p><div id="mask-table"></div></section>
+</details>
+<details class="archive"><summary>DeepSeek step-8 · Teacher 自采样</summary><section id="teacher-section">
+<div class="section-head"><h2>DeepSeek step-8 · OpenClaw 自采样</h2><time id="teacher-time"></time></div>
+<p>p01 共 920 题，每题两次，计划 1,840 次。满分按 GEE 最终评分统计。</p>
+<div id="teacher-rounds" class="cards"><p>等待采集</p></div><p id="teacher-summary"></p></section>
+</details>
+<details class="archive"><summary>MiniMax · GEE Core 采样、产量与 RPM</summary><section><div class="section-head"><h2>MiniMax · GEE Core rollout</h2><time id="rollout-time"></time></div><div id="rounds" class="cards"></div></section>
 <section id="w20"><div class="section-head"><h2>MiniMax · 20 Worker 每小时产出</h2><time id="w20-time"></time></div>
 <p id="w20-summary">等待采集</p><div id="hour-table20" style="max-height:340px;overflow:auto"></div>
 <p>按轨迹归档时间分组（北京时间），评分完成后回填到原小时。首小时从任务启动时起，本小时尚未结束。满分率按已评分轨迹计算。</p></section>
@@ -17,14 +33,6 @@
 <p id="w30-summary">等待采集</p><div id="hour-table" style="max-height:340px;overflow:auto"></div>
 <p>按轨迹归档时间分组（北京时间），评分完成后回填到原小时。首小时从 12:33 起，本小时尚未结束。满分率按已评分轨迹计算。</p></section>
 <section id="rpm"><div class="section-head"><h2>MiniMax · 每分钟成功请求数</h2><time id="rpm-time"></time></div><p id="combined-rpm" style="font-weight:700"></p><p id="dp-status"></p><div id="rpm-table"></div><p>每 5 分钟采集。近 5 分钟和近 30 分钟均按完整分钟计算，峰值、请求数与额度利用率采用 30 分钟窗口。含压缩包，按请求 ID 去重、按响应创建时间分桶。合计峰值取六组同一分钟之和的最大值，排除自检和失败请求。轨迹完成后才归档，观测值为下限，未计入其他调用方。</p></section>
-<section id="teacher-section">
-<div class="section-head"><h2>DeepSeek step-8 · OpenClaw 自采样</h2><time id="teacher-time"></time></div>
-<p>p01 共 920 题，每题两次，计划 1,840 次。满分按 GEE 最终评分统计。</p>
-<div id="teacher-rounds" class="cards"><p>等待采集</p></div><p id="teacher-summary"></p></section>
-<section id="evaluation"><div class="section-head"><h2>各模型已出分结果</h2><time id="evaluation-time"></time></div>
-<p>本组完成三轮的题目用于统计三次指标。各模型的题集可能不同。</p><p id="repair-status"></p><p id="step7-status"></p><div id="standalone"></div><p id="minimax-verifier" hidden></p></section>
-<section id="minimax-trio"><h2>MiniMax 三个续训点同题对比</h2><p id="trio-note"></p><div id="trio-table"></div></section>
-<section><h2>同题对比</h2><nav id="cohorts" aria-label="对比题集"><button data-cohort="repair4" aria-pressed="true">补全版 vs 原版 M4、DPSK、6600</button><button data-cohort="epochs" aria-pressed="false">MiniMax 1ep vs 2ep</button><button data-cohort="five" aria-pressed="false">五模型共同题</button><button data-cohort="minimax2" aria-pressed="false">MiniMax 2ep vs 6600</button><button data-cohort="four" aria-pressed="false">四模型共同题</button><button data-cohort="shared" aria-pressed="false">三模型共同题</button><button data-cohort="glm" aria-pressed="false">GLM vs 6600</button><button data-cohort="deepseek" aria-pressed="false">DeepSeek vs 6600</button><button data-cohort="minimax" aria-pressed="false">MiniMax 1ep vs 6600</button></nav>
-<p id="cohort-note"></p><div id="comparison"></div></section>
-<footer>分数来自最终评分。avg@3 为三次平均成功率，pass@3 为至少成功一次的题目比例，pass³ 为三次全过的题目比例。RPM 每 5 分钟、其余数据每 30 分钟采集，页面每分钟检查更新。时间为北京时间。</footer>
+</details>
+<footer>分数来自最终评分。avg@3 为三次平均成功率，pass@3 为至少成功一次的题目比例，pass³ 为三次全过的题目比例。当前评测与 RPM 每 5 分钟、其余数据每 30 分钟采集，页面每分钟检查更新。时间为北京时间。</footer>
 </main></body></html>

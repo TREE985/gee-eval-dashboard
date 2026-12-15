@@ -1,4 +1,4 @@
-const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 1ep · step-4', minimax2: 'MiniMax 2ep · step-7', repaired: 'MiniMax 补全 reasoning · 1ep step-4'};
+const labels = {baseline: '原始 step-6600', glm: 'GLM 数据续训', deepseek: 'DeepSeek 数据续训', minimax: 'MiniMax 1ep · step-4', minimax2: 'MiniMax 2ep · step-7', repaired: 'MiniMax 补全 reasoning · 1ep step-4',empty:'MiniMax 空思考 mask',masked:'MiniMax 补全后 mask'};
 const order = Object.keys(labels);
 const byId = id => document.getElementById(id);
 const rate = (n, d) => d ? n / d * 100 : null;
@@ -19,6 +19,7 @@ function table(headers, rows) {
     '</tr></thead><tbody>' + rows.map(([label,...cols])=>'<tr><th scope="row">'+label+'</th>'+cols.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>';
 }
 function compare() {
+  renderComparison(snapshot.evaluation.data.cohorts.mask4,'minimax','mask-note','mask-table');
   renderComparison(snapshot.evaluation.data.cohorts.m4trio, 'minimax', 'trio-note', 'trio-table');
   renderComparison(snapshot.evaluation.data.cohorts[active], active === 'epochs' ? 'minimax' : 'baseline', 'cohort-note', 'comparison');
 }
@@ -40,6 +41,8 @@ function renderRounds(id, rounds) {
   byId(id).innerHTML = rounds.map(r=>'<article class="card"><h3>第 '+r.round+' 轮'+(states[r.state]?' · '+states[r.state]:'')+'</h3><strong>'+r.done+' / '+r.total+'</strong><progress aria-label="平台完成进度" value="'+r.done+'" max="'+r.total+'"></progress><p>运行 '+r.running+' · 待调度 '+r.init+' · 报错 '+r.error+' · 已终止 '+r.killed+'</p><p>可见归档 '+r.archives+' · 已评分 '+r.scored+' · 满分 '+r.passed+'</p>'+(r.gpu_submitted===undefined?'':'<p>推理实例 '+(r.gpu_serving?'服务中':r.gpu_running?'启动中':r.gpu_submitted?'已提交 MLP':r.state==='ERROR'||r.state==='KILLED'?'已终止':'等待提交')+'</p>')+'</article>' ).join('');
 }
 function render() {
+  liveGroup('commerce', {cc:'Claude Code',codex:'Codex'});
+  liveGroup('flash', {max:'Max',high:'High'});
   renderRPM();
   for(const id of ["w20","w30"]){
   const w=snapshot[id];
@@ -117,4 +120,22 @@ function renderRPM(){
     const cap=i===4?95:i?30:10;
     return [i===5?'20 Worker · DP200':i===4?'30 Worker · DP200':i?'原 R'+i+' · DP10':'新 · DP100',short(r),r.total?(r.total/30).toFixed(2):'待归档',r.peak||'—',r.total||'—',cap,r.total?percent(rate(r.total,30*cap)):'—'];
   }));
+}
+
+function liveGroup(id,names){
+  const keys=Object.keys(names), rows=snapshot.live||{}, pairs=snapshot.paired||{};
+  const cards=keys.map(k=>{
+    const m=rows[k];
+    if(!m)return '<article>'+names[k]+' · 等待采集</article>';
+    const stale=Date.now()-Date.parse(m.updated)>15*60000;
+    const time=timeFormat.format(new Date(m.updated));
+    return `<article><div class="top"><strong>${names[k]}</strong><span class="${stale?'down':'up'}">${stale?'更新延迟':states[m.state]||'待核实'}</span></div>
+    <div class="count">${m.scored} <small>/ ${m.total} 已出分</small></div>
+    <progress value="${m.scored}" max="${m.total}" aria-label="${names[k]} 出分进度"></progress>
+    <p>通过 ${m.passed} · 成功率 ${percent(rate(m.passed,m.scored))} · 三轮齐全 ${m.standalone.questions} 题<br>平台完成 ${m.done} · 报错 ${m.error} · 终止 ${m.killed}</p><time>采集于 ${time}</time></article>`;
+  }).join('');
+  const grid=data=>table(['配置','题数','通过执行','avg@3','pass@3','pass³'],keys.map(k=>{
+    const m=data(k);return m?.questions?[names[k],m.questions,m.passes+'/'+(3*m.questions),...scores(m).map(percent)]:[names[k],0,'—','—','—','—'];
+  }));
+  byId(id).innerHTML='<div class="pair">'+cards+'</div><h3>各自三轮齐全</h3>'+grid(k=>rows[k]?.standalone)+'<h3>同题对比</h3>'+(pairs[keys[0]]?.questions?grid(k=>pairs[k]):'<p>等待双方在同一题上均完成三次评分。</p>');
 }
