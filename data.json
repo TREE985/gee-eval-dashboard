@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T07:40:17+08:00",
+    "updated": "2026-12-16T07:45:09+08:00",
     "data": {
-      "start": "07:10",
-      "end": "07:40",
+      "start": "07:15",
+      "end": "07:45",
       "rows": [
         {
           "last5": 0,
@@ -3529,7 +3529,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T07:40:14+08:00",
+      "updated": "2026-12-16T07:45:06+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3541,20 +3541,20 @@
     },
     "max": {
       "total": 510,
-      "done": 331,
-      "running": 179,
+      "done": 334,
+      "running": 176,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T07:40:17+08:00",
-      "scored": 332,
-      "passed": 127,
+      "updated": "2026-12-16T07:45:09+08:00",
+      "scored": 335,
+      "passed": 128,
       "standalone": {
-        "questions": 109,
-        "passes": 124,
-        "any": 52,
-        "all": 30
+        "questions": 111,
+        "passes": 127,
+        "any": 53,
+        "all": 31
       }
     },
     "codex": {
@@ -3565,7 +3565,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T07:40:14+08:00",
+      "updated": "2026-12-16T07:45:06+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3583,7 +3583,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T07:40:14+08:00",
+      "updated": "2026-12-16T07:45:06+08:00",
       "scored": 510,
       "passed": 3,
       "standalone": {
@@ -3608,16 +3608,16 @@
       "all": 1
     },
     "max": {
-      "questions": 109,
-      "passes": 124,
-      "any": 52,
-      "all": 30
+      "questions": 111,
+      "passes": 127,
+      "any": 53,
+      "all": 31
     },
     "high": {
-      "questions": 109,
-      "passes": 114,
-      "any": 51,
-      "all": 24
+      "questions": 111,
+      "passes": 118,
+      "any": 53,
+      "all": 25
     }
   }
 }
