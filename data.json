@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T15:45:10+08:00",
+    "updated": "2026-12-16T15:50:12+08:00",
     "data": {
-      "start": "15:15",
-      "end": "15:45",
+      "start": "15:20",
+      "end": "15:50",
       "rows": [
         {
           "last5": 0,
@@ -3657,7 +3657,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T15:45:06+08:00",
+      "updated": "2026-12-16T15:50:07+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3675,76 +3675,76 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T15:45:06+08:00",
-      "scored": 460,
+      "updated": "2026-12-16T15:50:11+08:00",
+      "scored": 461,
       "passed": 157,
       "standalone": {
-        "questions": 152,
-        "passes": 154,
-        "any": 66,
+        "questions": 153,
+        "passes": 156,
+        "any": 67,
         "all": 37
       }
     },
     "cc": {
       "total": 510,
-      "done": 312,
-      "running": 198,
+      "done": 325,
+      "running": 185,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T15:45:08+08:00",
-      "scored": 317,
-      "passed": 87,
+      "updated": "2026-12-16T15:50:10+08:00",
+      "scored": 328,
+      "passed": 93,
       "standalone": {
-        "questions": 101,
-        "passes": 83,
-        "any": 42,
-        "all": 11
+        "questions": 105,
+        "passes": 91,
+        "any": 45,
+        "all": 13
       }
     },
     "codex": {
       "total": 510,
-      "done": 470,
-      "running": 40,
+      "done": 475,
+      "running": 35,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T15:45:10+08:00",
-      "scored": 471,
-      "passed": 127,
+      "updated": "2026-12-16T15:50:11+08:00",
+      "scored": 478,
+      "passed": 130,
       "standalone": {
-        "questions": 156,
-        "passes": 127,
-        "any": 61,
-        "all": 25
+        "questions": 159,
+        "passes": 130,
+        "any": 62,
+        "all": 26
       }
     }
   },
   "paired": {
     "cc": {
-      "questions": 101,
-      "passes": 83,
-      "any": 42,
-      "all": 11
+      "questions": 105,
+      "passes": 91,
+      "any": 45,
+      "all": 13
     },
     "codex": {
-      "questions": 101,
-      "passes": 96,
-      "any": 48,
-      "all": 17
+      "questions": 105,
+      "passes": 105,
+      "any": 51,
+      "all": 20
     },
     "max": {
-      "questions": 152,
-      "passes": 154,
-      "any": 66,
+      "questions": 153,
+      "passes": 156,
+      "any": 67,
       "all": 37
     },
     "high": {
-      "questions": 152,
-      "passes": 134,
-      "any": 62,
+      "questions": 153,
+      "passes": 135,
+      "any": 63,
       "all": 27
     }
   }
