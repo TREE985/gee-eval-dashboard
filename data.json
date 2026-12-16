@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-16T19:00:56+08:00",
+    "updated": "2026-12-16T19:30:22+08:00",
     "data": {
       "models": {
         "empty": {
@@ -322,51 +322,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-16T19:01:07+08:00",
+    "updated": "2026-12-16T19:30:33+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 680,
-        "running": 200,
-        "init": 40,
+        "done": 682,
+        "running": 199,
+        "init": 39,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 916,
-        "scored": 651,
+        "archives": 919,
+        "scored": 653,
         "passed": 337
       },
       {
         "round": 2,
         "total": 920,
-        "done": 635,
+        "done": 637,
         "running": 200,
-        "init": 85,
+        "init": 83,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 864,
-        "scored": 596,
+        "archives": 866,
+        "scored": 597,
         "passed": 301
       },
       {
         "round": 3,
         "total": 920,
-        "done": 632,
+        "done": 633,
         "running": 200,
-        "init": 88,
+        "init": 87,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 858,
-        "scored": 600,
+        "archives": 861,
+        "scored": 602,
         "passed": 302
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-16T19:01:11+08:00",
+    "updated": "2026-12-16T19:30:38+08:00",
     "data": {
       "rounds": [
         {
@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T19:25:06+08:00",
+    "updated": "2026-12-16T19:30:11+08:00",
     "data": {
-      "start": "18:55",
-      "end": "19:25",
+      "start": "19:00",
+      "end": "19:30",
       "rows": [
         {
           "last5": 0,
@@ -457,7 +457,7 @@
     }
   },
   "dp100": {
-    "updated": "2026-12-16T19:01:04+08:00",
+    "updated": "2026-12-16T19:30:30+08:00",
     "data": {
       "total": 920,
       "done": 917,
@@ -469,7 +469,7 @@
     }
   },
   "w30": {
-    "updated": "2026-12-16T19:00:45+08:00",
+    "updated": "2026-12-16T19:30:11+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -2087,7 +2087,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-16T19:00:50+08:00",
+    "updated": "2026-12-16T19:30:17+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -3689,7 +3689,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-16T19:01:02+08:00",
+    "updated": "2026-12-16T19:30:29+08:00",
     "data": {
       "init": 0,
       "running": 0,
@@ -3701,7 +3701,7 @@
     }
   },
   "repair_status": {
-    "updated": "2026-12-16T19:01:00+08:00",
+    "updated": "2026-12-16T19:30:26+08:00",
     "data": {
       "total": 510,
       "done": 510,
@@ -3721,7 +3721,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T19:25:06+08:00",
+      "updated": "2026-12-16T19:30:07+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3733,14 +3733,14 @@
     },
     "max": {
       "total": 510,
-      "done": 486,
-      "running": 24,
+      "done": 488,
+      "running": 22,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T19:25:06+08:00",
-      "scored": 486,
+      "updated": "2026-12-16T19:30:11+08:00",
+      "scored": 488,
       "passed": 163,
       "standalone": {
         "questions": 160,
@@ -3757,7 +3757,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T19:25:06+08:00",
+      "updated": "2026-12-16T19:30:07+08:00",
       "scored": 507,
       "passed": 113,
       "standalone": {
@@ -3775,7 +3775,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T19:25:06+08:00",
+      "updated": "2026-12-16T19:30:07+08:00",
       "scored": 510,
       "passed": 132,
       "standalone": {
