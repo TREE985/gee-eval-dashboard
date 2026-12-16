@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T17:50:10+08:00",
+    "updated": "2026-12-16T17:55:10+08:00",
     "data": {
-      "start": "17:20",
-      "end": "17:50",
+      "start": "17:25",
+      "end": "17:55",
       "rows": [
         {
           "last5": 0,
@@ -3689,7 +3689,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T17:50:06+08:00",
+      "updated": "2026-12-16T17:55:06+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3701,14 +3701,14 @@
     },
     "max": {
       "total": 510,
-      "done": 476,
-      "running": 34,
+      "done": 477,
+      "running": 33,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T17:50:06+08:00",
-      "scored": 476,
+      "updated": "2026-12-16T17:55:10+08:00",
+      "scored": 478,
       "passed": 163,
       "standalone": {
         "questions": 158,
@@ -3719,17 +3719,17 @@
     },
     "cc": {
       "total": 510,
-      "done": 472,
-      "running": 38,
+      "done": 476,
+      "running": 34,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T17:50:10+08:00",
-      "scored": 473,
+      "updated": "2026-12-16T17:55:10+08:00",
+      "scored": 476,
       "passed": 108,
       "standalone": {
-        "questions": 155,
+        "questions": 156,
         "passes": 108,
         "any": 53,
         "all": 17
@@ -3743,7 +3743,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T17:50:06+08:00",
+      "updated": "2026-12-16T17:55:06+08:00",
       "scored": 508,
       "passed": 132,
       "standalone": {
@@ -3756,13 +3756,13 @@
   },
   "paired": {
     "cc": {
-      "questions": 155,
+      "questions": 156,
       "passes": 108,
       "any": 53,
       "all": 17
     },
     "codex": {
-      "questions": 155,
+      "questions": 156,
       "passes": 127,
       "any": 61,
       "all": 25
