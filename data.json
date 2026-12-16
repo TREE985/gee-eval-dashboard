@@ -1,6 +1,6 @@
 {
   "evaluation": {
-    "updated": "2026-12-16T22:00:17+08:00",
+    "updated": "2026-12-16T22:30:36+08:00",
     "data": {
       "models": {
         "empty": {
@@ -322,51 +322,51 @@
     }
   },
   "rollout": {
-    "updated": "2026-12-16T22:00:28+08:00",
+    "updated": "2026-12-16T22:30:47+08:00",
     "data": [
       {
         "round": 1,
         "total": 920,
-        "done": 690,
+        "done": 692,
         "running": 200,
-        "init": 30,
+        "init": 28,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 930,
-        "scored": 658,
+        "archives": 933,
+        "scored": 660,
         "passed": 337
       },
       {
         "round": 2,
         "total": 920,
-        "done": 646,
+        "done": 648,
         "running": 200,
-        "init": 74,
+        "init": 72,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 882,
-        "scored": 605,
+        "archives": 886,
+        "scored": 607,
         "passed": 301
       },
       {
         "round": 3,
         "total": 920,
-        "done": 643,
-        "running": 200,
-        "init": 77,
+        "done": 645,
+        "running": 199,
+        "init": 76,
         "error": 0,
         "killed": 0,
         "state": "RUNNING",
-        "archives": 879,
-        "scored": 611,
+        "archives": 883,
+        "scored": 613,
         "passed": 302
       }
     ]
   },
   "teacher_rollout": {
-    "updated": "2026-12-16T22:00:33+08:00",
+    "updated": "2026-12-16T22:30:51+08:00",
     "data": {
       "rounds": [
         {
@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T22:25:06+08:00",
+    "updated": "2026-12-16T22:30:25+08:00",
     "data": {
-      "start": "21:55",
-      "end": "22:25",
+      "start": "22:00",
+      "end": "22:30",
       "rows": [
         {
           "last5": 0,
@@ -457,7 +457,7 @@
     }
   },
   "dp100": {
-    "updated": "2026-12-16T22:00:25+08:00",
+    "updated": "2026-12-16T22:30:43+08:00",
     "data": {
       "total": 920,
       "done": 917,
@@ -469,7 +469,7 @@
     }
   },
   "w30": {
-    "updated": "2026-12-16T22:00:06+08:00",
+    "updated": "2026-12-16T22:30:25+08:00",
     "data": {
       "total": 920,
       "done": 846,
@@ -2111,7 +2111,7 @@
     }
   },
   "w20": {
-    "updated": "2026-12-16T22:00:12+08:00",
+    "updated": "2026-12-16T22:30:31+08:00",
     "data": {
       "total": 920,
       "done": 919,
@@ -3737,7 +3737,7 @@
     }
   },
   "step7_status": {
-    "updated": "2026-12-16T22:00:24+08:00",
+    "updated": "2026-12-16T22:30:42+08:00",
     "data": {
       "init": 0,
       "running": 0,
@@ -3749,7 +3749,7 @@
     }
   },
   "repair_status": {
-    "updated": "2026-12-16T22:00:21+08:00",
+    "updated": "2026-12-16T22:30:40+08:00",
     "data": {
       "total": 510,
       "done": 510,
@@ -3769,7 +3769,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T22:25:06+08:00",
+      "updated": "2026-12-16T22:30:25+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3787,7 +3787,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T22:25:05+08:00",
+      "updated": "2026-12-16T22:30:25+08:00",
       "scored": 509,
       "passed": 163,
       "standalone": {
@@ -3805,7 +3805,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T22:25:06+08:00",
+      "updated": "2026-12-16T22:30:25+08:00",
       "scored": 510,
       "passed": 113,
       "standalone": {
@@ -3823,7 +3823,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T22:25:06+08:00",
+      "updated": "2026-12-16T22:30:25+08:00",
       "scored": 510,
       "passed": 132,
       "standalone": {
