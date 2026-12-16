@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T18:10:10+08:00",
+    "updated": "2026-12-16T18:15:09+08:00",
     "data": {
-      "start": "17:40",
-      "end": "18:10",
+      "start": "17:45",
+      "end": "18:15",
       "rows": [
         {
           "last5": 0,
@@ -3705,7 +3705,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T18:10:06+08:00",
+      "updated": "2026-12-16T18:15:05+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3723,7 +3723,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T18:10:06+08:00",
+      "updated": "2026-12-16T18:15:05+08:00",
       "scored": 481,
       "passed": 163,
       "standalone": {
@@ -3735,19 +3735,19 @@
     },
     "cc": {
       "total": 510,
-      "done": 486,
-      "running": 24,
+      "done": 487,
+      "running": 23,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T18:10:10+08:00",
-      "scored": 486,
-      "passed": 109,
+      "updated": "2026-12-16T18:15:09+08:00",
+      "scored": 490,
+      "passed": 110,
       "standalone": {
-        "questions": 159,
-        "passes": 109,
-        "any": 54,
+        "questions": 160,
+        "passes": 110,
+        "any": 55,
         "all": 17
       }
     },
@@ -3758,8 +3758,8 @@
       "init": 0,
       "error": 0,
       "killed": 0,
-      "state": "RUNNING",
-      "updated": "2026-12-16T18:10:10+08:00",
+      "state": "DONE",
+      "updated": "2026-12-16T18:15:06+08:00",
       "scored": 510,
       "passed": 132,
       "standalone": {
@@ -3772,16 +3772,16 @@
   },
   "paired": {
     "cc": {
-      "questions": 159,
-      "passes": 109,
-      "any": 54,
+      "questions": 160,
+      "passes": 110,
+      "any": 55,
       "all": 17
     },
     "codex": {
-      "questions": 159,
-      "passes": 128,
-      "any": 62,
-      "all": 25
+      "questions": 160,
+      "passes": 131,
+      "any": 63,
+      "all": 26
     },
     "max": {
       "questions": 159,
