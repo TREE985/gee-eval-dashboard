@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T16:15:10+08:00",
+    "updated": "2026-12-16T16:20:11+08:00",
     "data": {
-      "start": "15:45",
-      "end": "16:15",
+      "start": "15:50",
+      "end": "16:20",
       "rows": [
         {
           "last5": 0,
@@ -3673,7 +3673,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T16:15:07+08:00",
+      "updated": "2026-12-16T16:20:06+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3691,7 +3691,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:15:06+08:00",
+      "updated": "2026-12-16T16:20:06+08:00",
       "scored": 463,
       "passed": 157,
       "standalone": {
@@ -3703,14 +3703,14 @@
     },
     "cc": {
       "total": 510,
-      "done": 358,
-      "running": 152,
+      "done": 360,
+      "running": 150,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:15:09+08:00",
-      "scored": 359,
+      "updated": "2026-12-16T16:20:09+08:00",
+      "scored": 362,
       "passed": 102,
       "standalone": {
         "questions": 115,
@@ -3721,19 +3721,19 @@
     },
     "codex": {
       "total": 510,
-      "done": 502,
-      "running": 8,
+      "done": 506,
+      "running": 4,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:15:10+08:00",
-      "scored": 503,
-      "passed": 131,
+      "updated": "2026-12-16T16:20:11+08:00",
+      "scored": 506,
+      "passed": 132,
       "standalone": {
-        "questions": 166,
-        "passes": 131,
-        "any": 63,
+        "questions": 168,
+        "passes": 132,
+        "any": 64,
         "all": 26
       }
     }
