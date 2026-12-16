@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T12:35:06+08:00",
+    "updated": "2026-12-16T12:40:09+08:00",
     "data": {
-      "start": "12:05",
-      "end": "12:35",
+      "start": "12:10",
+      "end": "12:40",
       "rows": [
         {
           "last5": 0,
@@ -3609,7 +3609,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T12:35:06+08:00",
+      "updated": "2026-12-16T12:40:09+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3627,7 +3627,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:35:05+08:00",
+      "updated": "2026-12-16T12:40:09+08:00",
       "scored": 409,
       "passed": 145,
       "standalone": {
@@ -3639,52 +3639,52 @@
     },
     "cc": {
       "total": 510,
-      "done": 56,
+      "done": 64,
       "running": 199,
-      "init": 255,
+      "init": 247,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:35:06+08:00",
-      "scored": 59,
-      "passed": 23,
+      "updated": "2026-12-16T12:40:09+08:00",
+      "scored": 66,
+      "passed": 27,
       "standalone": {
-        "questions": 16,
-        "passes": 20,
-        "any": 11,
-        "all": 2
+        "questions": 19,
+        "passes": 27,
+        "any": 14,
+        "all": 3
       }
     },
     "codex": {
       "total": 510,
-      "done": 78,
-      "running": 200,
-      "init": 232,
+      "done": 89,
+      "running": 197,
+      "init": 224,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:35:06+08:00",
-      "scored": 82,
-      "passed": 34,
+      "updated": "2026-12-16T12:40:09+08:00",
+      "scored": 92,
+      "passed": 39,
       "standalone": {
-        "questions": 27,
-        "passes": 34,
-        "any": 17,
-        "all": 4
+        "questions": 29,
+        "passes": 39,
+        "any": 19,
+        "all": 5
       }
     }
   },
   "paired": {
     "cc": {
-      "questions": 8,
-      "passes": 9,
-      "any": 5,
-      "all": 1
+      "questions": 11,
+      "passes": 16,
+      "any": 8,
+      "all": 2
     },
     "codex": {
-      "questions": 8,
-      "passes": 12,
-      "any": 6,
+      "questions": 11,
+      "passes": 18,
+      "any": 9,
       "all": 2
     },
     "max": {
