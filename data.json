@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T14:30:29+08:00",
+    "updated": "2026-12-16T14:35:10+08:00",
     "data": {
-      "start": "14:00",
-      "end": "14:30",
+      "start": "14:05",
+      "end": "14:35",
       "rows": [
         {
           "last5": 0,
@@ -3641,7 +3641,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T14:30:26+08:00",
+      "updated": "2026-12-16T14:35:06+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3659,7 +3659,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T14:30:26+08:00",
+      "updated": "2026-12-16T14:35:06+08:00",
       "scored": 431,
       "passed": 148,
       "standalone": {
@@ -3671,17 +3671,17 @@
     },
     "cc": {
       "total": 510,
-      "done": 211,
-      "running": 197,
-      "init": 102,
+      "done": 216,
+      "running": 199,
+      "init": 95,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T14:30:28+08:00",
-      "scored": 213,
-      "passed": 60,
+      "updated": "2026-12-16T14:35:08+08:00",
+      "scored": 217,
+      "passed": 61,
       "standalone": {
-        "questions": 66,
+        "questions": 68,
         "passes": 59,
         "any": 30,
         "all": 8
@@ -3689,17 +3689,17 @@
     },
     "codex": {
       "total": 510,
-      "done": 350,
-      "running": 160,
+      "done": 356,
+      "running": 154,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T14:30:29+08:00",
-      "scored": 352,
+      "updated": "2026-12-16T14:35:10+08:00",
+      "scored": 359,
       "passed": 113,
       "standalone": {
-        "questions": 114,
+        "questions": 117,
         "passes": 112,
         "any": 54,
         "all": 22
@@ -3708,13 +3708,13 @@
   },
   "paired": {
     "cc": {
-      "questions": 65,
+      "questions": 67,
       "passes": 59,
       "any": 30,
       "all": 8
     },
     "codex": {
-      "questions": 65,
+      "questions": 67,
       "passes": 68,
       "any": 33,
       "all": 13
