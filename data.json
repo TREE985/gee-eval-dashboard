@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T16:05:10+08:00",
+    "updated": "2026-12-16T16:10:50+08:00",
     "data": {
-      "start": "15:35",
-      "end": "16:05",
+      "start": "15:40",
+      "end": "16:10",
       "rows": [
         {
           "last5": 0,
@@ -3673,7 +3673,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T16:05:06+08:00",
+      "updated": "2026-12-16T16:10:46+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3691,7 +3691,7 @@
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:05:06+08:00",
+      "updated": "2026-12-16T16:10:46+08:00",
       "scored": 463,
       "passed": 157,
       "standalone": {
@@ -3703,17 +3703,17 @@
     },
     "cc": {
       "total": 510,
-      "done": 347,
-      "running": 163,
+      "done": 353,
+      "running": 157,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:05:09+08:00",
-      "scored": 349,
+      "updated": "2026-12-16T16:10:48+08:00",
+      "scored": 355,
       "passed": 102,
       "standalone": {
-        "questions": 112,
+        "questions": 113,
         "passes": 102,
         "any": 49,
         "all": 16
@@ -3721,17 +3721,17 @@
     },
     "codex": {
       "total": 510,
-      "done": 492,
-      "running": 18,
+      "done": 497,
+      "running": 13,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T16:05:10+08:00",
-      "scored": 492,
+      "updated": "2026-12-16T16:10:50+08:00",
+      "scored": 498,
       "passed": 131,
       "standalone": {
-        "questions": 163,
+        "questions": 165,
         "passes": 131,
         "any": 63,
         "all": 26
@@ -3740,13 +3740,13 @@
   },
   "paired": {
     "cc": {
-      "questions": 112,
+      "questions": 113,
       "passes": 102,
       "any": 49,
       "all": 16
     },
     "codex": {
-      "questions": 112,
+      "questions": 113,
       "passes": 115,
       "any": 55,
       "all": 23
