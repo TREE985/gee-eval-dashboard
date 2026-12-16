@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T12:05:13+08:00",
+    "updated": "2026-12-16T12:10:06+08:00",
     "data": {
-      "start": "11:35",
-      "end": "12:05",
+      "start": "11:40",
+      "end": "12:10",
       "rows": [
         {
           "last5": 0,
@@ -3609,7 +3609,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T12:05:10+08:00",
+      "updated": "2026-12-16T12:10:06+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3621,13 +3621,13 @@
     },
     "max": {
       "total": 510,
-      "done": 398,
-      "running": 112,
+      "done": 401,
+      "running": 109,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:05:13+08:00",
+      "updated": "2026-12-16T12:10:06+08:00",
       "scored": 401,
       "passed": 141,
       "standalone": {
@@ -3639,37 +3639,37 @@
     },
     "cc": {
       "total": 510,
-      "done": 5,
+      "done": 13,
       "running": 199,
-      "init": 306,
+      "init": 298,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:05:10+08:00",
-      "scored": 9,
-      "passed": 4,
+      "updated": "2026-12-16T12:10:06+08:00",
+      "scored": 15,
+      "passed": 9,
       "standalone": {
-        "questions": 1,
-        "passes": 2,
-        "any": 1,
+        "questions": 4,
+        "passes": 7,
+        "any": 4,
         "all": 0
       }
     },
     "codex": {
       "total": 510,
-      "done": 7,
+      "done": 17,
       "running": 198,
-      "init": 305,
+      "init": 295,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T12:05:10+08:00",
-      "scored": 13,
-      "passed": 10,
+      "updated": "2026-12-16T12:10:06+08:00",
+      "scored": 23,
+      "passed": 16,
       "standalone": {
-        "questions": 3,
-        "passes": 7,
-        "any": 3,
+        "questions": 6,
+        "passes": 12,
+        "any": 6,
         "all": 1
       }
     }
