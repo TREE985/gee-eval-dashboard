@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="GEE v3 在线评测与历史实验">
 <title>GEE v3 实验进度</title>
-<link rel="stylesheet" href="style.css?v=15"><script src="app.js?v=16" defer></script>
+<link rel="stylesheet" href="style.css?v=15"><script src="app.js?v=17" defer></script>
 </head>
 <body><main>
 <header><div><h1>GEE v3 实验进度</h1><p>170 题 × 3 次 · 当前评测每 5 分钟采集</p></div><button id="refresh" type="button">刷新数据</button></header>
 <p id="notice" role="status"></p>
-<section><h2>LongCat 2.6 Flash Commerce · High</h2><div id="commerce"></div><p class="warn">本批次评测异常 · 已核查 Claude Code 393 次均有 API 重试耗尽，Codex 108 次均未通过启动自检。下方仅展示平台原始计数，不作能力比较。</p></section>
+<section><h2>LongCat 2.6 Flash Commerce · 默认推理重测</h2><div id="commerce"></div><p>本轮使用通用推理服务，未指定思考强度。旧批次因接口异常单独收录。</p></section>
 <section><h2>DeepSeek V4.1 Flash · OpenClaw</h2><div id="flash"></div></section>
 <p>进度条按最终已出分次数计算。平台完成数与出分数独立更新，可能暂时不同。组内对比仅统计双方三轮齐全的共同题。</p>
 <h2 class="history">历史实验</h2>
@@ -34,5 +34,6 @@
 <p>按轨迹归档时间分组（北京时间），评分完成后回填到原小时。首小时从 12:33 起，本小时尚未结束。满分率按已评分轨迹计算。</p></section>
 <section id="rpm"><div class="section-head"><h2>MiniMax · 每分钟成功请求数</h2><time id="rpm-time"></time></div><p id="combined-rpm" style="font-weight:700"></p><p id="dp-status"></p><div id="rpm-table"></div><p>每 5 分钟采集。近 5 分钟和近 30 分钟均按完整分钟计算，峰值、请求数与额度利用率采用 30 分钟窗口。含压缩包，按请求 ID 去重、按响应创建时间分桶。合计峰值取六组同一分钟之和的最大值，排除自检和失败请求。轨迹完成后才归档，观测值为下限，未计入其他调用方。</p></section>
 </details>
+<details class="archive"><summary>LongCat · 旧批次接口异常</summary><section>两个框架各完成 510 次，各记录 3 次通过。存在大量请求和自检错误，排除在本轮对比之外。</section></details>
 <footer>分数来自最终评分。avg@3 为三次平均成功率，pass@3 为至少成功一次的题目比例，pass³ 为三次全过的题目比例。当前评测与 RPM 每 5 分钟、其余数据每 30 分钟采集，页面每分钟检查更新。时间为北京时间。</footer>
 </main></body></html>

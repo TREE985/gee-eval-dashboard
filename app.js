@@ -137,5 +137,5 @@ function liveGroup(id,names){
   const grid=data=>table(['配置','题数','通过执行','avg@3','pass@3','pass³'],keys.map(k=>{
     const m=data(k);return m?.questions?[names[k],m.questions,m.passes+'/'+(3*m.questions),...scores(m).map(percent)]:[names[k],0,'—','—','—','—'];
   }));
-  byId(id).innerHTML='<div class="pair">'+cards+'</div>'; if(id==='commerce')return; byId(id).innerHTML+='<h3>各自三轮齐全</h3>'+grid(k=>rows[k]?.standalone)+'<h3>同题对比</h3>'+(pairs[keys[0]]?.questions?grid(k=>pairs[k]):'<p>等待双方在同一题上均完成三次评分。</p>');
+  byId(id).innerHTML='<div class="pair">'+cards+'</div>'; byId(id).innerHTML+='<h3>各自三轮齐全</h3>'+grid(k=>rows[k]?.standalone)+'<h3>同题对比</h3>'+(pairs[keys[0]]?.questions?grid(k=>pairs[k]):'<p>等待双方在同一题上均完成三次评分。</p>');
 }
