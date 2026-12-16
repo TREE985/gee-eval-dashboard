@@ -406,10 +406,10 @@
     }
   },
   "rpm": {
-    "updated": "2026-12-16T13:15:11+08:00",
+    "updated": "2026-12-16T13:20:22+08:00",
     "data": {
-      "start": "12:45",
-      "end": "13:15",
+      "start": "12:50",
+      "end": "13:20",
       "rows": [
         {
           "last5": 0,
@@ -3625,7 +3625,7 @@
       "error": 0,
       "killed": 0,
       "state": "DONE",
-      "updated": "2026-12-16T13:15:08+08:00",
+      "updated": "2026-12-16T13:20:19+08:00",
       "scored": 510,
       "passed": 145,
       "standalone": {
@@ -3637,17 +3637,17 @@
     },
     "max": {
       "total": 510,
-      "done": 416,
-      "running": 94,
+      "done": 417,
+      "running": 93,
       "init": 0,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T13:15:11+08:00",
-      "scored": 416,
+      "updated": "2026-12-16T13:20:22+08:00",
+      "scored": 418,
       "passed": 145,
       "standalone": {
-        "questions": 137,
+        "questions": 138,
         "passes": 144,
         "any": 61,
         "all": 35
@@ -3655,14 +3655,14 @@
     },
     "cc": {
       "total": 510,
-      "done": 122,
-      "running": 197,
-      "init": 191,
+      "done": 127,
+      "running": 198,
+      "init": 185,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T13:15:08+08:00",
-      "scored": 123,
+      "updated": "2026-12-16T13:20:20+08:00",
+      "scored": 128,
       "passed": 45,
       "standalone": {
         "questions": 39,
@@ -3673,17 +3673,17 @@
     },
     "codex": {
       "total": 510,
-      "done": 185,
+      "done": 195,
       "running": 196,
-      "init": 129,
+      "init": 119,
       "error": 0,
       "killed": 0,
       "state": "RUNNING",
-      "updated": "2026-12-16T13:15:09+08:00",
-      "scored": 186,
-      "passed": 74,
+      "updated": "2026-12-16T13:20:20+08:00",
+      "scored": 199,
+      "passed": 75,
       "standalone": {
-        "questions": 61,
+        "questions": 63,
         "passes": 74,
         "any": 34,
         "all": 14
@@ -3704,13 +3704,13 @@
       "all": 7
     },
     "max": {
-      "questions": 137,
+      "questions": 138,
       "passes": 144,
       "any": 61,
       "all": 35
     },
     "high": {
-      "questions": 137,
+      "questions": 138,
       "passes": 131,
       "any": 60,
       "all": 27
