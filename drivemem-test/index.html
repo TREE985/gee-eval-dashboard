@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>DriveMem · Timed choice</title><link rel="stylesheet" href="style.css">
+<header><b><i>❯❯</i> DriveMem</b><span>STREAMING LAB　 /　 TIMED CHOICE</span><strong id="clock">01:00</strong></header>
+<main id="setup">
+<div class="intro"><small>DRIVING MEMORY</small><h1>Watch the road.<br>Answer on time.</h1>
+<p>Watch one uninterrupted drive. When a question appears, select an answer for each row. Your final click submits immediately. Keep watching until the run ends.</p><p>Responses stay in this browser. Save your JSON after each run.</p>
+<div class="track"><span>00:00</span><hr>60 frames<hr><span>01:00</span></div></div>
+<section><small>SESSION SETUP</small>
+<div class="grid"><label>Scene<select id="scene"></select></label><label>Version<select id="version"></select></label></div>
+<label>Condition<select id="arm"></select></label>
+<div class="grid"><label>Q1 window<select id="w1"></select></label><label>Q2 window<select id="w2"></select></label></div>
+<button class="start" id="start" disabled>Start drive</button><p id="note"></p><p>Responses stay in this browser. Save your JSON after each run.</p><button id="export" hidden>Export saved runs</button></section></main>
+<main id="run" hidden><div class="left"><canvas width="576" height="432" id="road"></canvas><div class="meter"><div id="progress"></div></div><div class="track"><b>●　ROAD VIEW</b><span id="fps">1 FPS　 /　 1×</span></div></div>
+<section id="panel"><div class="track"><small id="phase"></small><b id="timer"></b></div><div class="meter" id="limit" hidden><div id="remaining"></div></div><div id="stem"></div><div id="choices"></div>
+<div id="end" hidden><button id="save" class="start">Save run · JSON</button><button id="again">Back to setup</button></div></section></main>
+<script src="bank.js"></script><script src="app.js"></script></html>
