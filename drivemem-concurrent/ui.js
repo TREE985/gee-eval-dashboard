@@ -1,40 +1,43 @@
-const $=id=>document.getElementById(id), fmt=x=>x.toFixed(2), at=x=>'style="left:'+x+'%"';
-const titles=['铜色车辆横穿','停车场出口会车','第二名骑行者'];
-const tasks=['回顾去程，推断返程转向','比较转向与出口标志的位置','还原灰衣骑行者的经过路线'];
-const notes=['铜色跨界车从近处横穿。对比 #21 与 #23，车身只在 #22 清晰可见。','看斑马线上的银色高顶两厢车。#35 左缘仍有车尾残影。','灰衣骑行者之后的第二名骑行者戴着浅色通风头盔。#36 已看不到头部。'];
-let c,n,current,hidden=false;
-function render(){
- n=Math.max(0,cases.findIndex(v=>'#'+v.id===location.hash));c=cases[n];
- const [a,b]=c.q,t=a.at,u=b.at,s=t+.871,count=[50,50,70][n],end=s+(count-1)*.0269,base=Math.floor(t),pct=x=>(x-base)*25;
- const range=c.core.map(i=>'#'+i+' · '+fmt(i+.75)+' s').join('　');
- $('tabs').innerHTML=cases.map((v,j)=>`<button class="${n===j?'active':''}" onclick="location.hash='${v.id}'"><b>${v.id}</b>${titles[j]}</button>`).join('');
- $('body').innerHTML=`<div class="grid"><article><div class="row"><h2>60 秒连续输入</h2><span class="pill">时间模拟 · 未实测</span></div>
- <div class="axis">${[0,15,30,45,60].map(x=>`<span ${at(x/0.6)}>${x}s</span>`).join('')}
- <i style="left:${s/.6}%;width:${(end-s)/.6}%"></i>${c.core.map(i=>`<em ${at((i+.75)/.6)}></em>`).join('')}
- <i style="left:${(u+.871)/.6}%;width:2px;height:10px;top:-2px"></i><b ${at(t/.6)}>Q1 · ${t}s</b><b ${at(u/.6)}>Q2 · ${u}s</b></div>
- <div class="est" style="font-size:13px;text-align:right">预计 A2　${(u+.871).toFixed(3)}–${(u+.886).toFixed(3)} s</div><div class="row"><h3>Q1 附近的 4 秒</h3><small>点击帧号查看画面</small></div>
- <div class="plot"><div class="track"><label>问题</label><span class="ask" ${at(pct(t))}>Q1 · ${fmt(t)}</span></div>
- <div class="track"><label>预计 A1</label><span class="bar" style="left:${pct(s)}%;width:${25*(end-s)}%">${fmt(s)}–${fmt(end)}</span></div>
- <div class="track"><label>输入帧</label>${[base,base+1,base+2,base+3].map(i=>`<button class="frame ${c.core.includes(i)?'core':''}" ${at(pct(i+.75))} onclick="show(${i})">#${i}</button>`).join('')}</div>
- <div class="ticks">${[0,1,2,3,4].map(i=>`<span ${at(25*i)}>${base+i}s</span>`).join('')}</div></div>
- <b class="key">Q2 证据　${range}</b>
- <div class="note">最后一张证据帧送入后，预计 A1 还会输出 <b>${fmt(end-c.core.at(-1)-.75)} 秒</b>。再过 <b>${fmt(u-c.core.at(-1)-.75)} 秒</b>（从该帧算起）才问 Q2。</div>
- <p class="sub">A1 假设输出 ${count} 个文本块。虚线为预计生成区间，橙色为证据帧。</p></article>
- <article class="view"><div class="row"><b id="frameLabel"></b><small>点击放大　← → 切换</small></div><button id="large" onclick="$('zoom').showModal()"><img id="preview" alt="行车采样帧"></button><p id="caption"></p></article></div>
- <div class="strip">${c.frames.map(i=>`<button id="f${i}" onclick="show(${i})" class="${c.core.includes(i)?'core':''}"><img src="${c.id}-${i}.webp" alt="第 ${i} 帧">#${i} · ${i+.75}s</button>`).join('')}</div>
- <div class="row"><b>完整题面与参考答案</b><button id="toggle" onclick="toggle()">隐藏答案</button></div>
- <div class="cards">${c.q.map((q,j)=>`<article><div class="row"><h2>Q${j+1}　${fmt(q.at)} s</h2><b class="est">预计 A${j+1}　${j?(u+.871).toFixed(3)+'–'+(u+.886).toFixed(3):fmt(s)+'–'+fmt(end)} s</b></div><h3>${j?'延迟回忆 · '+titles[n]:tasks[n]}</h3><div class="prompt">${q.text}</div><div class="answer"><b>参考答案</b><br>${j?q.text.split('\n').find(l=>l.startsWith(c.gt[1]+'.')):c.gt[0]}</div></article>`).join('')}</div>`;
- toggle(false);show(c.core[0]);
+const $=id=>document.getElementById(id), names=['MOSS','MiniCPM'],labels={live:'Live · 双问',quiet:'Quiet · 单问',masked:'Masked · 遮帧','masked-wide':'Wide · 扩大遮蔽','masked-tail':'Tail · 遮尾帧'};
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let c,v,arm='live',ver,current,pics={},blindMode=false;
+const score=b=>b==null?'':`<span class="tag ${b?'correct':'wrong'}">${b?'1/1 · 100%':'0/1 · 0%'}</span>`;
+function stats(group,version,name,a){
+ const all=group.map(x=>x.versions[version]?.arms[a]?.models[name]).filter(Boolean),valid=all.filter(r=>r.ok!=null),n=valid.length,k=valid.filter(r=>r.ok).length;
+ return all.length?`<b>${n?k+'/'+n+' · '+ +(100*k/n).toFixed(1)+'%':''}</b> (${n}/${all.length})`:'';
 }
-function toggle(switchIt=true){if(switchIt)hidden=!hidden;$('body').classList.toggle('hide',hidden);$('toggle').textContent=hidden?'显示答案':'隐藏答案';if(c.frames.includes(current))show(current)}
+$('summary').innerHTML='<table><tr><th>题集</th><th>模型</th><th>Live</th><th>Quiet</th><th>Masked</th><th>Wide</th><th>Tail</th></tr>'+[['CC04–13','V3',cases.slice(3)],['CC04–13','V2',cases.slice(3)],['CC01–03','V2',cases.slice(0,3)]].map(([title,version,group])=>names.map(name=>`<tr><td>${title} · ${version}</td><td>${name}</td>${Object.keys(labels).map(a=>'<td>'+stats(group,version,name,a)+'</td>').join('')}</tr>`).join('')).join('')+'</table>';
 function show(i){
- current=i;let key=c.core.includes(i),tag=key?'Q2 证据帧':i+.75<c.q[0].at?'Q1 前的历史':'相邻画面';
- $('frameLabel').textContent=$('num').textContent=tag+'　#'+i+' · '+(i+.75)+' s';
- $('preview').src=document.querySelector('dialog img').src=c.id+'-'+i+'.webp';
- $('caption').textContent=key?(hidden?'Q2 目标证据帧':notes[n]):i+.75<c.q[0].at?tasks[n]:'与橙色标记的证据帧对照，检查事件前后还留下了哪些线索。';
+ current=i;
+ const masked=v.arms[arm].mask.includes(i),src=masked?'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="576" height="432"%3E%3Crect width="100%25" height="100%25" fill="gray"/%3E%3C/svg%3E':pics[i];
+ $('hero').src=$('full').src=src;
+ $('num').textContent=$('stamp').textContent='#'+i+' · '+(i+.75).toFixed(2)+' s';
+ $('kind').textContent=(masked?'本条件已遮蔽 · ':'')+(c.core.includes(i)?'Q2 目标证据':v.history.includes(i)?'历史证据':'相邻画面');
  document.querySelectorAll('.strip button').forEach(b=>b.classList.toggle('selected',b.id==='f'+i));
- let el=$('f'+i);el.parentElement.scrollLeft=el.offsetLeft-el.parentElement.clientWidth/2;
 }
-function step(k){show(c.frames[(c.frames.indexOf(current)+k+c.frames.length)%c.frames.length])}
-onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
-onhashchange=render;render();
+function step(d){show(c.frames[(c.frames.indexOf(current)+d+c.frames.length)%c.frames.length])}
+$('large').onclick=()=>$('zoom').showModal();
+onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&pics[current])step(e.key==='ArrowRight'?1:-1)};
+function display(){
+ v=c.versions[ver];if(!v.arms[arm])arm='live';
+ const a=v.arms[arm],q=v.q,opts=q[1].text.split('\n').filter(x=>/^[A-D]\. /.test(x));
+ $('versions').innerHTML=Object.keys(c.versions).reverse().map(x=>`<button class="${x===ver?'active':''}" onclick="ver='${x}';display()">${x==='V3'?'V3 两项核对':'V2 细节回忆'}</button>`).join('');
+ $('bar').innerHTML='<div class="tools">'+Object.keys(v.arms).map(x=>`<button class="${x===arm?'active':''}" onclick="arm='${x}';display()">${labels[x]}</button>`).join('')+'</div><button class="smallbtn" id="toggle" onclick="blindMode=!blindMode;display()">'+(blindMode?'显示答案与评分':'隐藏答案与评分')+'</button>';
+ $('questions').innerHTML=q.map((p,j)=>!j&&arm==='quiet'?'<p class="muted">Quiet 条件省略 Q1</p>':`<span class="tag ${j?'key':'history'}">Q${j+1}　${p.at} s</span><div class="text">${esc(p.text)}</div>${blindMode?'':'<div class="gt"><b>GT</b>　'+esc(j?opts.find(x=>x.startsWith(v.gt[1]+'.')):v.gt[0])+'</div>'}${!j?'<hr>':''}`).join('');
+ $('legend').textContent='绿色为历史依据，橙色为目标证据。最后一张目标帧距 Q2 '+(q[1].at-c.core.at(-1)-.75).toFixed(2)+' 秒。'+(a.mask.length?'灰图遮蔽 '+a.mask.map(i=>'#'+i).join('、')+'。':'');
+ $('models').innerHTML=blindMode?'':names.map(name=>{
+  const r=a.models[name],cov={full:'完整覆盖',partial:'部分覆盖',miss:'未覆盖',unknown:'覆盖未知'}[r?.coverage];
+  const answer=(i,val,ok)=>`<div class="answer"><div class="row"><b>Q${i}</b>${score(ok)}</div><div class="text">${esc(val)}</div></div>`;
+  return `<div class="model"><div class="row"><h2>${name==='MOSS'?'MOSS-VL-Realtime':'MiniCPM-o 4.5'}</h2><small>${cov||''}</small></div>${r?.span?'<small>首段输出 '+r.span.map(x=>x.toFixed(3)).join(' – ')+' s</small>':''}${arm==='quiet'?'':answer(1,r?.a1,r?.q1)}${answer(2,r?.a2,r?.ok)}${r?.a2?'<small>所选内容　'+esc(opts.find(x=>x.startsWith(r.a2[0]+'.')))+'</small>':''}${r?.extra.length?'<details><summary>额外输出</summary>'+r.extra.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':''}</div>`
+ }).join('');
+ $('models').parentElement.hidden=blindMode;$('summary').parentElement.hidden=blindMode;
+ $('strip').innerHTML=c.frames.map(i=>`<button id="f${i}" class="${c.core.includes(i)?'key':v.history.includes(i)?'history':''}" onclick="show(${i})"><img alt="帧 ${i}" src="${pics[i]}" style="${a.mask.includes(i)?'filter:brightness(0) invert(.5)':''}">#${i} · ${i+.75}s<br>${a.mask.includes(i)?'遮蔽':c.core.includes(i)?'目标证据':v.history.includes(i)?'历史依据':'相邻画面'}</button>`).join('');
+ show(current)
+}
+async function render(){
+ const item=cases.find(x=>'#'+x.id===location.hash)||cases[3];c=item;ver=c.versions.V3?'V3':'V2';current=c.core[0];
+ $('tabs').innerHTML=cases.map(x=>`<button title="${x.title}" class="${x===c?'active':''}" onclick="location.hash='${x.id}'">${x.id}</button>`).join('');
+ const data=await fetch(item.id+'.json?v=1218c').then(r=>r.json());if(c!==item)return;
+ pics=data;$('title').innerHTML='<span>'+c.id+'</span>　'+c.title;display()
+}
+onhashchange=render;render()
