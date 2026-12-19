@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriveMem · Active observation</title>
+<style>
+*{box-sizing:border-box}body{background:#0b151d;color:#f2f7f8;font:16px/1.4 system-ui,sans-serif;margin:auto;padding:2.4vh 3vw;max-width:1580px}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #29414e;padding-bottom:1.6vh}b{letter-spacing:-.02em;font-size:20px}
+small,#angle{font-weight:700;letter-spacing:.09em;font-size:12px;color:#6ee0c3}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);gap:2vw;align-items:center;min-height:77vh}
+aside{background:#162936;padding:1.5vw;border-radius:18px;border:1px solid #334c59}
+button,select{font:inherit;font-weight:600;color:inherit;background:#203846;border:1px solid #426172;border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:#85dfce}button:disabled{opacity:.46;cursor:default}
+#start,#save,button[aria-pressed=true]{background:#74e1c2;color:#0c2430;border-color:transparent}
+nav button{flex:1;padding:10px 4px}canvas{display:block;background:#040d12;aspect-ratio:16/9;width:100%;border-radius:12px;margin:10px 0}
+#text{font-size:clamp(17px,1.4vw,24px);line-height:1.36;margin:1em 0}#answers{display:grid;gap:8px}#answers button{text-align:left}
+#left{color:#ffd38a;font-weight:700}#clock,#left{font-variant-numeric:tabular-nums}#hint,footer{color:#adc1cb;font-size:14px}
+footer{border-top:1px solid #29414e;padding-top:1.3vh}#bar{height:4px;background:#284550;margin:12px 0}#bar div{background:#77d9c3;height:100%;width:0}
+[hidden]{display:none!important}video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px 0}header,footer{flex-wrap:wrap}aside{padding:16px}body{font-size:14px}canvas{max-height:36vh;object-fit:contain}}
+#local{padding:8px;color:#ffd38a} #local input{max-width:240px} main{min-height:71vh} #answers button:hover{background:#375360} @media(min-width:851px){canvas{max-height:52vh;object-fit:contain}} </style>
+<header><b>DriveMem　/　Active memory</b><div class="line"><select aria-label="Episode" id="pick"></select><select aria-label="Observation" id="mode"><option value="active">Active mirrors</option><option value="all">All views</option><option value="front">Front only</option></select></div></header>
+<div id="local" hidden>Authorized local videos only · Select m0, m2 and m5 together <input type="file" accept="video/mp4" multiple id="files"></div><main><div><div class="line"><small id="angle">FRONT</small><span id="clock"></span></div>
+<video muted playsinline preload="auto" id="v" disablepictureinpicture></video><canvas width="1536" height="864" id="screen"></canvas>
+<div id="bar"><div id="progress"></div></div><nav id="views"></nav><p id="hint"></p></div>
+<aside><div class="line"><small id="phase"></small><span id="left"></span></div><p id="text"></p><div id="answers"></div>
+<button id="start" disabled>Start drive</button><button hidden id="save">Export JSON</button></aside></main>
+<footer><span id="status"></span><span>1× playback　·　No replay　·　One click per question</span></footer>
+<script src="bank.js"></script><script src="app.js"></script></html>
