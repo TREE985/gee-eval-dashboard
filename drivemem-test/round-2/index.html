@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>DriveMem · Round 2</title><link rel="stylesheet" href="../style.css">
+<header><b><i>❯❯</i> DriveMem</b><span><span id="batch">ROUND 02　 /　 LIVE</span></span><strong id="clock">01:00</strong></header>
+<main id="setup">
+<div class="intro"><small>DRIVING MEMORY　 /　 ROUND 02</small><h1>Eight drives.<br>One live session.</h1>
+<p>Watch the road continuously. Questions appear while the drive continues. Keep this tab visible and use full screen.</p>
+<div class="track"><span>CC14</span><hr>8 × 60 seconds<hr><span>CC21</span></div></div>
+<section><div class="track"><small>ROUND 02　 /　 LIVE</small><b id="count"></b></div>
+<div class="meter"><div id="done"></div></div>
+<p><strong>Q1 · 12 seconds</strong><br>Select one answer per row. The final click submits all rows.</p>
+<p><strong>Q2 · 5 seconds</strong><br>Click one of the four options. Unanswered questions time out.</p>
+<p>Drives advance automatically. Completed drives stay in this browser. Save the JSON at the end.</p>
+<button class="start" id="start">Start 8 drives →</button><p id="note" role="status"></p>
+<button id="export" hidden>Export completed drives</button></section></main>
+<main id="run" hidden><div class="left"><canvas width="576" height="432" id="road"></canvas><div class="meter"><div id="progress"></div></div><div class="track"><b>●　ROAD VIEW</b><span id="fps">1 FPS　 /　 1×</span></div></div>
+<section id="panel"><div class="track"><small id="phase"></small><b id="timer"></b></div><div class="meter" id="limit" hidden><div id="remaining"></div></div><div id="stem"></div><div id="choices"></div>
+<div id="end" hidden><button id="save" class="start">Download all 8 results · JSON</button></div></section></main>
+<script src="bank.js"></script><script src="app.js"></script></html>
