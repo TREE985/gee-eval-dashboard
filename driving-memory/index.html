@@ -2,8 +2,54 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>驾驶记忆题型树 · DrivingMemBench</title>
 <link rel="stylesheet" href="tree.css?v=set150">
+<link rel="stylesheet" href="stream.css">
 <header><b>DrivingMemBench</b><span>研究设计　/　题型树</span></header>
-<main>
+<main id="stream">
+<div class="snav"><b>STREAMING QA　 /　 01</b><a href="#archive">历史题型树与题库 ↗</a></div>
+<h1>回答上一问时，还能看清路吗？</h1>
+<p class="lead">先记住一段驾驶经历。回答第一问时，路上出现了新线索。第二问必须把这条线索和之前的经历联系起来。</p>
+<div class="stem">并发感知与推理</div>
+<div class="fork">
+<section><div class="track">TRACK 01　 /　 WORLD</div><h2>环境记忆</h2>
+<p>换掉乘客的要求，关于路上发生了什么的答案保持不变。</p>
+<details id="W1"><summary>W1　事件顺序与计数 <em>待构造</em></summary>
+<p>保持一条连续的事件序列。新事件会改变顺序或计数。</p>
+<p>先看到公交车通过。回答前一问时，又有货车与骑手通过。三者中谁第二个经过冲突区？</p><a href="#branch=M3.1">参考旧题 · 通过顺序 ↗</a></details>
+<details id="W2"><summary>W2　跨时刻关系判断 <em>C1 · C2</em></summary>
+<p>把前后两个目标绑定到同一个参照系，比对位置、方向或行为。</p>
+<p>C1 比较加油站与骑手所在侧。C2 比较自卸车和皮卡的来向，同时核对车尾是否挂着自行车。</p>
+<a href="#trace">查看实际请求时间线 ↓</a></details>
+<details id="W3"><summary>W3　场景状态更新 <em>待构造</em></summary>
+<p>记录同一对象的初始状态，再用新观测修正它。需确认对象和作用范围。</p>
+<p>两条收费通道最初都关闭。回答时其中一条短暂开放又关闭。哪条通道发生过两次变化？</p><a href="#branch=M4.2">参考旧题 · 状态反转 ↗</a></details>
+</section>
+<section><div class="track">TRACK 02　 /　 TASK</div><h2>用户任务记忆</h2>
+<p>同样的视频和末问，换一条早先的指令，正确选择应当改变。</p>
+<details id="U1"><summary>U1　条件与路线选择 <em>C3 候选</em></summary>
+<p>把早先约定的对象或规则与新证据结合，得出选择。</p>
+<p>C3 先指定近车为引导车，再根据迎面车型决定跟随谁。还需补测只把近车换成远车的配对版本。</p><a href="#branch=M5.4">参考旧题 · 历史条件 ↗</a></details>
+<details id="U2"><summary>U2　任务进度与触发 <em>待构造</em></summary>
+<p>维持待办事项及进度。新事件可能完成其中一步，也可能不满足条件。</p>
+<p>乘客要求在加油站后第二个实体分岔提醒。回答时经过第一个，下一处是真分岔还是并入车道？按约定提醒或保持沉默。</p><a href="#branch=M1.1">参考旧题 · 连续分岔 ↗</a></details>
+<details id="U3"><summary>U3　指令修订与撤销 <em>待构造</em></summary>
+<p>回答时仍要观察路况。后续改口依赖刚刚发生的事实，单靠最后一句无法求解。</p>
+<p>原定在下一个路口提醒。答题时驶过上一处路口，随后乘客说“如果刚才看到施工围挡，就把提醒顺延一个路口”。到下一处要不要提醒？</p></details>
+</section>
+</div>
+<div id="trace">
+<div class="track">TIMING　 /　 1×</div><h2>关键画面真的落在第一问请求期间吗？</h2>
+<p>选择实测案例和模型。色条按视频秒数对齐，竖线标出第一问开放时刻。完整重叠表示核心画面全程落在请求内。</p>
+<div class="chooser"><label>案例 <select id="sample"><option value="C2">C2　皮卡尾架</option><option value="C1">C1　队列旁骑手</option><option value="C3">C3　迎面车辆</option></select></label>
+<label>主实验 <select id="agent"><option value="dpsk">DeepSeek V4.1 Flash</option><option value="kimi">Kimi K3</option><option value="gemini">Gemini 3.7 Flash</option></select></label></div>
+<div id="traceBody" aria-live="polite"></div>
+<p>主实验共 9 次实时回放，1 次完整重叠、2 次部分重叠、6 次无重叠。Kimi 和 Gemini 设置了 6.15 秒最小请求间隔，DeepSeek 主实验未额外限频。请求耗时包含网络与服务等待，无法直接观察模型内部推理。</p>
+<a href="../drivemem-test/active/">打开 C1–C3 网页交互版 ↗</a>
+</div>
+<footer><b>怎样验证并发能力</b><p>同一场景分别运行 Live（两问并发）、Quiet（省去第一问）、Masked（遮住新证据）。同时记录第一问正确率、第二问按时正确率、两问联合成功率与实际收帧。三组需固定观察预算，用独立会话比较。这里的快照试测尚未跑齐这些对照。</p>
+<b>怎样区分时钟和输入方式</b><p>Offline 在请求时暂停，Medium 按 0.25× 推进，Real-Time 按 1× 推进。同步快照只读取当前帧，请求期间不补帧。支持并行感知的系统还需记录新帧是否真的被消费。现有 3 段共 6 问，分支标签按第二问归类。</p></footer>
+</main>
+<main id="archive" hidden>
+<a class="snav" href="#stream">← 流式评测题型树</a>
 <h1>驾驶记忆题型树</h1>
 <a class="edition" href="round1/"><span>第一轮规模实验 · 150 题<br><small>15 个分支 × 10 题　/　查看题面、证据与三模型回答</small></span><b>打开题库 ↗</b></a>
 <p class="test">视频和最后的问题都不变，只换掉乘客先前的要求，正确答案会变吗？</p>
@@ -16,7 +62,7 @@
 <div class="jump" id="switch"><button aria-pressed="true">要求先左后右</button><button aria-pressed="false">要求先右后左</button></div>
 <div class="answers" aria-live="polite"><div>实际怎么走的？<b>先左后右</b><a href="#q=c-r6_ie">查看走向原题（要求先右后左）↗</a></div><div>两处都按要求走了吗？<b id="verdict">两处都符合</b><a id="match" href="#q=c-r5_ie_ab">查看指令核对题 ↗</a></div></div>
 </details>
-<nav id="views"><a href="#">历史题型树</a><a href="#low">历史低分题</a><a href="#concepts">定义与概念树</a></nav><p id="intro">先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
+<nav id="views"><a href="#archive">历史题型树</a><a href="#low">历史低分题</a><a href="#concepts">定义与概念树</a></nav><p id="intro">先确定要记住什么，再检验这段记忆能否改变后续判断。点击题型查看示例问句、构造条件与已关联的实测题。</p>
 <div id="concepts" hidden></div><div id="catalog"><aside><b>36 道历史低分候选 · 8 个分支</b>
 <p>按每题实测模型合计正确率低于 50% 筛选。9 题与 Gemini 盲审一致，27 题尚未统一复核。另保留 9 道对照题和 2 道 GT 存疑题，均不计入 36 题。</p>
 <a href="#low">按分类查看 36 题 ↗</a><a href="#branch=M5.4">历史条件决策 ↗</a><a href="#branch=M5.5">双地点指令核对 ↗</a></aside>
@@ -25,5 +71,5 @@
 </div><div id="low" hidden></div><footer><b>如何读这棵树</b><p>M1–M4 考察环境交互，M5 考察用户交互。目标按独立场景各占 50%，同一事件的反向指令和不同时长合并计数。当前低分候选按题面统计，可能共享视频。</p>
 <b>评测方式</b><p>已挂题面均为离线完整视觉历史实验，模型回答时可见历史画面。流式验证要求按时间输入，在指定窗口内作答，并检查提前回答与误报。两种成绩分开记录。</p></footer>
 </main>
-<dialog><div class="bar"><a id="back">返回题型</a><a id="close" href="#" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
-<script src="concepts.js?v=set150"></script><script src="tree.js?v=set150"></script></html>
+<dialog><div class="bar"><a id="back">返回题型</a><a id="close" href="#archive" aria-label="关闭">关闭 ×</a></div><article></article></dialog>
+<script src="concepts.js?v=set150"></script><script src="tree.js?v=stream1"></script><script src="stream.js"></script></html>

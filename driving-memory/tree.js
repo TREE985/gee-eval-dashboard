@@ -54,11 +54,11 @@ async function init(){
   const keys=t.ids.filter(k=>cases[k].pool==='low');
   return keys.length?'<div class="bucket"><h3><a href="#branch='+id+'">'+id+'　'+esc(t.title)+' · '+keys.length+' 题 ↗</a></h3>'+keys.map(item).join('')+'</div>':'';
  }).join('')).join('');
- const home=()=>!el('#low').hidden?'#low':el('#concepts').hidden?'#':'#concepts';
+ const home=()=>!el('#low').hidden?'#low':el('#concepts').hidden?'#archive':'#concepts';
  const legacy={"M4.1": "M5.1", "M4.2": "M5.1", "M4.3": "M5.1", "M5.1": "M2.1", "M5.2": "M2.2", "M5.3": "M2.3", "M6.1": "M3.1", "M6.2": "M3.2", "M7.1": "M4.1", "M7.2": "M4.2", "M8.1": "M5.2", "M8.2": "M5.3", "M8.3": "M5.4", "M8.7": "M5.5"};
  function render(){
   const [mode,key]=location.hash.slice(1).split('=');
-  view(mode);
+  view(mode==='archive'?'':mode);
   el('#close').href=home();
   const v=mode==='q'&&cases[key], id=v?Object.keys(links).find(k=>links[k].includes(key)):mode==='branch'?key:mode==='type'?legacy[key]:null;
   const t=types[id];

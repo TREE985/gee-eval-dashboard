@@ -1,0 +1,28 @@
+#stream[hidden],#archive[hidden]{display:none}
+.snav,.chooser,.timing,.outcome{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.snav,.track{font-size:12px;letter-spacing:.06em;color:var(--c,#527073);font-weight:700}
+.snav{margin-top:24px;font-size:14px}
+#stream h1{margin-top:18px;letter-spacing:-.04em}#stream .lead{font-size:17px}
+.stem{margin:28px auto 29px;width:fit-content;background:#122f3b;color:#fff;padding:10px 32px;border-radius:12px;position:relative;font-weight:700}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.fork:before,.stem:after{position:absolute;content:"";height:14px;border:2px solid #b7cfca;border-bottom:0}
+.fork:before{left:calc(25% - 5px);right:calc(25% - 5px);bottom:100%}
+.stem:after{top:100%;left:50%;border-width:0 0 0 2px}
+.fork section{align-self:stretch;min-width:0;padding:22px}
+#stream h2{font-size:22px;margin-top:6px}
+.fork details{border-top:1px solid #dae6e6;padding:13px 0;font-size:15px}
+.fork summary{cursor:pointer;color:var(--c);font-weight:650}
+.fork summary em{float:right;font-weight:500}
+.fork details p{margin:10px 0}
+#trace{padding:24px;margin:24px 0 0;background:#fff;border-radius:16px;scroll-margin-top:12px}
+.chooser{justify-content:start;margin-bottom:16px}
+.chooser label{font-size:13px;color:#526872}
+.chooser select{padding:8px;color:#163645;border-radius:7px;background:#f6faf9;border:1px solid #bccecf;font-size:14px}
+#traceBody{padding:16px;background:#f4f8f8;border-radius:12px;margin:16px 0}
+.timing,.outcome{font:13px/1.7 system-ui;color:#46616b}
+.timing b{color:var(--c)}
+.lane{height:12px;background:#dee8ea;border-radius:3px;position:relative;margin:5px 0 10px}
+.lane i{background:var(--c);height:100%;display:block;position:absolute;border-radius:3px}
+.lane:before{position:absolute;content:"";left:var(--open);border-left:1px dashed #122f3b;top:-3px;bottom:-3px;z-index:2}
+.outcome{border-top:1px solid #dae4e4;padding-top:10px;font-size:15px}
+@media(max-width:740px){.fork{grid-template-columns:1fr}.fork:before{display:none}.stem{margin-bottom:14px}#trace,.fork section{padding:15px}.fork summary em{float:none}.chooser select{max-width:100%}#stream h1{font-size:27px}}
