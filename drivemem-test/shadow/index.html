@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>DriveMem · Shadow driving</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0c1620;color:#eff6fc;font:16px/1.45 system-ui;max-width:1440px;padding:2vh 3vw}header,.group{display:flex;align-items:center;gap:10px}header{justify-content:space-between}small{color:#70e5cb;text-transform:uppercase;letter-spacing:.12em;font-weight:bold}main{display:grid;grid-template-columns:1.85fr 1fr;gap:2vw;align-items:center}video{display:block;background:black;width:100%;max-height:71vh;aspect-ratio:4/3;border-radius:14px}aside{background:#162938;padding:20px;border-radius:14px}button,select{color:inherit;font:inherit;font-weight:600;background:#243c4c;border:1px solid #476070;border-radius:9px;padding:11px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],#go{background:#70e5cb;color:#112731}#go:disabled{background:#344c57;color:white}.group{margin:10px 0 22px;flex-wrap:wrap}.group button{flex:1}#nav{border-left:4px solid #70e5cb;padding:0 16px;font-size:clamp(18px,1.6vw,25px);font-weight:550;margin:2.5vh 0}p{color:#b3c9d5}#clock{font-variant-numeric:tabular-nums}#status{font-size:14px}#save{margin-top:10px}@media(max-width:900px){main{grid-template-columns:1fr}video{max-height:40vh}aside{padding:12px}.group{margin:5px 0}button{padding:7px}p{font-size:13px}}
+[hidden]{display:none!important}#nav{font-size:clamp(16px,1.4vw,21px);margin:1.4vh 0}video{max-height:67vh}@media(max-width:900px){video{max-height:35vh}}
+#status{margin-top:12px;color:#b3c9d5;font-size:14px}#save:not(:disabled){background:#70e5cb;color:#112731}video{width:100%;object-fit:contain}#nav{min-height:2.9em}#case{min-width:104px} @media(min-width:901px) and (max-height:740px){aside{padding:15px}.group{gap:6px;margin-bottom:12px}button{padding:9px;font-size:15px}aside p{font-size:14px}} </style>
+<header><small>DriveMem / Shadow driving</small><select id="case" aria-label="Drive"></select><b id="clock">0.0 s</b></header>
+<div id="nav"></div>
+<main><video id="video" playsinline muted preload="auto" disablepictureinpicture></video>
+<aside><small>Direction</small><div class="group" id="direction"></div>
+<small>Speed</small><div class="group" id="speed"></div>
+<p>Label our recorded motion. Click once per listed change, within 2 s. No initial input. Selections persist independently and never control the video.</p>
+<button id="go">Start drive</button> <button id="save" disabled>Export JSON</button><div role="status" id="status"></div></aside></main>
+<script>
+const rows=[{"id": "CC16", "instruction": "At the gas station, ignore the light change and the minivan\u2019s turn. Click Right when OUR car starts turning right. Click Keep when we straighten onto the new road.", "src": "CC16.mp4"}, {"id": "CC17", "instruction": "By the low red building, click Right as OUR car starts turning. Click Keep when we straighten toward the zebra crossing. Click Decelerate as we begin slowing for crossing traffic.", "src": "CC17.mp4"}, {"id": "CC18", "instruction": "Ignore the uphill branch. At the next junction, click Left when OUR car starts following the black hatchback left. Click Keep as we straighten, then Accelerate when we pick up speed.", "src": "CC18.mp4"}, {"id": "CC21", "instruction": "At the lights, do not click just because the light turns green or the grey SUV turns. Click Right when OUR car starts turning right. Click Keep when we straighten on the new street.", "src": "CC21.mp4"}], $=id=>document.getElementById(id),v=$('video'),pick=$('case');
+let active=false,run,epoch,state;
+for(const [i,row] of rows.entries())pick.add(new Option(row.id,i));
+const controls={direction:['Left','Keep','Right'],speed:['Accelerate','Maintain','Decelerate','Stop']};
+function refresh(){
+ for(const axis in controls)for(const b of $(axis).children){
+   b.disabled=!active;b.setAttribute('aria-pressed',state[axis]===b.textContent);
+ }
+}
+function record(type){run.events.push({type,media_s:v.currentTime,elapsed_ms:performance.now()-epoch,...state})}
+for(const axis in controls)for(const value of controls[axis]){
+ const b=document.createElement('button');b.textContent=value;
+ b.onclick=()=>{if(!active)return;state[axis]=value;record(axis);refresh()};$(axis).append(b);
+}
+let url,controller;
+async function load(){
+ if(controller)controller.abort();
+ const req=controller=new AbortController();
+ $('go').disabled=true;
+ if(url){URL.revokeObjectURL(url);url=null}
+ v.removeAttribute('src');v.load();
+ const row=rows[pick.value];$('nav').textContent=row.instruction;
+ state={direction:null,speed:null};refresh();$('status').textContent='';$('save').disabled=true;
+ $('clock').textContent='0.0 s';
+ $('go').textContent='Start drive';
+ const status=$('status');
+ status.textContent='Loading '+row.id+'… The timer has not started.';
+ try{
+  const response=await fetch(row.src,{signal:req.signal});
+  if(!response.ok)throw Error(response.status);
+  const size=Number(response.headers.get('content-length'));
+  const reader=response.body.getReader(),parts=[];
+  let total=0;
+  while(true){
+    const {done,value}=await reader.read();
+    if(req.signal.aborted)return;
+    if(done)break;
+    parts.push(value);total+=value.length;
+    status.textContent='Loading '+row.id+' · '+(size?Math.floor(total*100/size)+'%':(total/1e6).toFixed(1)+' MB')+' · Timer paused';
+  }
+  if(req.signal.aborted)return;
+  url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  v.onloadedmetadata=()=>{
+   if(req.signal.aborted)return;
+   $('go').disabled=false;status.textContent='Ready · 1× · Export JSON after each drive.';
+  };
+  v.src=url;
+ }catch(err){if(!req.signal.aborted)finish('error')}
+}
+pick.onchange=load;
+v.ontimeupdate=()=>$('clock').textContent=v.currentTime.toFixed(1)+' s';
+function finish(reason){
+ if(active)record(reason);
+ $('save').disabled=reason!=='ended';
+ if(reason!=='ended'){$('go').textContent='Retry download';url=null}
+ active=false;pick.disabled=false;$('go').disabled=false;refresh();
+ $('status').textContent=reason==='ended'?'Drive complete. Export JSON, then select the next drive.':'Could not play video. Retry or check browser support.';
+}
+$('go').onclick=async()=>{
+ if(active)return;
+ if(!url){load();return}
+ state={direction:null,speed:null};active=true;pick.disabled=true;$('go').disabled=true;$('save').disabled=true;
+ $('status').textContent='Loading…';if(v.currentTime>0)v.currentTime=0;
+ const {id,instruction}=rows[pick.value];
+ run={id,instruction,duration_s:v.duration,protocol:'shadow-state-v2',events:[]};epoch=performance.now();
+ try{await v.play();if(!active)return;run.duration_s=v.duration;record('start');refresh();$('status').textContent='Live · 1×'}catch{finish('error')}
+};
+v.onended=()=>finish('ended');v.onerror=()=>finish('error');
+for(const name of ['waiting','playing','stalled','ratechange','seeking','pause'])v.addEventListener(name,()=>{if(active && !(name==='seeking' && v.currentTime<0.05) && !(name==='pause' && v.ended))record(name)});
+document.onvisibilitychange=()=>{if(active)record(document.visibilityState)};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:'application/json'}));
+ a.download=run.id+'-shadow-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+load();
+</script></html>
